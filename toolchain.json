@@ -1,5 +1,5 @@
 {
  "repository": "https://github.com/tommac/baifai",
- "revision": "75c77991cece38cc79928ff7c64577511b230739",
+ "revision": "5931c92dfc6277894243a94896b2a0f26cc25b2d",
  "why": "Continuous integration builds BAIFAI at this commit and checks every program with it. The published verified.json must come from a clean checkout of it. Change it in a pull request of its own and regenerate verified.json."
 }

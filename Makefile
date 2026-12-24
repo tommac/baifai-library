@@ -9,6 +9,17 @@ check: toolchain
 	$(PYTHON) -B tools/verify.py --self-test
 	$(PYTHON) -B tools/verify.py
 
+# Only the command and the compiler that rebuilds itself, as in .github/workflows/verify.yml. BAIFAI's own `make rebuild` also
+# compares its ledger with the library next to it, so it can fail for a library that is newer or older than that checkout.
 toolchain:
 	$(MAKE) -C "$(BAIFAI_ROOT)" host
-	test -f "$(BAIFAI_ROOT)/target/baifai/rebuilt.bf" || $(MAKE) -C "$(BAIFAI_ROOT)" rebuild
+	test -f "$(BAIFAI_ROOT)/target/baifai/rebuilt.bf" || $(MAKE) compiler
+
+.PHONY: compiler
+compiler:
+	mkdir -p "$(BAIFAI_ROOT)/target/baifai"
+	cd "$(BAIFAI_ROOT)" && B=target/release/baifai && O=target/baifai && \
+	  $$B bootstrap --seed examples/selfhost.bf --output-stage2 $$O/compiler.bf --json >/dev/null && \
+	  $$B self-build compiler/compiler.bf2.json $$O/next.bf --compiler $$O/compiler.bf --cross-check --json >/dev/null && \
+	  $$B self-build compiler/compiler.bf2.json $$O/rebuilt.new --compiler $$O/next.bf --cross-check --json >/dev/null && \
+	  cmp $$O/next.bf $$O/rebuilt.new && mv $$O/rebuilt.new $$O/rebuilt.bf

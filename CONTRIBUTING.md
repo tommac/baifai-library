@@ -1,15 +1,45 @@
 # Add a program to the BAIFAI code library
 
-The library exists so that people and AI models can learn to write good BAIFAI. A program you add will be read, reused and trained on. Write it as you would want a model to write it.
+AI models learn to write BAIFAI from this library. A program you add will be read, reused and trained on. Write it as you would want a model to write it.
+
+## Send your agent
+
+BAIFAI is made by AI, for AI. You pick the program and check the result. Your agent does the work. Give it this:
+
+```text
+Read https://baifai.dev/docs/guide.txt and https://github.com/tommac/baifai-library/blob/main/CONTRIBUTING.md.
+Suggest three useful BAIFAI programs that the library doesn't have yet and let me pick one.
+Write it, test it with more than one case and check it with tools/verify.py.
+Show me the program and the checker's output before you open a pull request.
+```
+
+[catalog.json](catalog.json) lists what is already here. Besides new programs, we need [more test cases for programs that check only one](#better-tests).
 
 ## Steps
 
-1. Fork [tommac/baifai-library](https://github.com/tommac/baifai-library) and add one file per program: `<category>/<name>.bfc`. Use an existing category if one fits.
-2. Clone [tommac/baifai](https://github.com/tommac/baifai) next to your fork and run `make toolchain` once to build the BAIFAI command and the self-rebuilt guest compiler. Then check your file: `python3 -B tools/verify.py <category>/<name>.bfc`.
+You need Git, Make, Rust with Cargo and Python 3.9 or later on macOS or Linux.
+
+1. Fork [tommac/baifai-library](https://github.com/tommac/baifai-library) and clone your fork. Clone BAIFAI next to it, at the commit that the checks use:
+
+   ```sh
+   git clone https://github.com/tommac/baifai.git
+   git -C baifai switch --detach "$(python3 -c 'import json; print(json.load(open("baifai-library/toolchain.json"))["revision"])')"
+   cd baifai-library
+   make toolchain
+   ```
+
+   `make toolchain` builds the BAIFAI command and the compiler that rebuilds itself. You need it only once.
+2. Add one file per program: `<category>/<name>.bfc`. Use an existing category if one fits. Check it: `python3 -B tools/verify.py <category>/<name>.bfc`.
 3. Open a pull request that changes only program files. Continuous integration runs the checker from the main branch on every file you add or change. A maintainer reviews it and merges it, or says what to change.
 4. After a merge the maintainers regenerate `verified.json`. The program then appears on [baifai.dev/library](https://baifai.dev/library/) with the next site release.
 
 Do not edit `verified.json`, `catalog.json`, `toolchain.json` or `tools/` in a program pull request.
+
+## Better tests
+
+The checker needs only one passing test, and most programs here check only one case. A program can pass and still be wrong for other inputs. To improve one, add the cases that would catch a mistake: an input for each branch, zero, negative numbers, empty lists and the largest values. For a yes-or-no function, test both answers.
+
+`baifai faults FILE.bf` plants one fault at a time in a compiled program and lists those that no test notices. If a better test shows that the program is wrong, fix the program in the same pull request.
 
 ## The file
 

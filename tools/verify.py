@@ -21,7 +21,7 @@ A verified program that also passes `baifai build-total` (Zero-Crash Proof-Carry
 Total Gate) is marked proven.
 
 The BAIFAI toolchain comes from a checkout of tommac/baifai: BAIFAI_ROOT, by default
-../baifai next to this repository, built with `make host rebuild` (toolchain.json pins the
+../baifai next to this repository, built with `make toolchain` here (toolchain.json pins the
 revision that continuous integration uses). Every attempt, passing or failing, is kept in
 target/results.jsonl.
 """
@@ -305,9 +305,9 @@ def self_test():
 
 def main():
     if not BAIFAI.is_file():
-        sys.exit(f"no BAIFAI command at {BAIFAI}; run `make host rebuild` in {ROOT} or set BAIFAI_ROOT")
+        sys.exit(f"no BAIFAI command at {BAIFAI}; run `make toolchain` or set BAIFAI_ROOT")
     if not COMPILER.is_file():
-        sys.exit(f"no guest compiler at {COMPILER}; run `make rebuild` in {ROOT} or set BAIFAI_ROOT")
+        sys.exit(f"no guest compiler at {COMPILER}; run `make toolchain` or set BAIFAI_ROOT")
     if sys.argv[1:] == ["--self-test"]:
         self_test()
     files = sys.argv[1:]

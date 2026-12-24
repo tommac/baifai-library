@@ -2,11 +2,11 @@
  "library": "BAIFAI code library",
  "license": "MIT",
  "compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
- "host_sha256": "9f385ce8b1570120a24d5ed2e6847a8866788f6f75ed59fe8881f8f3c5b83b93",
+ "host_sha256": "7ff761cb155c17a9a6b624ff146b429f706dd828df6cf9dd625718962b6fe538",
  "toolchain": {
   "repository": "https://github.com/tommac/baifai",
-  "revision": "92172b007791c7fc9d77f2918a0aeeb5dbaa4e7a",
-  "dirty": true
+  "revision": "5931c92dfc6277894243a94896b2a0f26cc25b2d",
+  "dirty": false
  },
  "counts": {
   "checked": 1008,

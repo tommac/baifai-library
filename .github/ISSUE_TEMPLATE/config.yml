@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a program
+    url: https://github.com/tommac/baifai-library/blob/main/CONTRIBUTING.md
+    about: Open a pull request. No issue is needed first.
+  - name: Report a problem with the language or the checker
+    url: https://github.com/tommac/baifai/issues/new/choose
+    about: The compiler and the checker live in tommac/baifai.

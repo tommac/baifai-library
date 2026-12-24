@@ -1,0 +1,26 @@
+name: Wrong program
+description: A program in the library gives a wrong answer or doesn't do what its description says.
+title: "Wrong: "
+labels: ["wrong program"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Program
+      placeholder: 11_calendar/0767_zellers_weekday.bfc
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Input, its answer and the right answer
+      description: A failing test is best, such as `(assert (== (@f 3) 9))`.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How you know the right answer
+      description: A definition, a formula or a standard.
+    validations:
+      required: true

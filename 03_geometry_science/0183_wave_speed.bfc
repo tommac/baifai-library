@@ -1,0 +1,6 @@
+!bf2 p0183_wave_speed
+; Compute wave speed from frequency and wavelength.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn wave_speed(I I)->I:(smul $0 $1)
+test check:(assert (== (@wave_speed 3 4) 12))

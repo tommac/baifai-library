@@ -1,0 +1,6 @@
+!bf2 p0138_cross_product_2d
+; Compute the scalar 2D cross product.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cross_product_2d(I I I I)->I:(ssub (smul $0 $3) (smul $1 $2))
+test check:(assert (== (@cross_product_2d 1 2 3 4) -2))

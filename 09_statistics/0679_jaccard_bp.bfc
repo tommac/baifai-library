@@ -1,0 +1,6 @@
+!bf2 p0679_jaccard_bp
+; Compute Jaccard similarity in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn jaccard_bp(I I I)->I:(sdiv_or (smul $0 10000) (ssub (sadd $1 $2) $0) 0)
+test check:(assert (== (@jaccard_bp 3 5 6) 3750))

@@ -1,0 +1,5 @@
+!bf2 p0694_map_insert_lookup
+; Insert a string key and retrieve its value.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(S I)->I:(map_get (map_put (map_new S I) $0 $1) $0)
+test check:(assert (== (@main "answer" 42) (some O<I> 42)))

@@ -1,0 +1,6 @@
+!bf2 p0592_bit_gray_encode
+; Convert a binary word to Gray code.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_gray_encode(I)->I:(bxor $0 (ushr $0 1))
+test check:(assert (== (@bit_gray_encode 81985529216486895) 122415038911621912))

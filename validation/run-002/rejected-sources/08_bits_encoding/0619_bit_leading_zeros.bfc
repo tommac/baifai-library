@@ -1,0 +1,6 @@
+!bf2 p0619_bit_leading_zeros
+; Count leading zero bits, returning 64 for zero.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $1 0 64):(if (| (== $1 64) (!= (bits $0 63 1) 0)) $1 (@loop (shl $0 1) (+ $1 1)))
+fn main(I)->I:(@loop $0 0)
+test check:(do (assert (== (@main 1) 63)) (assert (== (@main -1) 0)) (assert (== (@main 0) 64)))

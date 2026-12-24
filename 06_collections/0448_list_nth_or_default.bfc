@@ -1,0 +1,6 @@
+!bf2 p0448_list_nth_or_default
+; Return an indexed item or a default for negative and out-of-range indices.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_nth_or_default([I] I I)->I:(get_or $0 $1 $2)
+test check:(do (assert (== (@list_nth_or_default (list I 7 8) 1 -1) 8)) (assert (== (@list_nth_or_default (list I 7 8) -1 -1) -1)))

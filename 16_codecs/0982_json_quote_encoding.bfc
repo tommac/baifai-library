@@ -1,0 +1,6 @@
+!bf2 p0982_json_quote_encoding
+; Encode a JSON quote escape.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn json_quote_encoding()->S:"\""
+test check:(assert (== (@json_quote_encoding ) "\""))

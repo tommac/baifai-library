@@ -1,0 +1,6 @@
+!bf2 p0943_trace_2x2
+; Compute a two-by-two matrix trace.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn trace_2x2(I I I I)->I:(sadd $0 $3)
+test check:(assert (== (@trace_2x2 1 2 3 4) 5))

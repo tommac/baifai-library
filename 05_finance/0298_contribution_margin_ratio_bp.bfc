@@ -1,0 +1,6 @@
+!bf2 p0298_contribution_margin_ratio_bp
+; Compute contribution margin ratio in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn contribution_margin_ratio_bp(I I I)->I:(sdiv_or (smul (ssub $0 $1) 10000) $0 $2)
+test check:(assert (== (@contribution_margin_ratio_bp 50 30 0) 4000))

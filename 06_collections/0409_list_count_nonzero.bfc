@@ -1,0 +1,7 @@
+!bf2 p0409_list_count_nonzero
+; Count nonzero list items.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (if (!= $1 0) 1 0))
+fn list_count_nonzero([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_count_nonzero (list I 3 2 5 4)) 4))

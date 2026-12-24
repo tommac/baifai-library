@@ -1,0 +1,6 @@
+!bf2 p0689_list_mean_absolute_deviation_zero
+; Compute mean absolute deviation from zero.
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step(I I):(sadd $0 (if (< $1 0) (ssub 0 $1) $1))
+fn main([I])->I:(let ((r (fold $0 0 @step))) (sdiv_or r (list_len $0) 0))
+test check:(assert (== (@main (list I -2 4 -6)) 4))

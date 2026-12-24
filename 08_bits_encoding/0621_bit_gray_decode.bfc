@@ -1,0 +1,6 @@
+!bf2 p0621_bit_gray_decode
+; Decode Gray code by prefix-xor propagation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_gray_decode(I)->I:(let ((a (bxor $0 (ushr $0 1))) (b (bxor a (ushr a 2))) (c (bxor b (ushr b 4))) (d (bxor c (ushr c 8))) (e (bxor d (ushr d 16)))) (bxor e (ushr e 32)))
+test check:(do (assert (== (@bit_gray_decode 13) 9)) (assert (== (@bit_gray_decode 0) 0)))

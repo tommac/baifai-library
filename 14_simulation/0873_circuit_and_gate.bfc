@@ -1,0 +1,6 @@
+!bf2 p0873_circuit_and_gate
+; Simulate a two-input AND gate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn circuit_and_gate(I I)->I:(band $0 $1)
+test check:(assert (== (@circuit_and_gate 1 1) 1))

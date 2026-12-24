@@ -1,0 +1,6 @@
+!bf2 p0177_ohms_law_current
+; Compute current from voltage and resistance.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn ohms_law_current(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(assert (== (@ohms_law_current 12 3 0) 4))

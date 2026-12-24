@@ -1,0 +1,6 @@
+!bf2 p0991_format_decimal
+; Format a signed integer including the minimum i64 value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn format_decimal(I)->S:(i64_to_str $0)
+test check:(do (assert (== (@format_decimal 42) "42")) (assert (== (@format_decimal -9223372036854775808) "-9223372036854775808")))

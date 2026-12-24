@@ -1,0 +1,6 @@
+!bf2 p0682_manhattan_distance
+; Compute Manhattan distance in two dimensions.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn manhattan_distance(I I I I)->I:(let ((a (ssub $0 $2)) (b (ssub $1 $3))) (sadd (if (< a 0) (ssub 0 a) a) (if (< b 0) (ssub 0 b) b)))
+test check:(assert (== (@manhattan_distance 1 2 4 6) 7))

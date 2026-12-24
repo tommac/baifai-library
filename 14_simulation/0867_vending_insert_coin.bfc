@@ -1,0 +1,6 @@
+!bf2 p0867_vending_insert_coin
+; Add a coin to vending credit with saturation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn vending_insert_coin(I I)->I:(sadd $0 $1)
+test check:(assert (== (@vending_insert_coin 50 25) 75))

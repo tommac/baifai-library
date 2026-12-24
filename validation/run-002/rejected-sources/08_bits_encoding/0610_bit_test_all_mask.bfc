@@ -1,0 +1,5 @@
+!bf2 p0610_bit_test_all_mask
+; Test whether every masked bit is set.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I)->I:(== (band $0 $1) $1)
+test check:(assert (== (@main 4660 3855) 0))

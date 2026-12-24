@@ -1,0 +1,6 @@
+!bf2 p0293_gross_margin_bp
+; Compute gross margin in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn gross_margin_bp(I I I)->I:(sdiv_or (smul (ssub $0 $1) 10000) $0 $2)
+test check:(assert (== (@gross_margin_bp 500 320 0) 3600))

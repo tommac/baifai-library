@@ -1,0 +1,7 @@
+!bf2 p0378_filter_zero
+; Keep only zero integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(== $0 0)
+fn filter_zero([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_zero (list I -10 -3 0 2 5 10 15 42)) (list I 0)))

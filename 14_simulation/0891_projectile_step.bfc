@@ -1,0 +1,6 @@
+!bf2 p0891_projectile_step
+; Advance 2D projectile state under constant gravity.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn projectile_step(I I I I I)->(* I I I I):(tup (sadd $0 $2) (sadd $1 $3) $2 (sadd $3 $4))
+test check:(assert (== (@projectile_step 0 0 2 10 -1) (tup 2 10 2 9)))

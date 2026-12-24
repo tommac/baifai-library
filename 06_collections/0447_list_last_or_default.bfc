@@ -1,0 +1,6 @@
+!bf2 p0447_list_last_or_default
+; Return the last list item or a caller-selected default.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_last_or_default([I] I)->I:(get_or $0 (- (list_len $0) 1) $1)
+test check:(do (assert (== (@list_last_or_default (list I 7 8) -1) 8)) (assert (== (@list_last_or_default (list I) -1) -1)))

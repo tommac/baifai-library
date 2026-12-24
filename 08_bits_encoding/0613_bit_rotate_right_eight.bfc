@@ -1,0 +1,6 @@
+!bf2 p0613_bit_rotate_right_eight
+; Rotate a word right by eight using two shifts.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_rotate_right_eight(I I)->I:(bor (ushr $0 8) (shl $0 56))
+test check:(assert (== (@bit_rotate_right_eight 4660 3855) 3746994889972252690))

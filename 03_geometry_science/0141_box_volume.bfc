@@ -1,0 +1,6 @@
+!bf2 p0141_box_volume
+; Compute rectangular box volume.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn box_volume(I I I)->I:(smul (smul $0 $1) $2)
+test check:(assert (== (@box_volume 3 4 5) 60))

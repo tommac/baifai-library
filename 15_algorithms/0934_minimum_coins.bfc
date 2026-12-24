@@ -1,0 +1,6 @@
+!bf2 p0934_minimum_coins
+; Compute minimum coins from denominations 1, 3, and 4 by recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn minimum_coins(I)->I ~ (clamp $0 0 100000):(if (<= $0 0) 0 (let ((a (+ 1 (@minimum_coins (ssub $0 1)))) (b (if (>= $0 3) (+ 1 (@minimum_coins (ssub $0 3))) 1000000)) (c (if (>= $0 4) (+ 1 (@minimum_coins (ssub $0 4))) 1000000)) (m (if (< a b) a b))) (if (< c m) c m)))
+test check:(assert (== (@minimum_coins 6) 2))

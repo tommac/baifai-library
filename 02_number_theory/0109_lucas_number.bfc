@@ -1,0 +1,7 @@
+!bf2 p0109_lucas_number
+; Compute the nth Lucas number using an iterative pair.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $0 0 100000):(if (<= $0 0) $1 (@loop (- $0 1) $2 (sadd $1 $2)))
+fn lucas_number(I)->I:(if (< $0 0) 0 (@loop $0 2 1))
+test check:(do (assert (== (@lucas_number 0) 2)) (assert (== (@lucas_number 6) 18)))

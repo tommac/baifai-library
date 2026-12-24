@@ -1,0 +1,7 @@
+!bf2 p0691_list_harmonic_denominator
+; Compute harmonic-mean denominator using scaled reciprocals.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step(I I)->I:(sadd $0 (sdiv_or 1000 $1 0))
+fn list_harmonic_denominator([I])->I:(let ((r (fold $0 0 @step))) r)
+test check:(assert (== (@list_harmonic_denominator (list I 2 4 5)) 950))

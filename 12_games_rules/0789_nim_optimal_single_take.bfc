@@ -1,0 +1,6 @@
+!bf2 p0789_nim_optimal_single_take
+; Compute the winning take from a heap capped at three.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nim_optimal_single_take(I)->I:(let ((r (smod_or $0 4 0))) (if (== r 0) 0 r))
+test check:(assert (== (@nim_optimal_single_take 7) 3))

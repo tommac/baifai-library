@@ -1,0 +1,9 @@
+!bf2 p0994_hex_encode_bytes
+; Encode arbitrary bytes as lowercase hexadecimal.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn digit(I)->I:(if (< $0 10) (sadd 48 $0) (sadd 87 $0))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push (list_push $0 (@digit (bits b 4 4))) (@digit (bits b 0 4))))
+fn hex_encode_bytes(Bytes)->S:(match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len $0)) (list I) @step $0))) ((_) "") ((s) s))
+test check:(assert (== (@hex_encode_bytes b"00FF2A") "00ff2a"))

@@ -1,0 +1,6 @@
+!bf2 p0339_standard_deduction_taxable
+; Compute taxable income after a deduction, never below zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn standard_deduction_taxable(I I)->I:(if (> $1 $0) 0 (ssub $0 $1))
+test check:(assert (== (@standard_deduction_taxable 50000 12000) 38000))

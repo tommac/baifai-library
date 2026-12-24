@@ -1,0 +1,6 @@
+!bf2 p0119_circle_area_pi_scaled
+; Compute circle area with pi scaled to 355/113.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn circle_area_pi_scaled(I)->I:(sdiv_or (smul 355 (smul $0 $0)) 113 0)
+test check:(assert (== (@circle_area_pi_scaled 7) 153))

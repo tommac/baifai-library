@@ -1,0 +1,6 @@
+!bf2 p0949_modular_add
+; Compute modular addition with wrapping operands reduced first.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn modular_add(I I I)->I:(smod_or (sadd (smod_or $0 $2 0) (smod_or $1 $2 0)) $2 0)
+test check:(assert (== (@modular_add 8 9 7) 3))

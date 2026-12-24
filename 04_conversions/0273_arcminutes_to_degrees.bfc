@@ -1,0 +1,6 @@
+!bf2 p0273_arcminutes_to_degrees
+; Convert arcminutes to whole degrees.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn arcminutes_to_degrees(I)->I:(sdiv_or $0 60 0)
+test check:(assert (== (@arcminutes_to_degrees 180) 3))

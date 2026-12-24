@@ -1,0 +1,6 @@
+!bf2 p0955_finite_difference_central
+; Estimate derivative with a central difference.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn finite_difference_central(I I I)->I:(sdiv_or (ssub $1 $0) (smul 2 $2) 0)
+test check:(assert (== (@finite_difference_central 1 5 2) 1))

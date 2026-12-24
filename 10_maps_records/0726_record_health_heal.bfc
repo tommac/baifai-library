@@ -1,0 +1,6 @@
+!bf2 p0726_record_health_heal
+; Apply healing with health clamped to maximum.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_health_heal((* I I) I)->(* I I):(tup (.0 $0) (clamp (sadd (.1 $0) $1) 0 100))
+test check:(assert (== (.1 (@record_health_heal (tup 9 95) 10)) 100))

@@ -1,0 +1,7 @@
+!bf2 p0551_string_trim_right_spaces
+; Remove trailing ASCII spaces by testing the final byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(S I)->S ~ (clamp $1 0 100000):(if (<= $1 0) "" (if (== (str_slice $0 (- $1 1) $1) (some O<S> " ")) (@loop $0 (- $1 1)) (match (str_slice $0 0 $1) ((_) "") ((s) s))))
+fn string_trim_right_spaces(S)->S:(@loop $0 (str_len $0))
+test check:(assert (== (@string_trim_right_spaces " Baifai  ") " Baifai"))

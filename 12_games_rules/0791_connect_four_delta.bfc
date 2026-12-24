@@ -1,0 +1,6 @@
+!bf2 p0791_connect_four_delta
+; Return the next row index for a four-cell line step.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn connect_four_delta(I I)->I:(sadd $0 $1)
+test check:(assert (== (@connect_four_delta 2 1) 3))

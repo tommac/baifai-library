@@ -1,0 +1,6 @@
+!bf2 p0587_bit_arithmetic_right_thirty_two
+; Arithmetic-shift right by thirty-two.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_arithmetic_right_thirty_two(I)->I:(>> $0 32)
+test check:(assert (== (@bit_arithmetic_right_thirty_two 81985529216486895) 19088743))

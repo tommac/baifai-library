@@ -1,0 +1,6 @@
+!bf2 p0841_validate_rgb
+; Require three byte-sized color channels.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_rgb(I I I)->B:(& (& (>= $0 0) (<= $0 255)) (& (& (>= $1 0) (<= $1 255)) (& (>= $2 0) (<= $2 255))))
+test check:(assert (== (@validate_rgb 1 2 255) true))

@@ -1,0 +1,6 @@
+!bf2 p0050_triangle_perimeter
+; Calculate the perimeter of a triangle from three side lengths.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn triangle_perimeter(I I I)->I:(sadd (sadd $0 $1) $2)
+test check:(assert (== (@triangle_perimeter 3 4 5) 12))

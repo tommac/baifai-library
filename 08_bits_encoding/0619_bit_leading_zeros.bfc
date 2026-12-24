@@ -1,0 +1,7 @@
+!bf2 p0619_bit_leading_zeros
+; Count leading zero bits, returning 64 for zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp (ssub 64 $1) 0 64):(if (| (== $1 64) (!= (bits $0 63 1) 0)) $1 (@loop (shl $0 1) (+ $1 1)))
+fn bit_leading_zeros(I)->I:(@loop $0 0)
+test check:(do (assert (== (@bit_leading_zeros 1) 63)) (assert (== (@bit_leading_zeros -1) 0)) (assert (== (@bit_leading_zeros 0) 64)))

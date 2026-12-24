@@ -1,0 +1,6 @@
+!bf2 p0297_contribution_margin
+; Compute contribution margin per unit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn contribution_margin(I I)->I:(ssub $0 $1)
+test check:(assert (== (@contribution_margin 50 30) 20))

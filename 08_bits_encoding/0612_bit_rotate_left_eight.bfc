@@ -1,0 +1,6 @@
+!bf2 p0612_bit_rotate_left_eight
+; Rotate a word left by eight using two shifts.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_rotate_left_eight(I I)->I:(bor (shl $0 8) (ushr $0 56))
+test check:(assert (== (@bit_rotate_left_eight 4660 3855) 1192960))

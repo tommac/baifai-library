@@ -1,0 +1,6 @@
+!bf2 p0681_euclidean_distance_squared
+; Compute squared Euclidean distance in two dimensions.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn euclidean_distance_squared(I I I I)->I:(sadd (smul (ssub $0 $2) (ssub $0 $2)) (smul (ssub $1 $3) (ssub $1 $3)))
+test check:(assert (== (@euclidean_distance_squared 1 2 4 6) 25))

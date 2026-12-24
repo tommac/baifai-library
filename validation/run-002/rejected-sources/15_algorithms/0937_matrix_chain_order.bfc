@@ -1,0 +1,6 @@
+!bf2 p0937_matrix_chain_order
+; Compute minimum scalar multiplication cost for unit dimensions as a recurrence example.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(I I)->I ~ (clamp (ssub $1 $0) 0 100000):(if (>= (+ $0 1) $1) 0 (fold (range (+ $0 1) (ssub $1 (+ $0 1))) 9223372036854775807 @cut $0 $1))
+fn cut(I I I I)->I:(let ((c (sadd (sadd (@main $2 $1) (@main $1 $3)) $1))) (if (< c $0) c $0))
+test check:(assert (== (@main 0 1) 0))

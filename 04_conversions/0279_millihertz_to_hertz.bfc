@@ -1,0 +1,6 @@
+!bf2 p0279_millihertz_to_hertz
+; Convert millihertz to whole hertz.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn millihertz_to_hertz(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@millihertz_to_hertz 2500) 2))

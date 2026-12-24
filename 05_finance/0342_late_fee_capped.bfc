@@ -1,0 +1,6 @@
+!bf2 p0342_late_fee_capped
+; Compute a late fee capped at a maximum.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn late_fee_capped(I I I)->I:(let ((fee (sdiv_or (smul $0 $1) 100 0))) (if (> fee $2) $2 fee))
+test check:(assert (== (@late_fee_capped 1000 20 100) 100))

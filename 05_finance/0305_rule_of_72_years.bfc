@@ -1,0 +1,6 @@
+!bf2 p0305_rule_of_72_years
+; Estimate doubling time using the Rule of 72.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn rule_of_72_years(I I)->I:(sdiv_or 72 $0 $1)
+test check:(assert (== (@rule_of_72_years 8 0) 9))

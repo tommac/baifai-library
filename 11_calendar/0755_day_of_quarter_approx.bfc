@@ -1,0 +1,6 @@
+!bf2 p0755_day_of_quarter_approx
+; Compute zero-based day within a 90-day quarter approximation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn day_of_quarter_approx(I)->I:(smod_or (ssub $0 1) 90 0)
+test check:(assert (== (@day_of_quarter_approx 100) 9))

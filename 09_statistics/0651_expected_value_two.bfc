@@ -1,0 +1,6 @@
+!bf2 p0651_expected_value_two
+; Compute an expected value from two integer outcomes and weights.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn expected_value_two(I I I I I)->I:(sdiv_or (sadd (smul $0 $1) (smul $2 $3)) $4 0)
+test check:(assert (== (@expected_value_two 10 1 20 3 4) 17))

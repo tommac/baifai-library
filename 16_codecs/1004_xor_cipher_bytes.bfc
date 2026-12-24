@@ -1,0 +1,8 @@
+!bf2 p1004_xor_cipher_bytes
+; Xor a byte buffer with a repeating one-byte key.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes I)->[I]:(list_push $0 (bxor (@at $2 $1) $3))
+fn xor_cipher_bytes(Bytes I)->Bytes:(u8_list_to_bytes (fold (range 0 (bytes_len $0)) (list I) @step $0 $1))
+test check:(assert (== (@xor_cipher_bytes (str_to_bytes "abc") 1) (str_to_bytes "`cb")))

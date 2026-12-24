@@ -1,0 +1,8 @@
+!bf2 p0007_safe_remainder
+; Compute a remainder with a fallback for a zero divisor.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn safe_remainder(I I I)->I:(smod_or $0 $1 $2)
+test check:(do
+  (assert (== (@safe_remainder 85 10 -1) 5))
+  (assert (== (@safe_remainder 85 0 -1) -1)))

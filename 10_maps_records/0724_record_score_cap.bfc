@@ -1,0 +1,6 @@
+!bf2 p0724_record_score_cap
+; Cap a score at 100 while preserving player id.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_score_cap((* I I) I)->(* I I):(tup (.0 $0) (clamp (sadd (.1 $0) $1) 0 100))
+test check:(assert (== (.1 (@record_score_cap (tup 9 95) 10)) 100))

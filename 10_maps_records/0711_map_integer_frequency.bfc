@@ -1,0 +1,7 @@
+!bf2 p0711_map_integer_frequency
+; Count integer occurrences in a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({I I} I)->{I I}:(map_put $0 $1 (sadd (get_or $0 $1 0) 1))
+fn map_integer_frequency([I])->{I I}:(fold $0 (map_new I I) @step)
+test check:(assert (== (get_or (@map_integer_frequency (list I 2 1 2 2)) 2 0) 3))

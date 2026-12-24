@@ -1,0 +1,7 @@
+!bf2 p0707_map_filter_positive
+; Keep only entries with positive values.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({S I} S {S I})->{S I}:(let ((v (get_or $2 $1 0))) (if (> v 0) (map_put $0 $1 v) $0))
+fn map_filter_positive({S I})->{S I}:(fold (map_keys $0) (map_new S I) @step $0)
+test check:(assert (== (map_len (@map_filter_positive (map_put (map_put (map_new S I) "a" -2) "b" 3))) 1))

@@ -1,0 +1,6 @@
+!bf2 p0850_validate_hex_length
+; Require exactly six hexadecimal digits after a color prefix has been removed.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_hex_length(S)->B:(== (str_len $0) 6)
+test check:(assert (== (@validate_hex_length "C0ffee") true))

@@ -1,0 +1,9 @@
+!bf2 p0929_longest_common_subsequence
+; Compute LCS length for two ASCII strings by measured recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn tail(S)->S:(match (str_slice $0 1 (str_len $0)) ((_) "") ((s) s))
+fn eq(S S)->B:(== (str_slice $0 0 1) (str_slice $1 0 1))
+fn longest_common_subsequence(S S)->I ~ (clamp (sadd (str_len $0) (str_len $1)) 0 100000):
+ (if (| (== $0 "") (== $1 "")) 0 (if (@eq $0 $1) (+ 1 (@longest_common_subsequence (@tail $0) (@tail $1))) (let ((a (@longest_common_subsequence (@tail $0) $1)) (b (@longest_common_subsequence $0 (@tail $1)))) (if (> a b) a b))))
+test check:(assert (== (@longest_common_subsequence "abcde" "ace") 3))

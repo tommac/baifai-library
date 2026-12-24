@@ -1,0 +1,6 @@
+!bf2 p0330_current_ratio_scaled
+; Compute current ratio scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn current_ratio_scaled(I I I)->I:(sdiv_or (smul $0 1000) $1 $2)
+test check:(assert (== (@current_ratio_scaled 500 250 0) 2000))

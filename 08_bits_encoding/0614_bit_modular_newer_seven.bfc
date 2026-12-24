@@ -1,0 +1,6 @@
+!bf2 p0614_bit_modular_newer_seven
+; Compare seven-bit wrapping counters with Baifai’s newer intrinsic.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_modular_newer_seven(I I)->I:(b2i (newer $0 $1 7))
+test check:(assert (== (@bit_modular_newer_seven 130 127) 1))

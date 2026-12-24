@@ -1,0 +1,6 @@
+!bf2 p0143_box_space_diagonal_squared
+; Compute squared space diagonal of a rectangular box.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn box_space_diagonal_squared(I I I)->I:(sadd (sadd (smul $0 $0) (smul $1 $1)) (smul $2 $2))
+test check:(assert (== (@box_space_diagonal_squared 3 4 5) 50))

@@ -1,0 +1,6 @@
+!bf2 p0541_string_concatenate
+; Concatenate two immutable strings.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_concatenate(S S)->S:(str_concat $0 $1)
+test check:(assert (== (@string_concatenate "Bai" "fai") "Baifai"))

@@ -1,0 +1,6 @@
+!bf2 p0318_currency_exchange_integer
+; Convert an amount with a scaled exchange rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn currency_exchange_integer(I I I I)->I:(sdiv_or (smul $0 $1) $2 $3)
+test check:(assert (== (@currency_exchange_integer 100 85 100 0) 85))

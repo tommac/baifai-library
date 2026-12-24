@@ -1,0 +1,6 @@
+!bf2 p0308_commission_amount
+; Compute commission from sales and basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn commission_amount(I I)->I:(sdiv_or (smul $0 $1) 10000 0)
+test check:(assert (== (@commission_amount 20000 250) 500))

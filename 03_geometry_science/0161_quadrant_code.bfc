@@ -1,0 +1,6 @@
+!bf2 p0161_quadrant_code
+; Return the Cartesian quadrant code 1..4, or 0 on an axis.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn quadrant_code(I I)->I:(if (== $0 0) 0 (if (== $1 0) 0 (if (> $0 0) (if (> $1 0) 1 4) (if (> $1 0) 2 3))))
+test check:(assert (== (@quadrant_code -3 4) 2))

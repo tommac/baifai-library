@@ -1,0 +1,7 @@
+!bf2 p0703_map_merge_right
+; Merge two maps, preferring values from the right map.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({S I} S {S I})->{S I}:(map_put $0 $1 (get_or $2 $1 0))
+fn map_merge_right({S I} {S I})->{S I}:(fold (map_keys $1) $0 @step $1)
+test check:(assert (== (get_or (@map_merge_right (map_put (map_new S I) "x" 1) (map_put (map_new S I) "x" 2)) "x" 0) 2))

@@ -1,0 +1,6 @@
+!bf2 p0142_box_surface_area
+; Compute rectangular box surface area.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn box_surface_area(I I I)->I:(smul 2 (sadd (sadd (smul $0 $1) (smul $1 $2)) (smul $0 $2)))
+test check:(assert (== (@box_surface_area 3 4 5) 94))

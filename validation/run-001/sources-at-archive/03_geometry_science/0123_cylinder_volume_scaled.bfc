@@ -1,0 +1,5 @@
+!bf2 p0123_cylinder_volume_scaled
+; Compute cylinder volume with pi scaled to 355/113.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I)->I:(sdiv_or (smul 355 (smul (smul $0 $0) $1)) 113 0)
+test check:(assert (== (@main 3 7) 1979))

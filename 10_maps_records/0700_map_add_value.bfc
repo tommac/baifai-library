@@ -1,0 +1,6 @@
+!bf2 p0700_map_add_value
+; Add a signed delta to a map value with a zero default.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_add_value({S I} S I)->{S I}:(map_put $0 $1 (sadd (get_or $0 $1 0) $2))
+test check:(assert (== (get_or (@map_add_value (map_new S I) "x" 5) "x" 0) 5))

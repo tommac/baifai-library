@@ -1,0 +1,8 @@
+!bf2 p0031_same_sign
+; Test whether two nonzero integers have the same sign.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn same_sign(I I)->B:(| (& (< $0 0) (< $1 0)) (& (> $0 0) (> $1 0)))
+test check:(do
+  (assert (== (@same_sign -2 -8) true))
+  (assert (== (@same_sign -2 8) false)))

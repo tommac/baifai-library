@@ -1,0 +1,5 @@
+!bf2 p0725_record_health_damage
+; Apply damage with health clamped to zero.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (clamp (ssub (.1 $0) $1) 0 100))
+test check:(assert (== (.0 (@main (tup 9 20) 3)) 0))

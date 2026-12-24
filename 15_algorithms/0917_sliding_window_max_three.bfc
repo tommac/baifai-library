@@ -1,0 +1,7 @@
+!bf2 p0917_sliding_window_max_three
+; Compute maxima for every three-item sliding window.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I [I])->[I] ~ (clamp (ssub (list_len $0) $1) 0 100000):(if (> (+ $1 3) (list_len $0)) $2 (let ((a (get_or $0 $1 0)) (b (get_or $0 (+ $1 1) 0)) (c (get_or $0 (+ $1 2) 0)) (m (if (> a b) a b))) (@loop $0 (+ $1 1) (list_push $2 (if (> c m) c m)))))
+fn sliding_window_max_three([I])->[I]:(@loop $0 0 (list I))
+test check:(assert (== (@sliding_window_max_three (list I 1 3 2 4)) (list I 3 4)))

@@ -1,0 +1,6 @@
+!bf2 p0094_nth_hexagonal_number
+; Compute the nth hexagonal number.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nth_hexagonal_number(I)->I:(smul $0 (ssub (smul 2 $0) 1))
+test check:(assert (== (@nth_hexagonal_number 5) 45))

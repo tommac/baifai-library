@@ -1,0 +1,7 @@
+!bf2 p0429_list_decimal_accumulate
+; Interpret items as decimal digits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd (smul $0 10) $1)
+fn list_decimal_accumulate([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_decimal_accumulate (list I 3 2 5 4)) 3254))

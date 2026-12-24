@@ -1,0 +1,820 @@
+{
+  "run": 1,
+  "programs": 554,
+  "compiled": 486,
+  "tested": 464,
+  "failed": 90,
+  "note": "Attempts preserve original rejection hashes and diagnostics. Sources-at-archive are snapshots taken later; 79 failed source files had already changed and are not represented as exact rejected bytes.",
+  "rejections": [
+    {
+      "id": 1,
+      "name": "hello_world",
+      "path": "01_basics/0001_hello_world.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "29dcb01ed1600755d29a89377a3adf3dfa6a848d64123296fc7deee127c3ca86",
+      "archived_source_sha256": "5a3ebee7f74d74d39d18fb7450fce26a15888842c9fb3421a75cec0012b960c1"
+    },
+    {
+      "id": 18,
+      "name": "floor_average",
+      "path": "01_basics/0018_floor_average.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "98b4d9007c7c58c448b0aec56c01899308085f2c7aa3be781dcda5867442444a",
+      "archived_source_sha256": "58425fd0b9401a8591e49d79c59a8c0888a0dc58dd6b50ad88d3358b827f7ea2"
+    },
+    {
+      "id": 84,
+      "name": "integer_square_root",
+      "path": "02_number_theory/0084_integer_square_root.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "d8baf5cfbf4f292f5a82e6157167bff204f4e4928c43349760020bab1099a332",
+      "archived_source_sha256": "3b0c6aff94afd41c5b70ca50cf108ee3c028747de9fae18ea8754126e118cbb9"
+    },
+    {
+      "id": 106,
+      "name": "binomial_coefficient",
+      "path": "02_number_theory/0106_binomial_coefficient.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "c05d473f8ddfa1dbf7c72f778163495ef696a64bd8f341a98588775a9f448fc6",
+      "archived_source_sha256": "6678a58283a960121b05e1e3df40c3fd578e2f86bf12be17b97a53bb8acae2bb"
+    },
+    {
+      "id": 107,
+      "name": "catalan_number",
+      "path": "02_number_theory/0107_catalan_number.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "aa2f79052ef86152f79ca2c54112c57f36a8db98ae6f946bdb7546bc7c37350b",
+      "archived_source_sha256": "0249c8e2d0982f2e637b702482334a65b4ff14a16e6bab081f378f8c27d24b6f"
+    },
+    {
+      "id": 112,
+      "name": "padovan_number",
+      "path": "02_number_theory/0112_padovan_number.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "e6b2449fd0809458a88c44d83b39b05bfe0a514213ba06682c91f3bb3e1c689f",
+      "archived_source_sha256": "7df265de12f7ab4f4c8f1d468f2f1afb540276229f3c24cc58eb5c5552927ef3"
+    },
+    {
+      "id": 117,
+      "name": "factoradic_rank_sum",
+      "path": "02_number_theory/0117_factoradic_rank_sum.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "120df24c04ab72ad98b482eab8e6873c29477c790ea73c1636e7c58e00d95c39",
+      "archived_source_sha256": "d002619d5d5d7068953da53cf9db68e9e0ca34dc9cfc2093883ddf2c70491b05"
+    },
+    {
+      "id": 118,
+      "name": "circle_circumference_twice_pi_scaled",
+      "path": "03_geometry_science/0118_circle_circumference_twice_pi_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "d0ae7b0131767581f1d66448894c55cab5ddfbafeced6a40a50569e0e650941f",
+      "archived_source_sha256": "d0ae7b0131767581f1d66448894c55cab5ddfbafeced6a40a50569e0e650941f"
+    },
+    {
+      "id": 120,
+      "name": "sphere_volume_three_scaled",
+      "path": "03_geometry_science/0120_sphere_volume_three_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "1a7d8f3d3ae7fc305b70604799233564654b958e3518356dcd4547bf7ebc7904",
+      "archived_source_sha256": "1a7d8f3d3ae7fc305b70604799233564654b958e3518356dcd4547bf7ebc7904"
+    },
+    {
+      "id": 121,
+      "name": "sphere_surface_area_scaled",
+      "path": "03_geometry_science/0121_sphere_surface_area_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "b6b589ca31d81cb68a37bd29864325b3da5361a3c4f21e09931a9ba743403526",
+      "archived_source_sha256": "b6b589ca31d81cb68a37bd29864325b3da5361a3c4f21e09931a9ba743403526"
+    },
+    {
+      "id": 122,
+      "name": "cone_volume_three_scaled",
+      "path": "03_geometry_science/0122_cone_volume_three_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "e3ceffc90b71b93b4bc96f1dbe9a44e9b08e066ac60997746f96ff24b9c161da",
+      "archived_source_sha256": "e3ceffc90b71b93b4bc96f1dbe9a44e9b08e066ac60997746f96ff24b9c161da"
+    },
+    {
+      "id": 123,
+      "name": "cylinder_volume_scaled",
+      "path": "03_geometry_science/0123_cylinder_volume_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "36e442155f20fd11caf953b0a9c2bedde0442f07a3f4e4d92f43eb3ff959dd42",
+      "archived_source_sha256": "36e442155f20fd11caf953b0a9c2bedde0442f07a3f4e4d92f43eb3ff959dd42"
+    },
+    {
+      "id": 148,
+      "name": "sector_area_twice_scaled",
+      "path": "03_geometry_science/0148_sector_area_twice_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "8b4bfc05b0f0e5cf2a068c2b43a4d168508a2665b036cbb522f66ec8eb6f755b",
+      "archived_source_sha256": "8b4bfc05b0f0e5cf2a068c2b43a4d168508a2665b036cbb522f66ec8eb6f755b"
+    },
+    {
+      "id": 150,
+      "name": "triangle_heron_sixteen_area_squared",
+      "path": "03_geometry_science/0150_triangle_heron_sixteen_area_squared.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "b144e49f17831eaca394d9bdc5c5534f50056ddbfc61f14eea5acb68a6ff28b3",
+      "archived_source_sha256": "b144e49f17831eaca394d9bdc5c5534f50056ddbfc61f14eea5acb68a6ff28b3"
+    },
+    {
+      "id": 157,
+      "name": "map_range_integer",
+      "path": "03_geometry_science/0157_map_range_integer.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "45fd880404b56143a39045784122fd59d0b4c03167408a64f59c7a95c5cef89c",
+      "archived_source_sha256": "a89f7d0672b5c51881098ea4166bbdff3f182d0a12897db52eacfaa375758049"
+    },
+    {
+      "id": 185,
+      "name": "doppler_observed_numerator",
+      "path": "03_geometry_science/0185_doppler_observed_numerator.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "4b3e4b85df2f89faa4186cd9ff3541ddecd02072cb58a9463a96f49f3f9d3d53",
+      "archived_source_sha256": "4b3e4b85df2f89faa4186cd9ff3541ddecd02072cb58a9463a96f49f3f9d3d53"
+    },
+    {
+      "id": 314,
+      "name": "unit_price_scaled",
+      "path": "05_finance/0314_unit_price_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "29ef88b0883901ed8e84412b616894efd9d6dafa92f2579cfb81c77fe981c666",
+      "archived_source_sha256": "29ef88b0883901ed8e84412b616894efd9d6dafa92f2579cfb81c77fe981c666"
+    },
+    {
+      "id": 315,
+      "name": "cost_per_mile_scaled",
+      "path": "05_finance/0315_cost_per_mile_scaled.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "0cb3c9e964490f62a961d53058dcfb391e223704353406be58999b275b85cba4",
+      "archived_source_sha256": "0cb3c9e964490f62a961d53058dcfb391e223704353406be58999b275b85cba4"
+    },
+    {
+      "id": 324,
+      "name": "coins_nickels_after_quarters_dimes",
+      "path": "05_finance/0324_coins_nickels_after_quarters_dimes.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "23f642a07481755ca1f902f30cdc7d166025c6a064593c6b725a1d6765ab95b1",
+      "archived_source_sha256": "23f642a07481755ca1f902f30cdc7d166025c6a064593c6b725a1d6765ab95b1"
+    },
+    {
+      "id": 466,
+      "name": "list_rotate_left",
+      "path": "06_collections/0466_list_rotate_left.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "5eff322d32c507cac72fe62beeff7f371dbacf0eae09b1b02405847c037f0db2",
+      "archived_source_sha256": "41aa29246189b68c2c350beba7c06f2395b591131962f50028d7ddd6c87f2ee2"
+    },
+    {
+      "id": 469,
+      "name": "list_insertion_sort",
+      "path": "06_collections/0469_list_insertion_sort.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "fe2b9234762c9f4c11041d9a2ebc2c10eb94eaa1a1ae95a146627d701dfffe3f",
+      "archived_source_sha256": "17f6155d3b5c960314177d8965f5d3ea066e823867eb349564999939469c6424"
+    },
+    {
+      "id": 470,
+      "name": "list_binary_search",
+      "path": "06_collections/0470_list_binary_search.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "a8d8869dedd288b25fda75a5bf788dd666e6622af51aa1e48495a5a3d364e731",
+      "archived_source_sha256": "f09389daa511104c8ec96e0e6f161e657a9c19200dcfd50f21b212cc5882ce1b"
+    },
+    {
+      "id": 472,
+      "name": "list_selection_min_index",
+      "path": "06_collections/0472_list_selection_min_index.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "f3a00171486b2685492f230890b49525d024ce897367abfb0100efa97e28254b",
+      "archived_source_sha256": "37361de4896a04ac6d80bb7c85b0bacd42d19cd5357807585d4cc9cb775c4100"
+    },
+    {
+      "id": 475,
+      "name": "ascii_uppercase",
+      "path": "07_text/0475_ascii_uppercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "59291083446f084dda2b1c0bfca22595c75d15e629c7461cc25796bc8027eec4",
+      "archived_source_sha256": "bf11285aed5e31cffbb290234e7e344970fee6d9dc38f15286e2ad5dfb88f5b3"
+    },
+    {
+      "id": 476,
+      "name": "ascii_lowercase",
+      "path": "07_text/0476_ascii_lowercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "4be885da9b3ed12c8723fe1f3518fa675ce51e7b4187e5a77678edd906d69595",
+      "archived_source_sha256": "77a4127781226735168452da251d4c781e6ac09b7912598f9c734a880abc50c5"
+    },
+    {
+      "id": 477,
+      "name": "ascii_swap_case",
+      "path": "07_text/0477_ascii_swap_case.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "2d491e6d3dba949e0b577a773240f7c5b64f75c87ba276129e743d2fd154708f",
+      "archived_source_sha256": "2d2f2abd850579a0a1cd9d98c22e2eef758e59ad849e28b6d97abf7e1eac6c63"
+    },
+    {
+      "id": 478,
+      "name": "ascii_rot13",
+      "path": "07_text/0478_ascii_rot13.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "6fab0912ef10475357ce7a41d974b27737b172728470825dd0926a758fdb509d",
+      "archived_source_sha256": "be47f97bbe5a0feed90caa145ee832b0bd41eeaf2a801d4728c0754e13d12e17"
+    },
+    {
+      "id": 479,
+      "name": "ascii_atbash",
+      "path": "07_text/0479_ascii_atbash.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "f285317b78eacfae88bf2341439ae28257b77f41416ce52aeda18f1198c7943b",
+      "archived_source_sha256": "89ce3116f8bada921a4a97fcf0befef037e5440a8bb5d68ab5acbeb799784336"
+    },
+    {
+      "id": 480,
+      "name": "ascii_digits_to_hashes",
+      "path": "07_text/0480_ascii_digits_to_hashes.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "0841d2377e3655b40ce200f359b132df5fbdd1e94c45d2e93b64e75b15513a1e",
+      "archived_source_sha256": "198b0ae2b0b5c06d3030af37097a913bb49db5e8a846650206fdb7784bbf4c65"
+    },
+    {
+      "id": 481,
+      "name": "ascii_digits_to_zero",
+      "path": "07_text/0481_ascii_digits_to_zero.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "3c52e095d2453daa1fe010c6ffc29585f0198b73fd14998bd642fcd360aa81c0",
+      "archived_source_sha256": "ad71632c53523698b81a9d37122fa1b23effa4b1117d995dd0f03be51cfa779e"
+    },
+    {
+      "id": 482,
+      "name": "ascii_spaces_to_underscores",
+      "path": "07_text/0482_ascii_spaces_to_underscores.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "456c76641e06a29f02a330fb85d68546e6f693ce9c9307e3e6a50c501cf6f78a",
+      "archived_source_sha256": "af0f3eeee30194daa69704a810b116258cf1af3e0cd0d92ab210ca2893d42650"
+    },
+    {
+      "id": 483,
+      "name": "ascii_underscores_to_spaces",
+      "path": "07_text/0483_ascii_underscores_to_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "40dc117ebdb8232a17ead5282af413e1f5d4ebcfaf261c85dee682834fd53af6",
+      "archived_source_sha256": "cef4de176743fdcda63b1e289386bda02d6cb0b6443ff1e89bdaa586e46caa21"
+    },
+    {
+      "id": 484,
+      "name": "ascii_spaces_to_hyphens",
+      "path": "07_text/0484_ascii_spaces_to_hyphens.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "3f38ebf7f6be120a381a5db82b412252187a508007a2e40c09e4f0cd0d2ac663",
+      "archived_source_sha256": "b5f29bcde15a7be63df4e3652ad7fad46693b8189fbccadc712906ae4a7993ae"
+    },
+    {
+      "id": 485,
+      "name": "ascii_tabs_to_spaces",
+      "path": "07_text/0485_ascii_tabs_to_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "28f155d1c1e52c9a129270544bb65b5e0b32f2fb1f402d6eab9eca1782b1fba0",
+      "archived_source_sha256": "509def303589e69b5385c141c0d457f518b915efe29331bfe4a58965b1c58c31"
+    },
+    {
+      "id": 486,
+      "name": "ascii_newlines_to_spaces",
+      "path": "07_text/0486_ascii_newlines_to_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "8b38523e2c05a1153ec1fdb2a0be025a494338f1d4ba70ec30de0d31449db221",
+      "archived_source_sha256": "beb57d283a7c7524a8a158b2c6872fb1ef49ccd9e4984decaa8b029c6802ccc8"
+    },
+    {
+      "id": 487,
+      "name": "ascii_letters_to_x",
+      "path": "07_text/0487_ascii_letters_to_x.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "536399f04688fb878ace93780e14600cfc91b0b4273f9316887cc46144016645",
+      "archived_source_sha256": "c8bf944a6426d2073a734bc16fa1980095ad7d55ddc1415129bfc066cba24e2c"
+    },
+    {
+      "id": 488,
+      "name": "ascii_non_digits_to_x",
+      "path": "07_text/0488_ascii_non_digits_to_x.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "168f497da869ed5ab5dd0606fe52f0bbba75634f74173ae2d92af8297db65eb1",
+      "archived_source_sha256": "4c774b6a364cc52fcebb52aa7e25ab4d84730c173e9a605b30fae98bc544f938"
+    },
+    {
+      "id": 489,
+      "name": "ascii_non_letters_to_space",
+      "path": "07_text/0489_ascii_non_letters_to_space.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "92ab592963bb72dda5698fa8186592d4fe1b39077a2898adc4f7ea2e120bbf30",
+      "archived_source_sha256": "eb94c3687b90e26846a869581d3a1d6cfbe3fb8c600abded61a27e2e74d13e93"
+    },
+    {
+      "id": 490,
+      "name": "ascii_punctuation_to_space",
+      "path": "07_text/0490_ascii_punctuation_to_space.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "cf146e481a304cabfa16f82baa172d741d8214dba7ba6be6cd3888c545e10a24",
+      "archived_source_sha256": "890a710145505143fa3d27c1ddb33f06321cdc62ce78f99e0dbcc2af22786bf4"
+    },
+    {
+      "id": 491,
+      "name": "ascii_vowels_to_stars",
+      "path": "07_text/0491_ascii_vowels_to_stars.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "3a1b145193e618737541cafbd139f7f7cce7eb8112775d1e5b8c33a74c09c172",
+      "archived_source_sha256": "9bed87bed6c450dc97b4c67d51d5b2aff345fff974883bae53ef34ecf79dcf58"
+    },
+    {
+      "id": 492,
+      "name": "ascii_consonants_to_hashes",
+      "path": "07_text/0492_ascii_consonants_to_hashes.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "13d2bb53f1f1dc0ba841cd7da5d3539e8825c7965094f3a30fd9795c39fc0097",
+      "archived_source_sha256": "acc352af40cb89e12befbdb59b8e27758165477cf3af82839d6305517c4f7693"
+    },
+    {
+      "id": 493,
+      "name": "ascii_hex_to_upper",
+      "path": "07_text/0493_ascii_hex_to_upper.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "7cff2cf35c128195fd541efdbc928c6a16bfb1454a514472f4987500eaa4ce29",
+      "archived_source_sha256": "925f4f7695c3c252d3f0fb6e2c21aecaa79c0bc5f0867cbcc41beb8d3cac62ce"
+    },
+    {
+      "id": 494,
+      "name": "ascii_hex_to_lower",
+      "path": "07_text/0494_ascii_hex_to_lower.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "5a5128c32d67eda736481f2ecefc4167a0a903c83855c0208c40b9d9f1861f07",
+      "archived_source_sha256": "67171b6817a6233ee84614af884ef66d70ab593b35d5bb781b7c4be347c31512"
+    },
+    {
+      "id": 495,
+      "name": "ascii_reverse_bits_per_byte",
+      "path": "07_text/0495_ascii_reverse_bits_per_byte.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "108ea4ee0c86a512cb1b606bb9874df4075f95f8dd5536b7186abd12253e55e1",
+      "archived_source_sha256": "979f8fbed93215d3d7d0d558e276311d4512128d5d442f57e90af81b211d3af0"
+    },
+    {
+      "id": 496,
+      "name": "ascii_xor_55",
+      "path": "07_text/0496_ascii_xor_55.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "ce4dc6586a196c649040d5dcb00517197f7e0be110d06dbd5453afce11bfcfb4",
+      "archived_source_sha256": "535e80d22680e85782ae775cf874930d5ba6243c1b21a9aa27c809c682018c64"
+    },
+    {
+      "id": 497,
+      "name": "ascii_add_one_byte",
+      "path": "07_text/0497_ascii_add_one_byte.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "21c532e269a5339335ed57a919f344a194a76b46aac48c95a3a0764d5485e492",
+      "archived_source_sha256": "fef7c8f0123ce7427763d0ac9f74c44c75565d614e675dc564d52d9ee4f3c2c5"
+    },
+    {
+      "id": 498,
+      "name": "ascii_sub_one_byte",
+      "path": "07_text/0498_ascii_sub_one_byte.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "81ab3b5b1e930a4efe70e3dd48d5c3b0891030e8f3b0b6847eab769660a9c102",
+      "archived_source_sha256": "7b6c891e8c4e3c72c3e7ff25de1f5d1348680d8eb7b162962e3bae6bb52b24c4"
+    },
+    {
+      "id": 499,
+      "name": "ascii_low_nibble",
+      "path": "07_text/0499_ascii_low_nibble.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "ce4ee2e6ab0a032be0e081ebbce9069050e6307aee127fc5db34a5ea19feca17",
+      "archived_source_sha256": "15c8fdc5a399ff4f858768c909f20d3a0c0af7fd633800f5fc73e09d35225dc2"
+    },
+    {
+      "id": 500,
+      "name": "ascii_high_nibble",
+      "path": "07_text/0500_ascii_high_nibble.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "91761b919531b9e09dd7b1ef27184c669199aecc37fb936271bfd45840b5f3ec",
+      "archived_source_sha256": "586cccb7ea9954fe061fca2214ddd52ae0c8efaf84b2e0e3931b7549c81de395"
+    },
+    {
+      "id": 501,
+      "name": "ascii_clear_high_bit",
+      "path": "07_text/0501_ascii_clear_high_bit.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "4ab6ca743b1a19694f7910e64032d3dfbe98f2219e1664d99d895ccae5d50e61",
+      "archived_source_sha256": "b8b89fdeb791149e45e160661863e90bf2dbd7622bff9b60ca95866109655514"
+    },
+    {
+      "id": 502,
+      "name": "ascii_set_high_bit",
+      "path": "07_text/0502_ascii_set_high_bit.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "2541ae763b6abe6138a5affcba3fc086b96b7dba4a83945eb72eca92645e96a1",
+      "archived_source_sha256": "ce658f7a305ab6bd7f80ee69e3e82aa66df486ae608c72692c331eee08d4d41e"
+    },
+    {
+      "id": 503,
+      "name": "ascii_rotate_left_one",
+      "path": "07_text/0503_ascii_rotate_left_one.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "495b7e489c1954a57643d77ddaa8460f602881fde4cee855faca5005dae47018",
+      "archived_source_sha256": "4aef816b7aa52cc18d40125ae96d7251ece2e820775253a6f78c47615c109ed2"
+    },
+    {
+      "id": 504,
+      "name": "ascii_rotate_right_one",
+      "path": "07_text/0504_ascii_rotate_right_one.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "5c7234471c0c2d640efbe830b35a2b9d16d7c83b4d140cd543de46f4bdce7407",
+      "archived_source_sha256": "ca42dd8ac298036475f516467fd1a415906a8ccb5fb538350045dcbeb39a8763"
+    },
+    {
+      "id": 505,
+      "name": "text_keep_digits",
+      "path": "07_text/0505_text_keep_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "8641dfc3d8df98bb0b5b2f8157281ba5cf41ded9482eea1b924f4082bd239195",
+      "archived_source_sha256": "7c983a7d37f7137e246b6974e8263d618b68c5e6b24a357f015670b7ac03cd94"
+    },
+    {
+      "id": 506,
+      "name": "text_keep_letters",
+      "path": "07_text/0506_text_keep_letters.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "865db1bd8ad028be4c444ab9e394f410b55697ffd7013dd6bb2812dc0f393f11",
+      "archived_source_sha256": "4fc2114ab5da87474451f72c88c0f0017e71ebbd42914fbbdd0ad30512ee3f2e"
+    },
+    {
+      "id": 507,
+      "name": "text_keep_lowercase",
+      "path": "07_text/0507_text_keep_lowercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "648bbe20ff0c156b1c3eb015effc841ef09142d9184bace743f5933eaeeee866",
+      "archived_source_sha256": "b0d58697d5f9e83a15d0de79b42ae281bbbee54a2476576c6d232f7ea0f835e2"
+    },
+    {
+      "id": 508,
+      "name": "text_keep_uppercase",
+      "path": "07_text/0508_text_keep_uppercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "992b7ef56b75f4105661c4aa33a3e3e595231195439583df03b0fa7a4bccf424",
+      "archived_source_sha256": "cfb512c6b6a4187e11c3eb234fc94cc8e41dfa669dacc7c99cecebaeac78de71"
+    },
+    {
+      "id": 509,
+      "name": "text_keep_alphanumeric",
+      "path": "07_text/0509_text_keep_alphanumeric.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "46d7a161a68c23ab74dd04524fba27e71992bb1ca5f72b229f927c1a18bf4cdc",
+      "archived_source_sha256": "920f12ddebc3e523905157b0cee76e644641ce987c1512fb6be6aad611758f7d"
+    },
+    {
+      "id": 510,
+      "name": "text_keep_spaces",
+      "path": "07_text/0510_text_keep_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "8163cf52139fa433f7a01c86db467f2c9fc1c0299704cf35bddd1fd11adbb4f7",
+      "archived_source_sha256": "69c034c77d1dce8bbb3070c133972581af1ea61327ecf6f811b45991056b51cd"
+    },
+    {
+      "id": 511,
+      "name": "text_remove_spaces",
+      "path": "07_text/0511_text_remove_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "72e4fa9cd6bc583238d1662d0e39878abb184537673616014b194cf6b7c6e4ea",
+      "archived_source_sha256": "16a987fa37c5c7e189455e61ecbf4394d75d59083499235633a7ac8a0c3ccaac"
+    },
+    {
+      "id": 512,
+      "name": "text_remove_digits",
+      "path": "07_text/0512_text_remove_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "0e336afb36b77061fde2befd3762f869306910258d1f67a910651dd274ead58e",
+      "archived_source_sha256": "1edae5c9e416bc4953843b5b8e5135c51024aad6005c4885b072f31b2cb8e654"
+    },
+    {
+      "id": 513,
+      "name": "text_remove_letters",
+      "path": "07_text/0513_text_remove_letters.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "7758e58eebfa3884d8546ac478ba8ca91ee3dc85db7141135f96fb1a086b38c6",
+      "archived_source_sha256": "bb0324ecf151aa6e437bcaa828674d10876cda3f665b34ad41562042ab73e71b"
+    },
+    {
+      "id": 514,
+      "name": "text_keep_vowels",
+      "path": "07_text/0514_text_keep_vowels.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "320e6b4769f7d47910a2ceac029b4be5763ce9a9b316dbf1c1ab323cef53757a",
+      "archived_source_sha256": "3951cedbcd8b675c057570bebe62ae0a9f12e702f9452567de426283b8ecae56"
+    },
+    {
+      "id": 515,
+      "name": "text_remove_vowels",
+      "path": "07_text/0515_text_remove_vowels.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "60261b67bf01f0802db3a517e258a5392ef290e9548301c51a549541621e4b68",
+      "archived_source_sha256": "e2397dbe698d5caf2c2f7ca08867e26ba7f923b360e8b06024c33b5a7afde1c5"
+    },
+    {
+      "id": 516,
+      "name": "text_keep_hex_digits",
+      "path": "07_text/0516_text_keep_hex_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "59478ee95f7017d2fda18955db0d5015fdabaaaad548bec70b896dbfeb3901a1",
+      "archived_source_sha256": "bd825aba496058d953f6a39cbe2216345bc319a51efd790e252258c59fe4c7e2"
+    },
+    {
+      "id": 517,
+      "name": "text_keep_printable",
+      "path": "07_text/0517_text_keep_printable.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "b86a045fb10a4e60114e62e7504e817946afd714bef04489b7dc8e7a46e62c9d",
+      "archived_source_sha256": "d3420bf15390a249adb7fea5a3e5fddc07cc53c92016d5f2145ce65aa430d56e"
+    },
+    {
+      "id": 518,
+      "name": "text_remove_punctuation",
+      "path": "07_text/0518_text_remove_punctuation.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "f5796016f92ce9079307b4ff470a35993489ce1a15e59062f00b20d4fc69ed73",
+      "archived_source_sha256": "0e7975e80d78ef649a919389de3efc4ea392ee2def53823d69cc26982443be02"
+    },
+    {
+      "id": 519,
+      "name": "text_keep_word_bytes",
+      "path": "07_text/0519_text_keep_word_bytes.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "9b9e96b81d0f5c53f6c6a34d48a5be81e65203c688c836dcf0da6c7b18ed5552",
+      "archived_source_sha256": "f9bf8a44723a4ba0cdeaa9cfa0d4e679f43332e0f454ba47d292624bd8f8b492"
+    },
+    {
+      "id": 520,
+      "name": "text_keep_whitespace",
+      "path": "07_text/0520_text_keep_whitespace.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "0a811c714c9073f9200d476f244c4660fb96a18723b7f48adbf9974d5f256d3d",
+      "archived_source_sha256": "12a828557156be8623e837d5fe18c650d2585b9132d652084ba63e9944b67230"
+    },
+    {
+      "id": 521,
+      "name": "text_remove_whitespace",
+      "path": "07_text/0521_text_remove_whitespace.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "c0ae51191028d010425b7de329c76392598587dca7e81fbef1717588784d52d2",
+      "archived_source_sha256": "e469dbedbeb81f4ba4c39c9bb42d25313c720b911029d784304f8da240c57847"
+    },
+    {
+      "id": 522,
+      "name": "text_keep_binary_digits",
+      "path": "07_text/0522_text_keep_binary_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "a6ba8265ad352475a77eab76900ce5a8e55077ad352a3bb2117ebbcef5809226",
+      "archived_source_sha256": "793e616ba62c7e96aa74c8585cb51105a34f9d07d30ca89f2a3d6752e8215953"
+    },
+    {
+      "id": 523,
+      "name": "text_keep_octal_digits",
+      "path": "07_text/0523_text_keep_octal_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "dbb2678ec1f98b8379ef4cedb84d36dd97c72721a3912b9f24a580155b4ad40e",
+      "archived_source_sha256": "d7ab139ce29a14f7c436fdda17d6d8b7e75871f43edccd49ecc8e53ddd44352d"
+    },
+    {
+      "id": 524,
+      "name": "text_keep_even_digits",
+      "path": "07_text/0524_text_keep_even_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "1c85944bb733ca21b3657f7013e8778fc7bea83d47bc959c1786e30dfaa4b7ef",
+      "archived_source_sha256": "b1ddbfb34c6400a163d055af8e14b939baba3c467e27ca51b94c8b8db6f6f8ff"
+    },
+    {
+      "id": 525,
+      "name": "text_count_digits",
+      "path": "07_text/0525_text_count_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "666f1d3caa280d4180daa421690c7fb02383dcee93da365de843536e29902395",
+      "archived_source_sha256": "694479047a9b11b8527669c08ef4bc5cce9337d3f3f2cd80eb75f7ba6329eebe"
+    },
+    {
+      "id": 526,
+      "name": "text_count_letters",
+      "path": "07_text/0526_text_count_letters.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "65c26fbe2d54eef8e8c6c9bd6492f485c8823915243f971c3ab37ae6786a398d",
+      "archived_source_sha256": "03622ff8ab8fbfa601230b7d8421b664136ad779b9acc54244a14338c9e08f14"
+    },
+    {
+      "id": 527,
+      "name": "text_count_lowercase",
+      "path": "07_text/0527_text_count_lowercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "4ac11a82168399d2aabc47bce37383d7bd76b5e61eefaf566850d03fac504ed4",
+      "archived_source_sha256": "633fadfb44c4bd76eb09c2cd6490606710a06dbf9367e10a7026dda06f416b1e"
+    },
+    {
+      "id": 528,
+      "name": "text_count_uppercase",
+      "path": "07_text/0528_text_count_uppercase.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "b20bb9b88d70d15d2346b55f17c966467fdb019a42c26884496bdbeb7de7be99",
+      "archived_source_sha256": "300c141f4fdb68108d936f1fd08b75c06559ef16325e4b7597fb1947075796d9"
+    },
+    {
+      "id": 529,
+      "name": "text_count_spaces",
+      "path": "07_text/0529_text_count_spaces.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "dc926cb46922cafffe2c683374a60f45dd0d704464d1e033cec10ecfad6fefa1",
+      "archived_source_sha256": "fb9b984ae8b71acfa3d10d6b74521c89e76c59cedf3bbddf617f0ea19a0457a7"
+    },
+    {
+      "id": 530,
+      "name": "text_count_vowels",
+      "path": "07_text/0530_text_count_vowels.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "d116624e9719a3ecd7a8d7e40eaed22fc169842f5e8e9652038180576586b059",
+      "archived_source_sha256": "d954f25237e8971341329fcc7d6b0fc345761ea8bdd4b46a0ff9deb034d44d9b"
+    },
+    {
+      "id": 531,
+      "name": "text_count_consonants",
+      "path": "07_text/0531_text_count_consonants.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "69ecf6e9ab66aca824e36be04a0472fe870132f067c3aaf04dfec6d1730b1ad8",
+      "archived_source_sha256": "c851f09c811788faedcc2e99c5851531676d0d06006f885bc8453543a55aa244"
+    },
+    {
+      "id": 532,
+      "name": "text_count_words_approx",
+      "path": "07_text/0532_text_count_words_approx.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "ef11b72b6b0e16a531e2d86744eabc6d83c6b0e000388b37a7bb16e2ec66254f",
+      "archived_source_sha256": "c62eef3fdc0cb9861146f2070deba95ae6c6a15c59e0ab0e582d7795b90c0a4f"
+    },
+    {
+      "id": 533,
+      "name": "text_count_punctuation",
+      "path": "07_text/0533_text_count_punctuation.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "1e1a274195e91dd77ea6da75e32218c958179e31fd7d8699057fc04e96d5fc14",
+      "archived_source_sha256": "1d5333af7e10658acbd05eea1ae28731a994ee5c11f16b595076763dcc435d9f"
+    },
+    {
+      "id": 534,
+      "name": "text_count_hex_digits",
+      "path": "07_text/0534_text_count_hex_digits.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "88252da6d08877c0e0301661d282c5ae055fa8577a5077e036c4be8467c74bd2",
+      "archived_source_sha256": "4bd00978fe28f3d2910e89dffcaa7b825e8654bb83278ff8a791bee5bf2c5900"
+    },
+    {
+      "id": 535,
+      "name": "text_count_alphanumeric",
+      "path": "07_text/0535_text_count_alphanumeric.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "5b7a99db0d704a7452038a0a4d03cb8997e1a203ac29a3a46aa6434b512fc252",
+      "archived_source_sha256": "77868a19bdf3d22c4fb5471eacc6b382f2e2bbf41b2167f448ebf76b2fc82e9f"
+    },
+    {
+      "id": 536,
+      "name": "text_count_whitespace",
+      "path": "07_text/0536_text_count_whitespace.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "70a2589fe7bf77ecf3ad2da2f464ed91314966bf89aa645383abed86ccbba3be",
+      "archived_source_sha256": "c86f14ca92f785e9d8848cfb44f09e23d0dbf1d914885e1da12e6f693a2fe9ab"
+    },
+    {
+      "id": 537,
+      "name": "text_count_a",
+      "path": "07_text/0537_text_count_a.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "d2c68853e1cc4f37e2365598b6eb377cb11ef054efaf702b2d14226e99d97778",
+      "archived_source_sha256": "0d67e5dda708d781b7dcea5ffcfe4e881b9c06d57b294885f4eb71c68bb770da"
+    },
+    {
+      "id": 538,
+      "name": "text_count_newlines",
+      "path": "07_text/0538_text_count_newlines.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "c27c55ed390ac0877c7fe27d29f9d00444b2eaab425b361422159880b6ae1f64",
+      "archived_source_sha256": "53e22abc43ab4385b83aef7505d9ddedc4f1846be5a3318f92dd9be986af580a"
+    },
+    {
+      "id": 539,
+      "name": "text_count_non_ascii",
+      "path": "07_text/0539_text_count_non_ascii.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "cf96a781b725fc6d25974d02d458b673da00b6da247d15068f44b283e48cdfa7",
+      "archived_source_sha256": "3657c8ece8e00d1837b974d1ad1612c0a8b711b812bec0371e08061b90b5da77"
+    },
+    {
+      "id": 545,
+      "name": "string_repeat",
+      "path": "07_text/0545_string_repeat.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "attempt_source_sha256": "5af47c35984b233542754a593652219935a16ca13bf2f0b302ccbebb282a841f",
+      "archived_source_sha256": "b9057e73c14d1aaff03bc78f03bb0f1ff3a02c9f97cf255c092d851785ed2e16"
+    },
+    {
+      "id": 546,
+      "name": "string_reverse_ascii",
+      "path": "07_text/0546_string_reverse_ascii.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "attempt_source_sha256": "f92af9d37c71a27f31ee9b359cfc0038181ea49a37e0f92eecdbeacb97125cef",
+      "archived_source_sha256": "79c8bcbc3526144898459010b3e8b2af8618ef125b9b38d619fc8aacb53e5fca"
+    }
+  ]
+}

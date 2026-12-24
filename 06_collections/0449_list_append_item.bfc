@@ -1,0 +1,6 @@
+!bf2 p0449_list_append_item
+; Append an item immutably to a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_append_item([I] I)->[I]:(list_push $0 $1)
+test check:(assert (== (@list_append_item (list I 1 2) 3) (list I 1 2 3)))

@@ -1,0 +1,6 @@
+!bf2 p0794_bishop_move_valid
+; Test a nonzero diagonal bishop displacement.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bishop_move_valid(I I)->B:(let ((a (if (< $0 0) (ssub 0 $0) $0)) (b (if (< $1 0) (ssub 0 $1) $1))) (& (> a 0) (== a b)))
+test check:(assert (== (@bishop_move_valid 3 3) true))

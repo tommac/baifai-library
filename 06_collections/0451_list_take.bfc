@@ -1,0 +1,8 @@
+!bf2 p0451_list_take
+; Take at most n items from the front of a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I [I])->[I] ~ (clamp $1 0 100000):
+ (if (| (<= $1 0) (>= $2 (list_len $0))) $3 (@loop $0 (- $1 1) (+ $2 1) (list_push $3 (get_or $0 $2 0))))
+fn list_take([I] I)->[I]:(@loop $0 $1 0 (list I))
+test check:(do (assert (== (@list_take (list I 1 2 3 4) 2) (list I 1 2))) (assert (== (@list_take (list I 1 2) 8) (list I 1 2))))

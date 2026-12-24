@@ -1,0 +1,8 @@
+!bf2 p0004_subtract_two_numbers
+; Subtract one signed integer from another with saturation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn subtract_two_numbers(I I)->I:(ssub $0 $1)
+test check:(do
+  (assert (== (@subtract_two_numbers 50 8) 42))
+  (assert (== (@subtract_two_numbers -9223372036854775808 1) -9223372036854775808)))

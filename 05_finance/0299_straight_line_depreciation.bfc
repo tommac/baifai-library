@@ -1,0 +1,6 @@
+!bf2 p0299_straight_line_depreciation
+; Compute annual straight-line depreciation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn straight_line_depreciation(I I I I)->I:(sdiv_or (ssub $0 $1) $2 $3)
+test check:(assert (== (@straight_line_depreciation 10000 1000 5 0) 1800))

@@ -1,0 +1,7 @@
+!bf2 p0361_list_boolean_to_integer
+; Map each integer truth value to zero or one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(if (== $0 0) 0 1)
+fn list_boolean_to_integer([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_boolean_to_integer (list I -3 0 2 5)) (list I 1 0 1 1)))

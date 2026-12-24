@@ -1,0 +1,6 @@
+!bf2 p0609_bit_test_any_mask
+; Test whether any masked bit is set.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_test_any_mask(I I)->I:(b2i (!= (band $0 $1) 0))
+test check:(assert (== (@bit_test_any_mask 4660 3855) 1))

@@ -1,0 +1,6 @@
+!bf2 p0968_varint_single_byte
+; Encode a seven-bit value as one ULEB128 byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn varint_single_byte(I)->Bytes:(u8_list_to_bytes (list I (band $0 127)))
+test check:(assert (== (@varint_single_byte 42) b"2a"))

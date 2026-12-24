@@ -1,0 +1,6 @@
+!bf2 p0741_month_has_31_days
+; Test a month’s 31-day rule without February handling.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn month_has_31_days(I)->B:(| (== $0 1) (| (== $0 3) (| (== $0 5) (| (== $0 7) (| (== $0 8) (| (== $0 10) (== $0 12)))))))
+test check:(assert (== (@month_has_31_days 10) true))

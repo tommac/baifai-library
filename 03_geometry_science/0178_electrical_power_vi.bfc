@@ -1,0 +1,6 @@
+!bf2 p0178_electrical_power_vi
+; Compute electrical power from voltage and current.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn electrical_power_vi(I I)->I:(smul $0 $1)
+test check:(assert (== (@electrical_power_vi 12 3) 36))

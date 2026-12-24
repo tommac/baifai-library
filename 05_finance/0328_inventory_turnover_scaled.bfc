@@ -1,0 +1,6 @@
+!bf2 p0328_inventory_turnover_scaled
+; Compute inventory turnover scaled by 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn inventory_turnover_scaled(I I I)->I:(sdiv_or (smul $0 100) $1 $2)
+test check:(assert (== (@inventory_turnover_scaled 1000 200 0) 500))

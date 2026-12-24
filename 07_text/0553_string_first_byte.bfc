@@ -1,0 +1,6 @@
+!bf2 p0553_string_first_byte
+; Return the first byte or -1 for an empty string.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_first_byte(S)->I:(match (byte_at (str_to_bytes $0) 0) ((_) -1) ((b) b))
+test check:(do (assert (== (@string_first_byte "Baifai") 66)) (assert (== (@string_first_byte "") -1)))

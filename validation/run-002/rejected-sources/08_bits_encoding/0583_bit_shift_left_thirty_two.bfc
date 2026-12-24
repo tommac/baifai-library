@@ -1,0 +1,5 @@
+!bf2 p0583_bit_shift_left_thirty_two
+; Shift left thirty-two with wrapping semantics.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I)->I:(shl $0 32)
+test check:(assert (== (@main 81985529216486895) 352125166730063718037585920))

@@ -1,0 +1,7 @@
+!bf2 p0641_bit_packed_job
+; Pack an eight-bit code, pending flag, and signed seven-bit delta.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Job(code u8 pending B delta i7)
+fn bit_packed_job(I B I)->Job:(txn Job 0 true code $0 pending $1 delta $2)
+test check:(assert (== (@bit_packed_job 97 true -64) 33121))

@@ -1,0 +1,5 @@
+!bf2 p1007_csv_quote_field
+; Quote a simple CSV field by surrounding it with quotes.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(S)->S:(str_concat """ (str_concat $0 """))
+test check:(assert (== (@main "Baifai") ""Baifai""))

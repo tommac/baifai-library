@@ -1,0 +1,8 @@
+!bf2 p0101_divmod_pair
+; Return quotient and remainder as a pair with zero-divisor fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn divmod_pair(I I)->(* I I):(tup (sdiv_or $0 $1 0) (smod_or $0 $1 0))
+test check:(do
+  (assert (== (@divmod_pair 42 5) (tup 8 2)))
+  (assert (== (@divmod_pair 42 0) (tup 0 0))))

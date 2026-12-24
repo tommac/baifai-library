@@ -1,0 +1,5 @@
+!bf2 p0722_record_rectangle_scale
+; Scale rectangle width and height independently.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I I)->(* I I):(tup (smul (.0 $0) $1) (smul (.1 $0) $2))
+test check:(assert (== (.0 (@main (tup 2 3) 3 4)) 24))

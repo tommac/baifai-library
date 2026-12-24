@@ -1,0 +1,5 @@
+!bf2 p0895_pendulum_euler_scaled
+; Advance a scaled pendulum using angular acceleration.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(I I I I)->(* I I):(let ((v (sadd $1 (sdiv_or (smul $2 $3) 1000 0)))) (tup (sadd $0 (sdiv_or (smul v $3) 1000 0)) v))
+test check:(assert (== (@main 1000 0 -100 10) (tup 999 -1)))

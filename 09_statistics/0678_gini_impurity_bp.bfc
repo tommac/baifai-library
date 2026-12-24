@@ -1,0 +1,6 @@
+!bf2 p0678_gini_impurity_bp
+; Compute binary Gini impurity scaled by 10000 from class counts.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn gini_impurity_bp(I I I)->I:(sdiv_or (smul 10000 (smul 2 (smul $0 $1))) (smul (sadd $0 $1) (sadd $0 $1)) $2)
+test check:(assert (== (@gini_impurity_bp 5 5 0) 5000))

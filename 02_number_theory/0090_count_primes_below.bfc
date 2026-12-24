@@ -1,0 +1,9 @@
+!bf2 p0090_count_primes_below
+; Count primes below a bounded integer using trial division.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn composite(B I I)->B:(| $0 (== (smod_or $2 $1 0) 0))
+fn prime(I)->B:(if (< $0 2) false (if (== $0 2) true (== (fold (range 2 (- $0 2)) false @composite $0) false)))
+fn count(I I)->I:(sadd $0 (if (@prime $1) 1 0))
+fn count_primes_below(I)->I:(if (<= $0 2) 0 (fold (range 2 (- $0 2)) 0 @count))
+test check:(do (assert (== (@count_primes_below 10) 4)) (assert (== (@count_primes_below 2) 0)) (assert (== (@count_primes_below 20) 8)))

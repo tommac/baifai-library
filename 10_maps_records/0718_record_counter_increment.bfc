@@ -1,0 +1,6 @@
+!bf2 p0718_record_counter_increment
+; Increment a counter record while preserving its label code.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_counter_increment((* I I) I)->(* I I):(tup (sadd (.0 $0) 1) (.1 $0))
+test check:(assert (== (.0 (@record_counter_increment (tup 41 7) 3)) 42))

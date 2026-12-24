@@ -1,0 +1,6 @@
+!bf2 p0092_nth_square_number
+; Compute the nth square number.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nth_square_number(I)->I:(smul $0 $0)
+test check:(assert (== (@nth_square_number 9) 81))

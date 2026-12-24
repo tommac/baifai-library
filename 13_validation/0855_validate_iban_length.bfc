@@ -1,0 +1,6 @@
+!bf2 p0855_validate_iban_length
+; Require an IBAN character count within the standard broad bounds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_iban_length(S)->B:(& (>= (str_len $0) 15) (<= (str_len $0) 34))
+test check:(assert (== (@validate_iban_length "GB82WEST12345698765432") true))

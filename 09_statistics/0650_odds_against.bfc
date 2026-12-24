@@ -1,0 +1,6 @@
+!bf2 p0650_odds_against
+; Compute odds against as unfavorable over favorable with fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn odds_against(I I I)->I:(sdiv_or (ssub $1 $0) $0 $2)
+test check:(assert (== (@odds_against 3 10 0) 2))

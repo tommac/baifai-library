@@ -1,0 +1,6 @@
+!bf2 p0566_bit_high_u16
+; Extract the high sixteen bits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_high_u16(I)->I:(bits $0 48 16)
+test check:(assert (== (@bit_high_u16 81985529216486895) 291))

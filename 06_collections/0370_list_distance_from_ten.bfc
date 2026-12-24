@@ -1,0 +1,7 @@
+!bf2 p0370_list_distance_from_ten
+; Compute each item’s saturated distance from ten.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(let ((d (ssub $0 10))) (if (< d 0) (ssub 0 d) d))
+fn list_distance_from_ten([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_distance_from_ten (list I -3 0 2 5)) (list I 13 10 8 5)))

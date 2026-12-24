@@ -1,0 +1,6 @@
+!bf2 p0754_week_number_simple
+; Compute a simple one-based week number from day of year.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn week_number_simple(I)->I:(sadd (sdiv_or (ssub $0 1) 7 0) 1)
+test check:(assert (== (@week_number_simple 32) 5))

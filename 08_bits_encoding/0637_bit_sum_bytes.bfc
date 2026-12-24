@@ -1,0 +1,8 @@
+!bf2 p0637_bit_sum_bytes
+; Sum all bytes without interpreting signedness.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(sadd $0 (band (@at $2 $1) 255))
+fn bit_sum_bytes(Bytes)->I:(fold (range 0 (bytes_len $0)) 0 @step $0)
+test check:(assert (== (@bit_sum_bytes b"0102FF") 258))

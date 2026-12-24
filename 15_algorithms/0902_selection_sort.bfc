@@ -1,0 +1,10 @@
+!bf2 p0902_selection_sort
+; Sort by repeatedly selecting the minimum remaining value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn remove_at([I] I)->[I]:(fold (range 0 (list_len $0)) (list I) @except $0 $1)
+fn except([I] I [I] I)->[I]:(if (== $1 $3) $0 (list_push $0 (get_or $2 $1 0)))
+fn min_idx([I] I I)->I ~ (clamp (ssub (list_len $0) $1) 0 100000):(if (>= $1 (list_len $0)) $2 (@min_idx $0 (+ $1 1) (if (< (get_or $0 $1 0) (get_or $0 $2 0)) $1 $2)))
+fn loop([I] [I])->[I] ~ (clamp (list_len $0) 0 100000):(if (== (list_len $0) 0) $1 (let ((i (@min_idx $0 0 0))) (@loop (@remove_at $0 i) (list_push $1 (get_or $0 i 0)))))
+fn selection_sort([I])->[I]:(@loop $0 (list I))
+test check:(assert (== (@selection_sort (list I 4 1 3 2)) (list I 1 2 3 4)))

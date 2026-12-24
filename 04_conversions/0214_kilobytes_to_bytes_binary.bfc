@@ -1,0 +1,6 @@
+!bf2 p0214_kilobytes_to_bytes_binary
+; Convert kibibytes to bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn kilobytes_to_bytes_binary(I)->I:(smul $0 1024)
+test check:(assert (== (@kilobytes_to_bytes_binary 4) 4096))

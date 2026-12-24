@@ -1,0 +1,547 @@
+{
+  "programs": 554,
+  "compiled": 486,
+  "tested": 464,
+  "failed": [
+    {
+      "id": 1,
+      "name": "hello_world",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 18,
+      "name": "floor_average",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 84,
+      "name": "integer_square_root",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 106,
+      "name": "binomial_coefficient",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 107,
+      "name": "catalan_number",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 112,
+      "name": "padovan_number",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 117,
+      "name": "factoradic_rank_sum",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 118,
+      "name": "circle_circumference_twice_pi_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 120,
+      "name": "sphere_volume_three_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 121,
+      "name": "sphere_surface_area_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 122,
+      "name": "cone_volume_three_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 123,
+      "name": "cylinder_volume_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 148,
+      "name": "sector_area_twice_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 150,
+      "name": "triangle_heron_sixteen_area_squared",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 157,
+      "name": "map_range_integer",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 185,
+      "name": "doppler_observed_numerator",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 314,
+      "name": "unit_price_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 315,
+      "name": "cost_per_mile_scaled",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 324,
+      "name": "coins_nickels_after_quarters_dimes",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 466,
+      "name": "list_rotate_left",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 469,
+      "name": "list_insertion_sort",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 470,
+      "name": "list_binary_search",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 472,
+      "name": "list_selection_min_index",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 475,
+      "name": "ascii_uppercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 476,
+      "name": "ascii_lowercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 477,
+      "name": "ascii_swap_case",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 478,
+      "name": "ascii_rot13",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 479,
+      "name": "ascii_atbash",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 480,
+      "name": "ascii_digits_to_hashes",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 481,
+      "name": "ascii_digits_to_zero",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 482,
+      "name": "ascii_spaces_to_underscores",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 483,
+      "name": "ascii_underscores_to_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 484,
+      "name": "ascii_spaces_to_hyphens",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 485,
+      "name": "ascii_tabs_to_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 486,
+      "name": "ascii_newlines_to_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 487,
+      "name": "ascii_letters_to_x",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 488,
+      "name": "ascii_non_digits_to_x",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 489,
+      "name": "ascii_non_letters_to_space",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 490,
+      "name": "ascii_punctuation_to_space",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 491,
+      "name": "ascii_vowels_to_stars",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 492,
+      "name": "ascii_consonants_to_hashes",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 493,
+      "name": "ascii_hex_to_upper",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 494,
+      "name": "ascii_hex_to_lower",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 495,
+      "name": "ascii_reverse_bits_per_byte",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 496,
+      "name": "ascii_xor_55",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 497,
+      "name": "ascii_add_one_byte",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 498,
+      "name": "ascii_sub_one_byte",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 499,
+      "name": "ascii_low_nibble",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 500,
+      "name": "ascii_high_nibble",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 501,
+      "name": "ascii_clear_high_bit",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 502,
+      "name": "ascii_set_high_bit",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 503,
+      "name": "ascii_rotate_left_one",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 504,
+      "name": "ascii_rotate_right_one",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 505,
+      "name": "text_keep_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 506,
+      "name": "text_keep_letters",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 507,
+      "name": "text_keep_lowercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 508,
+      "name": "text_keep_uppercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 509,
+      "name": "text_keep_alphanumeric",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 510,
+      "name": "text_keep_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 511,
+      "name": "text_remove_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 512,
+      "name": "text_remove_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 513,
+      "name": "text_remove_letters",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 514,
+      "name": "text_keep_vowels",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 515,
+      "name": "text_remove_vowels",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 516,
+      "name": "text_keep_hex_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 517,
+      "name": "text_keep_printable",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 518,
+      "name": "text_remove_punctuation",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 519,
+      "name": "text_keep_word_bytes",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 520,
+      "name": "text_keep_whitespace",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 521,
+      "name": "text_remove_whitespace",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 522,
+      "name": "text_keep_binary_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 523,
+      "name": "text_keep_octal_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 524,
+      "name": "text_keep_even_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 525,
+      "name": "text_count_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 526,
+      "name": "text_count_letters",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 527,
+      "name": "text_count_lowercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 528,
+      "name": "text_count_uppercase",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 529,
+      "name": "text_count_spaces",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 530,
+      "name": "text_count_vowels",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 531,
+      "name": "text_count_consonants",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 532,
+      "name": "text_count_words_approx",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 533,
+      "name": "text_count_punctuation",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 534,
+      "name": "text_count_hex_digits",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 535,
+      "name": "text_count_alphanumeric",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 536,
+      "name": "text_count_whitespace",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 537,
+      "name": "text_count_a",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 538,
+      "name": "text_count_newlines",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 539,
+      "name": "text_count_non_ascii",
+      "compile_exit": 1,
+      "run_exit": null
+    },
+    {
+      "id": 545,
+      "name": "string_repeat",
+      "compile_exit": 0,
+      "run_exit": 1
+    },
+    {
+      "id": 546,
+      "name": "string_reverse_ascii",
+      "compile_exit": 1,
+      "run_exit": null
+    }
+  ]
+}

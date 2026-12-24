@@ -1,0 +1,6 @@
+!bf2 p0677_entropy_bit_cost_two
+; Compute integer bit-cost numerator for two equally likely outcomes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn entropy_bit_cost_two(I I)->I:(sadd (smul $0 $1) (smul $0 $1))
+test check:(assert (== (@entropy_bit_cost_two 5 10) 100))

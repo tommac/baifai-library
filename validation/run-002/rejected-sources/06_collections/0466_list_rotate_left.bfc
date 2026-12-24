@@ -1,0 +1,6 @@
+!bf2 p0466_list_rotate_left
+; Rotate a nonempty list left by one position.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main([I])->[I]:(if (<= (list_len $0) 1) $0 (fold (range 1 (- (list_len $0) 1)) (list I (get_or $0 0 0)) @rot $0))
+fn rot([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(do (assert (== (@main (list I 1 2 3)) (list I 2 3 1))) (assert (== (@main (list I)) (list I))))

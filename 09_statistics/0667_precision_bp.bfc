@@ -1,0 +1,6 @@
+!bf2 p0667_precision_bp
+; Compute precision in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn precision_bp(I I I)->I:(sdiv_or (smul $0 10000) (sadd $0 $1) $2)
+test check:(assert (== (@precision_bp 40 10 0) 8000))

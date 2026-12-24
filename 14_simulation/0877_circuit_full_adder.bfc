@@ -1,0 +1,6 @@
+!bf2 p0877_circuit_full_adder
+; Return sum and carry-out for a full adder.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn circuit_full_adder(I I I)->(* I I):(let ((t (sadd (sadd (band $0 1) (band $1 1)) (band $2 1)))) (tup (band t 1) (bits t 1 1)))
+test check:(assert (== (@circuit_full_adder 1 1 1) (tup 1 1)))

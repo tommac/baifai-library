@@ -1,0 +1,6 @@
+!bf2 p0323_coins_dimes_after_quarters
+; Compute dimes after dispensing maximal quarters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn coins_dimes_after_quarters(I)->I:(sdiv_or (smod_or $0 25 0) 10 0)
+test check:(assert (== (@coins_dimes_after_quarters 137) 1))

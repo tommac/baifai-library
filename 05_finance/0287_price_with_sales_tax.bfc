@@ -1,0 +1,6 @@
+!bf2 p0287_price_with_sales_tax
+; Compute a price including sales tax from a basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn price_with_sales_tax(I I)->I:(sadd $0 (sdiv_or (smul $0 $1) 10000 0))
+test check:(assert (== (@price_with_sales_tax 12500 825) 13531))

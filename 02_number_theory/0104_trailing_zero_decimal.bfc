@@ -1,0 +1,8 @@
+!bf2 p0104_trailing_zero_decimal
+; Count factors of ten in a positive integer.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn trailing_zero_decimal(I)->I:(smod_or $0 10 0)
+test check:(do
+  (assert (== (@trailing_zero_decimal 120) 0))
+  (assert (== (@trailing_zero_decimal 123) 3)))

@@ -1,0 +1,6 @@
+!bf2 p0272_degrees_to_arcminutes
+; Convert degrees to arcminutes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn degrees_to_arcminutes(I)->I:(smul $0 60)
+test check:(assert (== (@degrees_to_arcminutes 3) 180))

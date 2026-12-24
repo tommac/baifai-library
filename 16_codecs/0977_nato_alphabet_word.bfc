@@ -1,0 +1,6 @@
+!bf2 p0977_nato_alphabet_word
+; Return a NATO alphabet word for selected uppercase letters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nato_alphabet_word(I)->S:(case $0 (65 "Alpha") (66 "Bravo") (67 "Charlie") (68 "Delta") (_ "Unknown"))
+test check:(assert (== (@nato_alphabet_word 66) "Bravo"))

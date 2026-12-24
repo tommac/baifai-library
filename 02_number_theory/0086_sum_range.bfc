@@ -1,0 +1,7 @@
+!bf2 p0086_sum_range
+; Sum the consecutive integers from zero through n.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I)->I:(sadd $0 $1)
+fn sum_range(I)->I:(if (<= $0 0) 0 (fold (range 0 (+ $0 1)) 0 @step))
+test check:(do (assert (== (@sum_range 10) 55)) (assert (== (@sum_range 0) 0)))

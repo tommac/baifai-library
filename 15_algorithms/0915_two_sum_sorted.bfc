@@ -1,0 +1,7 @@
+!bf2 p0915_two_sum_sorted
+; Find a pair of indices whose sorted values sum to a target.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I I)->(* I I) ~ (clamp (ssub $3 $2) 0 100000):(if (>= $2 $3) (tup -1 -1) (let ((s (sadd (get_or $0 $2 0) (get_or $0 $3 0)))) (if (== s $1) (tup $2 $3) (if (< s $1) (@loop $0 $1 (+ $2 1) $3) (@loop $0 $1 $2 (- $3 1))))))
+fn two_sum_sorted([I] I)->(* I I):(@loop $0 $1 0 (- (list_len $0) 1))
+test check:(assert (== (@two_sum_sorted (list I 1 2 4 7 11) 9) (tup 1 3)))

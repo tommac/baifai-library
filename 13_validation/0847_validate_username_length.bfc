@@ -1,0 +1,6 @@
+!bf2 p0847_validate_username_length
+; Require a username byte length from 3 through 20.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_username_length(S)->B:(& (>= (str_len $0) 3) (<= (str_len $0) 20))
+test check:(assert (== (@validate_username_length "baifai") true))

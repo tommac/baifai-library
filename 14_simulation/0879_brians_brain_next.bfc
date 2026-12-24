@@ -1,0 +1,6 @@
+!bf2 p0879_brians_brain_next
+; Advance Brian’s Brain cell state firing=2 refractory=1 off=0.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn brians_brain_next(I I)->I:(if (== $0 2) 1 (if (== $0 1) 0 (if (== $1 2) 2 0)))
+test check:(assert (== (@brians_brain_next 0 2) 2))

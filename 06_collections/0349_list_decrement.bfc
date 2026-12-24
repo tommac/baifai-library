@@ -1,0 +1,7 @@
+!bf2 p0349_list_decrement
+; Decrement every integer in a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(ssub $0 1)
+fn list_decrement([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_decrement (list I -3 0 2 5)) (list I -4 -1 1 4)))

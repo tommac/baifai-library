@@ -1,0 +1,95 @@
+name: Verify programs
+
+# Checks every program a pull request adds or changes (see CONTRIBUTING.md) with BAIFAI built at the revision in
+# toolchain.json. A pull request is judged by the checker and the pin of its base branch, so it cannot change the
+# rules or the toolchain it is checked against.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read the pinned BAIFAI revision
+        id: pin
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ] && git cat-file -e "origin/$BASE_REF:toolchain.json" 2>/dev/null; then
+            git show "origin/$BASE_REF:toolchain.json" > "$RUNNER_TEMP/toolchain.json"
+          else
+            cp toolchain.json "$RUNNER_TEMP/toolchain.json"
+          fi
+          python3 -c "import json,sys; r=json.load(open(sys.argv[1]))['revision']; assert len(r)==40; print('revision='+r)" \
+            "$RUNNER_TEMP/toolchain.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: tommac/baifai
+          ref: ${{ steps.pin.outputs.revision }}
+          path: .baifai
+      - name: Build BAIFAI and the guest compiler with itself
+        working-directory: .baifai
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clang
+          make host
+          B=./target/release/baifai
+          $B bootstrap --seed examples/selfhost.bf --output-stage2 target/baifai/compiler.bf --json
+          $B self-build compiler/compiler.bf2.json target/baifai/next.bf --compiler target/baifai/compiler.bf --cross-check --json
+          $B self-build compiler/compiler.bf2.json target/baifai/rebuilt.bf --compiler target/baifai/next.bf --cross-check --json
+          cmp target/baifai/next.bf target/baifai/rebuilt.bf
+      - name: Check that every rule refuses its planted fault
+        env:
+          BAIFAI_ROOT: ${{ github.workspace }}/.baifai
+        run: python3 -B tools/verify.py --self-test
+      - name: Verify the programs this pull request adds or changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BAIFAI_ROOT: ${{ github.workspace }}/.baifai
+        run: |
+          if git cat-file -e "origin/$BASE_REF:tools/verify.py" 2>/dev/null; then
+            git checkout "origin/$BASE_REF" -- tools
+            python3 -B tools/verify.py --self-test
+          fi
+          CHANGED=$(git diff --name-only --diff-filter=AMR "origin/$BASE_REF...HEAD")
+          # Every .bfc one folder below the root is a program; the checker refuses bad names itself.
+          PROGRAMS=$(printf '%s\n' "$CHANGED" | grep -E '^[^/.][^/]*/[^/]+\.bfc$' | grep -v -E '^(tools|build|validation|target)/' || true)
+          OTHER=$(printf '%s\n' "$CHANGED" | grep -v -x -F -e "$PROGRAMS" | grep -v '^$' || true)
+          if [ -n "$OTHER" ]; then
+            echo "::warning::This pull request changes more than program files; a maintainer must review these:"
+            printf '%s\n' "$OTHER"
+          fi
+          mapfile -t FILES < <(printf '%s\n' "$PROGRAMS" | grep -v '^$' || true)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No programs added or changed."
+            exit 0
+          fi
+          python3 -B tools/verify.py "${FILES[@]}"
+      - name: Verify the whole library and compare with verified.json
+        if: github.event_name != 'pull_request'
+        env:
+          BAIFAI_ROOT: ${{ github.workspace }}/.baifai
+        run: |
+          cp verified.json "$RUNNER_TEMP/committed.json"
+          python3 -B tools/verify.py
+          # The host binary differs between machines; everything else must match.
+          python3 - "$RUNNER_TEMP/committed.json" verified.json <<'EOF'
+          import json, sys
+          a, b = (json.load(open(p)) for p in sys.argv[1:])
+          for d in (a, b):
+              d.pop("host_sha256", None)
+              d.pop("toolchain", None)
+          if a != b:
+              sys.exit("verified.json is out of date: run make check with the toolchain in toolchain.json and commit it")
+          EOF

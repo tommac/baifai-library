@@ -1,0 +1,6 @@
+!bf2 p0865_thermostat_hysteresis
+; Return heat only below target minus a deadband.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn thermostat_hysteresis(I I I)->I:(b2i (< $0 (ssub $1 $2)))
+test check:(assert (== (@thermostat_hysteresis 18 22 2) 1))

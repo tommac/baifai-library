@@ -1,0 +1,6 @@
+!bf2 p0093_nth_pentagonal_number
+; Compute the nth pentagonal number.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nth_pentagonal_number(I)->I:(sdiv_or (smul $0 (ssub (smul 3 $0) 1)) 2 0)
+test check:(assert (== (@nth_pentagonal_number 5) 35))

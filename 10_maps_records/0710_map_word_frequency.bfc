@@ -1,0 +1,7 @@
+!bf2 p0710_map_word_frequency
+; Count word occurrences in a string list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({S I} S)->{S I}:(map_put $0 $1 (sadd (get_or $0 $1 0) 1))
+fn map_word_frequency([S])->{S I}:(fold $0 (map_new S I) @step)
+test check:(assert (== (get_or (@map_word_frequency (list S "a" "b" "a")) "a" 0) 2))

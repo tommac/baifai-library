@@ -1,0 +1,6 @@
+!bf2 p0773_doubles_roll
+; Test whether two dice show the same value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn doubles_roll(I I)->B:(== $0 $1)
+test check:(assert (== (@doubles_roll 4 4) true))

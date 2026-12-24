@@ -1,0 +1,6 @@
+!bf2 p0659_covariance_two_numerator
+; Compute the numerator of two-point covariance from means.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn covariance_two_numerator(I I I I)->I:(smul (ssub $0 $2) (ssub $1 $3))
+test check:(assert (== (@covariance_two_numerator 4 8 6 10) 4))

@@ -1,0 +1,6 @@
+!bf2 p0192_escape_velocity_squared
+; Compute squared escape velocity from scaled GM and radius.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn escape_velocity_squared(I I I)->I:(sdiv_or (smul 2 $0) $1 $2)
+test check:(assert (== (@escape_velocity_squared 100 5 0) 40))

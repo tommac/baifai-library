@@ -1,0 +1,6 @@
+!bf2 p0224_milliseconds_to_microseconds
+; Convert milliseconds to microseconds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn milliseconds_to_microseconds(I)->I:(smul $0 1000)
+test check:(assert (== (@milliseconds_to_microseconds 3) 3000))

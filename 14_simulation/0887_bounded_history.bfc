@@ -1,0 +1,7 @@
+!bf2 p0887_bounded_history
+; Append an event to bounded history, dropping the oldest when needed.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bounded_history([I] I I)->[I]:(let ((xs (list_push $0 $1))) (if (> (list_len xs) $2) (fold (range 1 (- (list_len xs) 1)) (list I) @tail xs) xs))
+fn tail([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(assert (== (@bounded_history (list I 1 2 3) 4 3) (list I 2 3 4)))

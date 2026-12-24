@@ -1,0 +1,11 @@
+!bf2 p0627_bit_crc32_small
+; Compute a reflected CRC-32 over bytes with a fixed polynomial.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the inner round in a named total fold and expose only the final CRC word.
+fn bit(I)->I:(if (== (band $0 1) 1) (bxor (ushr $0 1) 0xEDB88320) (ushr $0 1))
+fn byte(I I)->I:(fold (range 0 8) (bxor $0 $1) @bitstep)
+fn bitstep(I I)->I:(@bit $0)
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(@byte (bxor $0 (band (@at $2 $1) 255)) 0)
+fn bit_crc32_small(Bytes)->I:(bxor (fold (range 0 (bytes_len $0)) 0xFFFFFFFF @step $0) 0xFFFFFFFF)
+test check:(assert (== (band (@bit_crc32_small (str_to_bytes "123456789")) 0xFFFFFFFF) 0xCBF43926))

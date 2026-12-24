@@ -1,0 +1,7 @@
+!bf2 p0441_list_one_based_weighted_sum
+; Compute a weighted sum whose weights are one-based list indices.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Fold over original indices so each value receives its one-based position as weight; no parallel weight list is needed.
+fn step(I I [I])->I:(sadd $0 (smul (get_or $2 $1 0) (+ $1 1)))
+fn list_one_based_weighted_sum([I])->I:(fold (range 0 (list_len $0)) 0 @step $0)
+test check:(do (assert (== (@list_one_based_weighted_sum (list I 3 4 5)) 26)) (assert (== (@list_one_based_weighted_sum (list I)) 0)))

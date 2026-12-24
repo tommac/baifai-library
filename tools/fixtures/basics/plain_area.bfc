@@ -1,0 +1,4 @@
+!bf2 plain_area
+; Area of a rectangle with plain multiplication: the tests pass, but the total gate finds an overflow.
+fn area(I I)->I:(* $0 $1)
+test small:(do (assert (== (@area 3 4) 12)) (assert (== (@area 0 9) 0)))

@@ -1,0 +1,6 @@
+!bf2 p0866_vending_dispense
+; Dispense when credit covers price, returning remaining credit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn vending_dispense(I I)->I:(if (>= $0 $1) (ssub $0 $1) -1)
+test check:(assert (== (@vending_dispense 100 65) 35))

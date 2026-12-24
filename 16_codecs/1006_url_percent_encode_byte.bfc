@@ -1,0 +1,7 @@
+!bf2 p1006_url_percent_encode_byte
+; Percent-encode one byte as uppercase hexadecimal ASCII.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn digit(I)->I:(if (< $0 10) (sadd 48 $0) (sadd 55 $0))
+fn url_percent_encode_byte(I)->Bytes:(u8_list_to_bytes (list I 37 (@digit (bits $0 4 4)) (@digit (bits $0 0 4))))
+test check:(assert (== (@url_percent_encode_byte 32) (str_to_bytes "%20")))

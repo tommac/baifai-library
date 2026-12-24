@@ -1,0 +1,6 @@
+!bf2 p0146_torus_volume_scaled
+; Compute torus volume with pi squared approximated by 994/100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn torus_volume_scaled(I I)->I:(sdiv_or (smul 1988 (smul (smul $0 $0) $1)) 100 0)
+test check:(assert (== (@torus_volume_scaled 2 5) 397))

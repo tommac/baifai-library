@@ -1,0 +1,7 @@
+!bf2 p0936_optimal_bst_simple_cost
+; Compute optimal search cost for unit-weight keys over a contiguous range.
+; Baifai optimization: Enumerate root candidates with an explicit remaining-root measure and derive the unit-weight witness independently.
+fn root(I I I I)->I ~ (clamp (ssub $3 $1) 0 100000):
+ (if (>= $1 $3) $0 (let ((c (sadd (sadd (@main $2 $1) (@main (+ $1 1) $3)) (ssub $3 $2))) (m (if (< c $0) c $0))) (@root m (+ $1 1) $2 $3)))
+fn main(I I)->I ~ (clamp (ssub $1 $0) 0 100000):(if (>= $0 $1) 0 (@root 1000000 $0 $0 $1))
+test check:(do (assert (== (@main 0 3) 5)) (assert (== (@main 2 2) 0)))

@@ -1,0 +1,6 @@
+!bf2 p0938_egg_drop_two
+; Compute a bounded two-egg trial count from the triangular inverse.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $1 0 100000):(if (>= (sdiv_or (smul $1 (+ $1 1)) 2 0) $0) $1 (@loop $0 (+ $1 1)))
+fn main(I)->I:(if (<= $0 0) 0 (@loop $0 1))
+test check:(assert (== (@main 6) 3))

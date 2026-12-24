@@ -1,0 +1,6 @@
+!bf2 p0737_days_in_february
+; Return the number of days in February for a year.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn days_in_february(I)->I:(if (| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0))) 29 28)
+test check:(assert (== (@days_in_february 2024) 29))

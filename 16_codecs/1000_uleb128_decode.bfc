@@ -1,0 +1,7 @@
+!bf2 p1000_uleb128_decode
+; Decode a bounded unsigned LEB128 buffer into value and consumed-byte count.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(Bytes I I I I)->(* I I) ~ (clamp (ssub 10 $2) 0 10):(if (>= $1 (bytes_len $0)) (tup -1 $1) (let ((b (match (byte_at $0 $1) ((_) 0) ((x) x))) (v (bor $3 (shl (band b 127) (w* 7 $2))))) (if (== (band b 128) 0) (tup v (+ $1 1)) (if (== $2 9) (tup -1 (+ $1 1)) (@loop $0 (+ $1 1) (+ $2 1) v $4)))))
+fn uleb128_decode(Bytes)->(* I I):(@loop $0 0 0 0 0)
+test check:(assert (== (@uleb128_decode b"E58E26") (tup 624485 3)))

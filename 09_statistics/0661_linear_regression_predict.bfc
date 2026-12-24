@@ -1,0 +1,6 @@
+!bf2 p0661_linear_regression_predict
+; Predict y from a scaled slope and intercept.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn linear_regression_predict(I I I)->I:(sadd (sdiv_or (smul $0 $1) 100 0) $2)
+test check:(assert (== (@linear_regression_predict 250 4 3) 13))

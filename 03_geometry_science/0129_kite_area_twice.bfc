@@ -1,0 +1,6 @@
+!bf2 p0129_kite_area_twice
+; Compute twice kite area from its diagonals.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn kite_area_twice(I I)->I:(smul $0 $1)
+test check:(assert (== (@kite_area_twice 5 9) 45))

@@ -1,0 +1,7 @@
+!bf2 p0402_filter_byte_aligned
+; Keep values divisible by 256.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(== (band $0 255) 0)
+fn filter_byte_aligned([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_byte_aligned (list I -10 -3 0 2 5 10 15 42)) (list I 0)))

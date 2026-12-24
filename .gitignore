@@ -1,0 +1,5 @@
+# Checker output and the BAIFAI checkout that continuous integration builds.
+/target/
+/.baifai/
+# Compiled modules from earlier generation runs; the checker builds its own under target/.
+/build/

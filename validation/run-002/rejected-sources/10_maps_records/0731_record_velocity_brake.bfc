@@ -1,0 +1,5 @@
+!bf2 p0731_record_velocity_brake
+; Reduce speed toward zero by a fixed amount.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (if (> (.1 $0) $1) (ssub (.1 $0) $1) 0))
+test check:(assert (== (.0 (@main (tup 3 10) 3)) 6))

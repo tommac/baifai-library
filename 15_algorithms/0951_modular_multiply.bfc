@@ -1,0 +1,6 @@
+!bf2 p0951_modular_multiply
+; Compute modular multiplication with operands reduced first.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn modular_multiply(I I I)->I:(smod_or (smul (smod_or $0 $2 0) (smod_or $1 $2 0)) $2 0)
+test check:(assert (== (@modular_multiply 8 9 7) 2))

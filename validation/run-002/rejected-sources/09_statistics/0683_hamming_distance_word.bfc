@@ -1,0 +1,6 @@
+!bf2 p0683_hamming_distance_word
+; Compute the Hamming distance between two 64-bit words.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit(I I I)->I:(sadd $0 (bits $2 $1 1))
+fn main(I I)->I:(let ((x (bxor $0 $1))) (fold (range 0 64) 0 @bit x))
+test check:(assert (== (@main 0 15) 4))

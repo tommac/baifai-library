@@ -1,0 +1,7 @@
+!bf2 p0363_list_even_to_zero
+; Replace odd list items with one and even items with zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(band $0 1)
+fn list_even_to_zero([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_even_to_zero (list I -3 0 2 5)) (list I 1 0 0 1)))

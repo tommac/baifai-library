@@ -1,0 +1,8 @@
+!bf2 p0019_midpoint_floor
+; Compute the midpoint between two integers without adding first.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn midpoint_floor(I I)->I:(sadd $0 (sdiv_or (ssub $1 $0) 2 0))
+test check:(do
+  (assert (== (@midpoint_floor 40 44) 42))
+  (assert (== (@midpoint_floor 40 43) 41)))

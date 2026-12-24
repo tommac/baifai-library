@@ -1,0 +1,8 @@
+!bf2 p0478_ascii_rot13
+; Apply ROT13 to ASCII letters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (if (& (>= b 97) (<= b 122)) (w+ 97 (smod_or (w+ (w- b 97) 13) 26 0)) (if (& (>= b 65) (<= b 90)) (w+ 65 (smod_or (w+ (w- b 65) 13) 26 0)) b))))
+fn ascii_rot13(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@ascii_rot13 "Baifai Code 123!") "Onvsnv Pbqr 123!"))

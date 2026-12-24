@@ -1,0 +1,9 @@
+!bf2 p0936_optimal_bst_simple_cost
+; Compute optimal search cost for unit-weight keys over a contiguous range.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Encode the interval/root lexicographic measure in one integer; enumerate each root with explicit remaining work.
+fn root(I I I I)->I ~ (clamp (sadd (smul (ssub (ssub $3 $2) 1) (ssub (ssub $3 $2) 1)) (ssub $3 $1)) 0 1000000):
+ (if (>= $1 $3) $0 (let ((c (sadd (sadd (@optimal_bst_simple_cost $2 $1) (@optimal_bst_simple_cost (+ $1 1) $3)) (ssub $3 $2))) (m (if (< c $0) c $0))) (@root m (+ $1 1) $2 $3)))
+fn optimal_bst_simple_cost(I I)->I ~ (clamp (smul (ssub $1 $0) (ssub $1 $0)) 0 1000000):
+ (let ((n (ssub $1 $0))) (if (<= n 1) n (@root 1000000 $0 $0 $1)))
+test check:(do (assert (== (@optimal_bst_simple_cost 0 3) 5)) (assert (== (@optimal_bst_simple_cost 2 2) 0)) (assert (== (@optimal_bst_simple_cost 1 2) 1)))

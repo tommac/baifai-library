@@ -1,0 +1,7 @@
+!bf2 p0500_ascii_high_nibble
+; Keep only the high nibble of each byte.
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (band b 240)))
+fn main(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@main "Baifai Code 123!") "@````` @``` 000 "))

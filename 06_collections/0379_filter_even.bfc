@@ -1,0 +1,7 @@
+!bf2 p0379_filter_even
+; Keep even integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(== (band $0 1) 0)
+fn filter_even([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_even (list I -10 -3 0 2 5 10 15 42)) (list I -10 0 2 10 42)))

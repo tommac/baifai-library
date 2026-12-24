@@ -1,0 +1,6 @@
+!bf2 p0254_kilojoules_to_joules
+; Convert kilojoules to joules.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn kilojoules_to_joules(I)->I:(smul $0 1000)
+test check:(assert (== (@kilojoules_to_joules 3) 3000))

@@ -1,0 +1,8 @@
+!bf2 p0088_sum_even_numbers
+; Sum even integers from zero through n.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I)->I:(sadd $0 $1)
+fn sum_even_numbers(I)->I:(if (< $0 0) 0 (fold (map (range 0 (+ (sdiv_or $0 2 0) 1)) @double) 0 @step))
+fn double(I)->I:(smul $0 2)
+test check:(do (assert (== (@sum_even_numbers 10) 30)) (assert (== (@sum_even_numbers 7) 12)))

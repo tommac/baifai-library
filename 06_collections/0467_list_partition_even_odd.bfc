@@ -1,0 +1,7 @@
+!bf2 p0467_list_partition_even_odd
+; Partition a list into even and odd lists in one pass.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* [I] [I]) I)->(* [I] [I]):(if (== (band $1 1) 0) (tup (list_push (.0 $0) $1) (.1 $0)) (tup (.0 $0) (list_push (.1 $0) $1)))
+fn list_partition_even_odd([I])->(* [I] [I]):(fold $0 (tup (list I) (list I)) @step)
+test check:(assert (== (@list_partition_even_odd (list I 1 2 3 4 5)) (tup (list I 2 4) (list I 1 3 5))))

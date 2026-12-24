@@ -1,0 +1,6 @@
+!bf2 p0543_string_suffix
+; Take a byte suffix, returning empty for an invalid range.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_suffix(S I)->S:(match (str_slice $0 (ssub (str_len $0) $1) (str_len $0)) ((_) "") ((s) s))
+test check:(assert (== (@string_suffix "Baifai" 3) "fai"))

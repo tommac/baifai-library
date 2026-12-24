@@ -1,0 +1,5 @@
+!bf2 p0956_second_difference
+; Estimate second derivative from three samples.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I)->I:(sdiv_or (ssub (sadd $0 $2) (smul 2 $1)) (smul $3 $3) 0)
+test check:(assert (== (@main 1 4 9 1) 2))

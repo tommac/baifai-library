@@ -1,0 +1,6 @@
+!bf2 p0740_month_second_half
+; Test whether a month lies in the second half of the year.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn month_second_half(I)->B:(> $0 6)
+test check:(assert (== (@month_second_half 8) true))

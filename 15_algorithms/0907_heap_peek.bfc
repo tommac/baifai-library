@@ -1,0 +1,6 @@
+!bf2 p0907_heap_peek
+; Read the minimum heap root or a default.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn heap_peek([I] I)->I:(get_or $0 0 $1)
+test check:(assert (== (@heap_peek (list I 1 3 2) -1) 1))

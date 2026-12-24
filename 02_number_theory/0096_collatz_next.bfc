@@ -1,0 +1,8 @@
+!bf2 p0096_collatz_next
+; Compute one Collatz step.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn collatz_next(I)->I:(if (== (band $0 1) 0) (sdiv_or $0 2 0) (sadd (smul 3 $0) 1))
+test check:(do
+  (assert (== (@collatz_next 6) 3))
+  (assert (== (@collatz_next 7) 22)))

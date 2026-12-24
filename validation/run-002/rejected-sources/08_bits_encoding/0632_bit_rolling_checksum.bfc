@@ -1,0 +1,7 @@
+!bf2 p0632_bit_rolling_checksum
+; Compute a small polynomial rolling checksum.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(band (w+ (w* $0 65599) (@at $2 $1)) 0xFFFFFFFF)
+fn main(Bytes)->I:(fold (range 0 (bytes_len $0)) 0 @step $0)
+test check:(assert (== (@main (str_to_bytes "abc")) 0x185CE387))

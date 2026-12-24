@@ -1,0 +1,7 @@
+!bf2 p0357_list_clamp_percentage
+; Clamp every list item to 0 through 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(clamp $0 0 100)
+fn list_clamp_percentage([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_clamp_percentage (list I -3 0 2 5)) (list I 0 0 2 5)))

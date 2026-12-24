@@ -1,0 +1,6 @@
+!bf2 p0203_kilograms_to_pounds_scaled
+; Convert kilograms to pounds, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn kilograms_to_pounds_scaled(I)->I:(sdiv_or (smul $0 1000000) 453592 0)
+test check:(assert (== (@kilograms_to_pounds_scaled 10) 22))

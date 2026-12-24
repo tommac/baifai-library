@@ -1,0 +1,7 @@
+!bf2 p0886_deque_rotate_forward
+; Rotate a deque toward its tail.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn deque_rotate_forward([I])->[I]:(if (<= (list_len $0) 1) $0 (fold (range 0 (- (list_len $0) 1)) (list I (get_or $0 (- (list_len $0) 1) 0)) @head $0))
+fn head([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(assert (== (@deque_rotate_forward (list I 1 2 3)) (list I 3 1 2)))

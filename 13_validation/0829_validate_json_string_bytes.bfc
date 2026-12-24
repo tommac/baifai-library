@@ -1,0 +1,8 @@
+!bf2 p0829_validate_json_string_bytes
+; Reject unescaped quote, backslash, and control bytes in a JSON string body.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Validate in one short-circuiting byte fold with no exception path and explicit empty-input semantics.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(B I Bytes)->B:(& $0 (let ((b (@at $2 $1))) (& (!= b 34) (& (!= b 92) (>= b 32)))))
+fn validate_json_string_bytes(S)->B:(let ((b (str_to_bytes $0))) (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @step b)))
+test check:(assert (== (@validate_json_string_bytes "Baifai JSON") true))

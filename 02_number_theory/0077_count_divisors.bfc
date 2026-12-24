@@ -1,0 +1,7 @@
+!bf2 p0077_count_divisors
+; Count positive divisors by scanning a bounded range.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I I)->I:(sadd $0 (if (== (smod_or $2 $1 1) 0) 1 0))
+fn count_divisors(I)->I:(let ((n (if (< $0 0) (ssub 0 $0) $0))) (if (== n 0) 0 (fold (range 1 n) 0 @step n)))
+test check:(do (assert (== (@count_divisors 12) 6)) (assert (== (@count_divisors 13) 2)) (assert (== (@count_divisors 0) 0)))

@@ -1,0 +1,7 @@
+!bf2 p0435_list_sum_low_nibbles
+; Sum the low nibbles of all items.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (band $1 15))
+fn list_sum_low_nibbles([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_low_nibbles (list I 3 2 5 4)) 14))

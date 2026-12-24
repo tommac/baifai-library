@@ -1,0 +1,6 @@
+!bf2 p0953_simpson_integration
+; Integrate with Simpson’s rule from three samples and interval width.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn simpson_integration(I I I I)->I:(sdiv_or (smul $0 (sadd (sadd $1 (smul 4 $2)) $3)) 6 0)
+test check:(assert (== (@simpson_integration 2 0 4 0) 5))

@@ -1,0 +1,8 @@
+!bf2 p0089_sum_odd_numbers
+; Sum odd integers from one through n.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn odd(I)->I:(sadd (smul $0 2) 1)
+fn step(I I)->I:(sadd $0 $1)
+fn sum_odd_numbers(I)->I:(if (<= $0 0) 0 (fold (map (range 0 (sdiv_or (+ $0 1) 2 0)) @odd) 0 @step))
+test check:(do (assert (== (@sum_odd_numbers 10) 25)) (assert (== (@sum_odd_numbers 7) 16)))

@@ -1,0 +1,7 @@
+!bf2 p0911_lower_bound
+; Find the first sorted position not less than a target.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I I)->I ~ (clamp (ssub $3 $2) 0 100000):(if (>= $2 $3) $2 (let ((m (sadd $2 (sdiv_or (ssub $3 $2) 2 0)))) (if (< (get_or $0 m 0) $1) (@loop $0 $1 (+ m 1) $3) (@loop $0 $1 $2 m))))
+fn lower_bound([I] I)->I:(@loop $0 $1 0 (list_len $0))
+test check:(assert (== (@lower_bound (list I 1 2 2 4) 3) 3))

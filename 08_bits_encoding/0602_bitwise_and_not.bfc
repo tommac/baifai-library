@@ -1,0 +1,6 @@
+!bf2 p0602_bitwise_and_not
+; Clear bits selected by the second word.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bitwise_and_not(I I)->I:(band $0 (bxor $1 -1))
+test check:(assert (== (@bitwise_and_not 4660 3855) 4144))

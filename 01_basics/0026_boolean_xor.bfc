@@ -1,0 +1,8 @@
+!bf2 p0026_boolean_xor
+; Compute exclusive-or for two Boolean decisions.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn boolean_xor(B B)->B:(!= $0 $1)
+test check:(do
+  (assert (== (@boolean_xor true false) true))
+  (assert (== (@boolean_xor true true) false)))

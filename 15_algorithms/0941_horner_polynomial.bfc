@@ -1,0 +1,6 @@
+!bf2 p0941_horner_polynomial
+; Evaluate degree-three coefficients ordered highest degree first with Horner’s rule.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn horner_polynomial(I I I I I)->I:(sadd (smul (sadd (smul (sadd (smul $0 $4) $1) $4) $2) $4) $3)
+test check:(assert (== (@horner_polynomial 1 2 3 4 2) 26))

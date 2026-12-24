@@ -1,0 +1,4 @@
+!bf2 same_as_double
+; The same code as good_double under another name and comment.
+fn double(I)->I:(smul $0 2)
+test small:(do (assert (== (@double 21) 42)) (assert (== (@double -4) -8)) (assert (== (@double 0) 0)))

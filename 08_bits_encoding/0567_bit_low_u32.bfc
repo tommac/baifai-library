@@ -1,0 +1,6 @@
+!bf2 p0567_bit_low_u32
+; Extract the low thirty-two bits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_low_u32(I)->I:(bits $0 0 32)
+test check:(assert (== (@bit_low_u32 81985529216486895) 2309737967))

@@ -1,0 +1,6 @@
+!bf2 p0189_final_velocity
+; Compute final velocity from initial velocity, acceleration, and time.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn final_velocity(I I I)->I:(sadd $0 (smul $1 $2))
+test check:(assert (== (@final_velocity 10 3 4) 22))

@@ -1,0 +1,6 @@
+!bf2 p0244_acres_to_hectares_scaled
+; Convert acres to hectares, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn acres_to_hectares_scaled(I)->I:(sdiv_or (smul $0 4046856) 10000000 0)
+test check:(assert (== (@acres_to_hectares_scaled 10) 4))

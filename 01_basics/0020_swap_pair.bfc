@@ -1,0 +1,6 @@
+!bf2 p0020_swap_pair
+; Swap the two components of an integer pair.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn swap_pair((* I I))->(* I I):(tup (.1 $0) (.0 $0))
+test check:(assert (== (@swap_pair (tup 7 9)) (tup 9 7)))

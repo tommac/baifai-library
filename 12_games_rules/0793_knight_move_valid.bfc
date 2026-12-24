@@ -1,0 +1,6 @@
+!bf2 p0793_knight_move_valid
+; Test a chess knight displacement.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn knight_move_valid(I I)->B:(let ((a (if (< $0 0) (ssub 0 $0) $0)) (b (if (< $1 0) (ssub 0 $1) $1))) (| (& (== a 1) (== b 2)) (& (== a 2) (== b 1))))
+test check:(assert (== (@knight_move_valid 1 2) true))

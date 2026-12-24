@@ -1,0 +1,8 @@
+!bf2 p0468_list_deduplicate_preserve_order
+; Remove duplicates while preserving first occurrence order.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step([I] I)->[I]:(if (fold $0 false @seen $1) $0 (list_push $0 $1))
+fn seen(B I I)->B:(| $0 (== $1 $2))
+fn list_deduplicate_preserve_order([I])->[I]:(fold $0 (list I) @step)
+test check:(assert (== (@list_deduplicate_preserve_order (list I 2 1 2 3 1 4)) (list I 2 1 3 4)))

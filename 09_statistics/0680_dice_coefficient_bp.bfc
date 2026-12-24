@@ -1,0 +1,6 @@
+!bf2 p0680_dice_coefficient_bp
+; Compute Dice similarity in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn dice_coefficient_bp(I I I)->I:(sdiv_or (smul 2 (smul $0 10000)) (sadd $1 $2) 0)
+test check:(assert (== (@dice_coefficient_bp 3 5 6) 5454))

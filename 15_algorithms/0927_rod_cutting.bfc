@@ -1,0 +1,11 @@
+!bf2 p0927_rod_cutting
+; Compute maximum rod revenue with bottom-up persistent dynamic programming.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Build each revenue entry once from earlier entries; measured cut and length loops replace exponential recursion.
+fn price(I)->I:(case $0 (1 1) (2 5) (3 8) (4 9) (5 10) (6 17) (7 17) (8 20) (_ 0))
+fn best([I] I I I)->I ~ (clamp (ssub (+ $2 1) $1) 0 100000):
+ (if (> $1 $2) $3 (let ((v (sadd (@price $1) (get_or $0 (ssub $2 $1) 0))) (m (if (> v $3) v $3))) (@best $0 (+ $1 1) $2 m)))
+fn loop(I I [I])->[I] ~ (clamp (ssub (+ $0 1) $1) 0 100000):
+ (if (> $1 $0) $2 (@loop $0 (+ $1 1) (list_push $2 (@best $2 1 $1 0))))
+fn rod_cutting(I)->I:(if (<= $0 0) 0 (get_or (@loop $0 1 (list I 0)) $0 0))
+test check:(do (assert (== (@rod_cutting 4) 10)) (assert (== (@rod_cutting 0) 0)) (assert (== (@rod_cutting 8) 22)))

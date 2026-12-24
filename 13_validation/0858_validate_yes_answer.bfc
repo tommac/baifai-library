@@ -1,0 +1,6 @@
+!bf2 p0858_validate_yes_answer
+; Accept exactly yes or y as affirmative text.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_yes_answer(S)->B:(| (== $0 "yes") (== $0 "y"))
+test check:(assert (== (@validate_yes_answer "yes") true))

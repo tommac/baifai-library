@@ -1,0 +1,8 @@
+!bf2 p0070_two_digit_sum
+; Add the two final decimal digits of a nonnegative integer.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn two_digit_sum(I)->I:(sadd (smod_or $0 10 0) (smod_or (sdiv_or $0 10 0) 10 0))
+test check:(do
+  (assert (== (@two_digit_sum 42) 6))
+  (assert (== (@two_digit_sum 907) 7)))

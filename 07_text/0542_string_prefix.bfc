@@ -1,0 +1,6 @@
+!bf2 p0542_string_prefix
+; Take a byte prefix, returning empty for an invalid range.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_prefix(S I)->S:(match (str_slice $0 0 $1) ((_) "") ((s) s))
+test check:(assert (== (@string_prefix "Baifai" 3) "Bai"))

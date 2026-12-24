@@ -1,0 +1,6 @@
+!bf2 p0049_triangle_area_twice
+; Calculate twice the area of a triangle, preserving integer exactness.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn triangle_area_twice(I I)->I:(smul $0 $1)
+test check:(assert (== (@triangle_area_twice 6 7) 42))

@@ -1,0 +1,6 @@
+!bf2 p0059_minutes_to_seconds
+; Convert whole minutes to seconds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn minutes_to_seconds(I)->I:(smul $0 60)
+test check:(assert (== (@minutes_to_seconds 42) 2520))

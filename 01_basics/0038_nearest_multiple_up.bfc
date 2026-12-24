@@ -1,0 +1,8 @@
+!bf2 p0038_nearest_multiple_up
+; Round a nonnegative integer up to a selected positive multiple.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nearest_multiple_up(I I)->I:(let ((q (sdiv_or (sadd $0 (ssub $1 1)) $1 0))) (smul q $1))
+test check:(do
+  (assert (== (@nearest_multiple_up 47 5) 50))
+  (assert (== (@nearest_multiple_up 45 5) 45)))

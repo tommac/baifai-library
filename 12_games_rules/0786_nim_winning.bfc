@@ -1,0 +1,6 @@
+!bf2 p0786_nim_winning
+; Test a single-pile Nim position for a nonzero winning state.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nim_winning(I)->B:(!= $0 0)
+test check:(assert (== (@nim_winning 3) true))

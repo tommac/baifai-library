@@ -1,0 +1,6 @@
+!bf2 p0869_bank_transfer
+; Transfer an amount only when both accounts and amount are valid.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bank_transfer(I I I)->(* I I):(if (& (> $2 0) (>= $1 $2)) (tup (sadd $0 $2) (ssub $1 $2)) (tup $0 $1))
+test check:(assert (== (@bank_transfer 50 100 25) (tup 75 75)))

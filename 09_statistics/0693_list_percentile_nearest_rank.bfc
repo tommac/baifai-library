@@ -1,0 +1,6 @@
+!bf2 p0693_list_percentile_nearest_rank
+; Compute a nearest-rank percentile index from an already sorted list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn list_percentile_nearest_rank([I])->I:(get_or $0 (clamp (- (sdiv_or (smul 50 (list_len $0)) 100 0) 1) 0 (- (list_len $0) 1)) 0)
+test check:(assert (== (@list_percentile_nearest_rank (list I 2 4 6 8)) 4))

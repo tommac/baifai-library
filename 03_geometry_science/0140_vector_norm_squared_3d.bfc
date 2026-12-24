@@ -1,0 +1,6 @@
+!bf2 p0140_vector_norm_squared_3d
+; Compute squared norm of a 3D vector.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn vector_norm_squared_3d(I I I)->I:(sadd (sadd (smul $0 $0) (smul $1 $1)) (smul $2 $2))
+test check:(assert (== (@vector_norm_squared_3d 1 2 3) 14))

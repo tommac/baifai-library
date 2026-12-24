@@ -1,0 +1,6 @@
+!bf2 p0174_density
+; Compute density from mass and volume.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn density(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(assert (== (@density 100 5 0) 20))

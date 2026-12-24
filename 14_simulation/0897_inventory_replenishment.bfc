@@ -1,0 +1,6 @@
+!bf2 p0897_inventory_replenishment
+; Move inventory toward a target by a bounded order quantity.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn inventory_replenishment(I I I)->I:(sadd $0 (if (< $0 $1) (if (< $2 (ssub $1 $0)) $2 (ssub $1 $0)) 0))
+test check:(assert (== (@inventory_replenishment 10 20 5) 15))

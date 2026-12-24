@@ -1,0 +1,7 @@
+!bf2 p0688_list_root_sum_squares_scaled
+; Compute squared Euclidean norm of observations.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step(I I)->I:(sadd $0 (smul $1 $1))
+fn list_root_sum_squares_scaled([I])->I:(let ((r (fold $0 0 @step))) r)
+test check:(assert (== (@list_root_sum_squares_scaled (list I 2 4 6)) 56))

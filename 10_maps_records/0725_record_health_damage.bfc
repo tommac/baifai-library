@@ -1,0 +1,6 @@
+!bf2 p0725_record_health_damage
+; Apply damage with health clamped to zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_health_damage((* I I) I)->(* I I):(tup (.0 $0) (clamp (ssub (.1 $0) $1) 0 100))
+test check:(assert (== (.1 (@record_health_damage (tup 9 20) 25)) 0))

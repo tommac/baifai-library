@@ -1,0 +1,6 @@
+!bf2 p0230_days_to_hours
+; Convert days to hours.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn days_to_hours(I)->I:(smul $0 24)
+test check:(assert (== (@days_to_hours 3) 72))

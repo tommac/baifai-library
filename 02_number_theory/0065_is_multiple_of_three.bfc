@@ -1,0 +1,8 @@
+!bf2 p0065_is_multiple_of_three
+; Test whether an integer is a multiple of three.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_multiple_of_three(I)->B:(== (smod_or $0 3 1) 0)
+test check:(do
+  (assert (== (@is_multiple_of_three 42) true))
+  (assert (== (@is_multiple_of_three 43) false)))

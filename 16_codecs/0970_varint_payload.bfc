@@ -1,0 +1,6 @@
+!bf2 p0970_varint_payload
+; Extract the seven-bit payload of a ULEB128 byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn varint_payload(I)->I:(band $0 127)
+test check:(assert (== (@varint_payload 170) 42))

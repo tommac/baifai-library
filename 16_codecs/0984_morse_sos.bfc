@@ -1,0 +1,6 @@
+!bf2 p0984_morse_sos
+; Return the Morse representation of SOS.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn morse_sos()->S:"... --- ..."
+test check:(assert (== (@morse_sos ) "... --- ..."))

@@ -1,0 +1,6 @@
+!bf2 p0118_circle_circumference_twice_pi_scaled
+; Compute circle circumference with pi scaled to 355/113.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn circle_circumference_twice_pi_scaled(I)->I:(sdiv_or (smul 710 $0) 113 0)
+test check:(assert (== (@circle_circumference_twice_pi_scaled 7) 43))

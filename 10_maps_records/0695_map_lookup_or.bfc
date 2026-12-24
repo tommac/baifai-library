@@ -1,0 +1,6 @@
+!bf2 p0695_map_lookup_or
+; Look up a string key with a lazy fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_lookup_or({S I} S I)->I:(get_or $0 $1 $2)
+test check:(do (assert (== (@map_lookup_or (map_put (map_new S I) "x" 4) "x" -1) 4)) (assert (== (@map_lookup_or (map_new S I) "x" -1) -1)))

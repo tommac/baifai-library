@@ -1,0 +1,6 @@
+!bf2 p0277_degrees_per_second_to_rpm
+; Convert degrees per second to revolutions per minute.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn degrees_per_second_to_rpm(I)->I:(sdiv_or $0 6 0)
+test check:(assert (== (@degrees_per_second_to_rpm 180) 30))

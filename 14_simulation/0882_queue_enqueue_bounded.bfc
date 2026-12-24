@@ -1,0 +1,6 @@
+!bf2 p0882_queue_enqueue_bounded
+; Append to a bounded integer queue, returning the original queue when full.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn queue_enqueue_bounded([I] I I)->[I]:(if (< (list_len $0) $2) (list_push $0 $1) $0)
+test check:(do (assert (== (@queue_enqueue_bounded (list I 1 2) 3 3) (list I 1 2 3))) (assert (== (@queue_enqueue_bounded (list I 1 2) 3 2) (list I 1 2))))

@@ -1,0 +1,7 @@
+!bf2 p0431_list_hex_accumulate
+; Interpret items as hexadecimal digits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd (smul $0 16) $1)
+fn list_hex_accumulate([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_hex_accumulate (list I 3 2 5 4)) 12884))

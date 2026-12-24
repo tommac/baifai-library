@@ -1,0 +1,7 @@
+!bf2 p0618_bit_trailing_zeros
+; Count trailing zero bits, returning 64 for zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp (ssub 64 $1) 0 64):(if (| (== $1 64) (!= (band $0 1) 0)) $1 (@loop (ushr $0 1) (+ $1 1)))
+fn bit_trailing_zeros(I)->I:(@loop $0 0)
+test check:(do (assert (== (@bit_trailing_zeros 8) 3)) (assert (== (@bit_trailing_zeros 0) 64)))

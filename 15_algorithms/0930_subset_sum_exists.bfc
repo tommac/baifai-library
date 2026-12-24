@@ -1,0 +1,8 @@
+!bf2 p0930_subset_sum_exists
+; Test whether any subset reaches a target using measured list recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn subset_sum_exists([I] I)->B ~ (clamp (list_len $0) 0 100000):
+ (if (== $1 0) true (if (== (list_len $0) 0) false (let ((x (get_or $0 0 0)) (rest (fold (range 1 (- (list_len $0) 1)) (list I) @tail $0))) (| (@subset_sum_exists rest $1) (@subset_sum_exists rest (ssub $1 x))))))
+fn tail([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(do (assert (@subset_sum_exists (list I 3 4 5) 7)) (assert (== (@subset_sum_exists (list I 3 4 5) 2) false)))

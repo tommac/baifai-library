@@ -1,0 +1,6 @@
+!bf2 p0048_rectangle_perimeter
+; Calculate the perimeter of a rectangle.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn rectangle_perimeter(I I)->I:(smul 2 (sadd $0 $1))
+test check:(assert (== (@rectangle_perimeter 6 7) 26))

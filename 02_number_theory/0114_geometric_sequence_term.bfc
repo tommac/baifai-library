@@ -1,0 +1,7 @@
+!bf2 p0114_geometric_sequence_term
+; Compute the nth term of a geometric sequence with saturating powers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $1 0 100000):(if (<= $1 0) $2 (@loop $0 (- $1 1) (smul $2 $0)))
+fn geometric_sequence_term(I I I)->I:(if (< $2 0) 0 (smul $0 (@loop $1 $2 1)))
+test check:(assert (== (@geometric_sequence_term 3 2 5) 96))

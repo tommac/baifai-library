@@ -1,0 +1,6 @@
+!bf2 p0337_tax_bracket_flat
+; Compute tax using one flat basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn tax_bracket_flat(I I)->I:(sdiv_or (smul $0 $1) 10000 0)
+test check:(assert (== (@tax_bracket_flat 50000 2000) 10000))

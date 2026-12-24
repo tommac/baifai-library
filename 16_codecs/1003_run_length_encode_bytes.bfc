@@ -1,0 +1,9 @@
+!bf2 p1003_run_length_encode_bytes
+; Run-length encode bytes as count/value pairs with a 255 count cap.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn loop(Bytes I I I [I])->[I] ~ (clamp (ssub (bytes_len $0) $1) 0 100000):
+ (if (>= $1 (bytes_len $0)) (list_push (list_push $4 $3) $2) (let ((b (@at $0 $1))) (if (& (== b $2) (< $3 255)) (@loop $0 (+ $1 1) b (+ $3 1) $4) (@loop $0 (+ $1 1) b 1 (list_push (list_push $4 $3) $2)))))
+fn run_length_encode_bytes(Bytes)->Bytes:(if (== (bytes_len $0) 0) b"" (u8_list_to_bytes (@loop $0 1 (@at $0 0) 1 (list I))))
+test check:(do (assert (== (@run_length_encode_bytes b"01010102") b"03010102")) (assert (== (@run_length_encode_bytes b"0102") b"01010102")) (assert (== (@run_length_encode_bytes b"") b"")))

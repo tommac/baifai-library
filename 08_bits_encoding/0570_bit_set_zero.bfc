@@ -1,0 +1,6 @@
+!bf2 p0570_bit_set_zero
+; Set bit zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_set_zero(I)->I:(putbits $0 0 1 1)
+test check:(assert (== (@bit_set_zero 81985529216486895) 81985529216486895))

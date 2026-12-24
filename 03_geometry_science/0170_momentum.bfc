@@ -1,0 +1,6 @@
+!bf2 p0170_momentum
+; Compute linear momentum.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn momentum(I I)->I:(smul $0 $1)
+test check:(assert (== (@momentum 3 4) 12))

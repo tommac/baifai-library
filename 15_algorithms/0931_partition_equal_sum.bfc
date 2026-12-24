@@ -1,0 +1,9 @@
+!bf2 p0931_partition_equal_sum
+; Test equal-sum partition using a subset-sum decision.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn sumstep(I I)->I:(sadd $0 $1)
+fn subset([I] I)->B ~ (clamp (list_len $0) 0 100000):(if (== $1 0) true (if (== (list_len $0) 0) false (let ((x (get_or $0 0 0)) (rest (fold (range 1 (- (list_len $0) 1)) (list I) @tail $0))) (| (@subset rest $1) (@subset rest (ssub $1 x))))))
+fn tail([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+fn partition_equal_sum([I])->B:(let ((s (fold $0 0 @sumstep))) (& (== (band s 1) 0) (@subset $0 (sdiv_or s 2 0))))
+test check:(assert (@partition_equal_sum (list I 1 5 11 5)))

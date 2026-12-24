@@ -1,0 +1,8 @@
+!bf2 p0961_extended_gcd
+; Compute gcd and Bézout coefficients with an iterative measured algorithm.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I I I)->(* I I I) ~ (clamp (if (< $1 0) (ssub 0 $1) $1) 0 9223372036854775807):
+ (if (== $1 0) (tup $0 $2 $4) (@loop $1 (smod_or $0 $1 0) $4 (ssub $2 (smul (sdiv_or $0 $1 0) $4)) $5 (ssub $3 (smul (sdiv_or $0 $1 0) $5))))
+fn extended_gcd(I I)->(* I I I):(@loop $0 $1 1 0 0 1)
+test check:(assert (== (@extended_gcd 30 18) (tup 6 -1 2)))

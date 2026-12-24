@@ -1,0 +1,7 @@
+!bf2 p0111_pell_number
+; Compute the nth Pell number using two rolling values.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $0 0 100000):(if (<= $0 0) $1 (@loop (- $0 1) $2 (sadd (smul 2 $2) $1)))
+fn pell_number(I)->I:(if (< $0 0) 0 (@loop $0 0 1))
+test check:(do (assert (== (@pell_number 0) 0)) (assert (== (@pell_number 6) 70)))

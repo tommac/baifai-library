@@ -1,0 +1,12 @@
+!bf2 p0903_quicksort_persistent
+; Sort with a pure partition around the first pivot.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use filter for both partitions and structural recursion on list length; no swaps or mutable pivots.
+fn append([I] I)->[I]:(list_push $0 $1)
+fn concat([I] [I])->[I]:(fold $1 $0 @append)
+fn quicksort_persistent([I])->[I] ~ (clamp (list_len $0) 0 100000):
+ (if (<= (list_len $0) 1) $0 (let ((p (get_or $0 0 0)) (rest (fold (range 1 (- (list_len $0) 1)) (list I) @tail $0)) (lo (filter rest @lt p)) (hi (filter rest @ge p))) (@concat (@quicksort_persistent lo) (@concat (list I p) (@quicksort_persistent hi)))))
+fn tail([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+fn lt(I I)->B:(< $0 $1)
+fn ge(I I)->B:(>= $0 $1)
+test check:(assert (== (@quicksort_persistent (list I 4 1 3 2 1)) (list I 1 1 2 3 4)))

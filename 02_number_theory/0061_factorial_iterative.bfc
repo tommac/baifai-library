@@ -1,0 +1,7 @@
+!bf2 p0061_factorial_iterative
+; Compute n! with an explicit decreasing recursion measure.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $0 0 100):(if (<= $0 1) $1 (@loop (- $0 1) (smul $1 $0)))
+fn factorial_iterative(I)->I:(@loop $0 1)
+test check:(do (assert (== (@factorial_iterative 0) 1)) (assert (== (@factorial_iterative 5) 120)) (assert (== (@factorial_iterative 10) 3628800)))

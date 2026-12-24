@@ -1,0 +1,6 @@
+!bf2 p0035_percentage_of
+; Compute a percentage of an integer amount with truncation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn percentage_of(I I)->I:(sdiv_or (smul $0 $1) 100 0)
+test check:(assert (== (@percentage_of 250 20) 50))

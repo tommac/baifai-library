@@ -1,0 +1,7 @@
+!bf2 p0348_list_increment
+; Increment every integer in a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(sadd $0 1)
+fn list_increment([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_increment (list I -3 0 2 5)) (list I -2 1 3 6)))

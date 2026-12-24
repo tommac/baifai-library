@@ -1,0 +1,6 @@
+!bf2 p0240_centimeters_to_millimeters
+; Convert centimeters to millimeters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn centimeters_to_millimeters(I)->I:(smul $0 10)
+test check:(assert (== (@centimeters_to_millimeters 3) 30))

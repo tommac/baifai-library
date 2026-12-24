@@ -1,0 +1,3 @@
+!bf2 no_tests
+; A function without a test.
+fn halve(I)->I:(sdiv_or $0 2 0)

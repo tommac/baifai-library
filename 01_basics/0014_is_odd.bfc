@@ -1,0 +1,8 @@
+!bf2 p0014_is_odd
+; Test whether an integer is odd.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_odd(I)->B:(!= (band $0 1) 0)
+test check:(do
+  (assert (== (@is_odd 42) false))
+  (assert (== (@is_odd 43) true)))

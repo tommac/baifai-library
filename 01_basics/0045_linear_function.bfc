@@ -1,0 +1,6 @@
+!bf2 p0045_linear_function
+; Evaluate a*x+b with saturating arithmetic.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn linear_function(I I I)->I:(sadd (smul $0 $1) $2)
+test check:(assert (== (@linear_function 3 7 5) 26))

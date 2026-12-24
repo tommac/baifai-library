@@ -1,0 +1,7 @@
+!bf2 p0082_power_saturating
+; Compute an integer power by repeated saturating multiplication.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $1 0 100000):(if (<= $1 0) $2 (@loop $0 (- $1 1) (smul $2 $0)))
+fn power_saturating(I I)->I:(if (< $1 0) 0 (@loop $0 $1 1))
+test check:(do (assert (== (@power_saturating 2 10) 1024)) (assert (== (@power_saturating 7 0) 1)) (assert (== (@power_saturating 2 -1) 0)))

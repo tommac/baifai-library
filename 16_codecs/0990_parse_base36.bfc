@@ -1,0 +1,9 @@
+!bf2 p0990_parse_base36
+; Parse case-insensitive base36 ASCII with a malformed-input sentinel.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn digit(I)->I:(if (& (>= $0 48) (<= $0 57)) (ssub $0 48) (if (& (>= $0 65) (<= $0 90)) (ssub $0 55) (if (& (>= $0 97) (<= $0 122)) (ssub $0 87) -1)))
+fn step(I I Bytes)->I:(let ((d (@digit (@at $2 $1)))) (if (| (< $0 0) (< d 0)) -1 (sadd (smul $0 36) d)))
+fn parse_base36(S)->I:(let ((b (str_to_bytes $0))) (if (== (bytes_len b) 0) -1 (fold (range 0 (bytes_len b)) 0 @step b)))
+test check:(assert (== (@parse_base36 "16") 42))

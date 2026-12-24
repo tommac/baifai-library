@@ -1,0 +1,7 @@
+!bf2 p0423_list_min_or_sentinel
+; Find minimum with a high sentinel.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(if (< $1 $0) $1 $0)
+fn list_min_or_sentinel([I])->I:(fold $0 9223372036854775807 @step)
+test check:(assert (== (@list_min_or_sentinel (list I 3 2 5 4)) 2))

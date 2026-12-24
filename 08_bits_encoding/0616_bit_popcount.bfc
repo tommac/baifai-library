@@ -1,0 +1,7 @@
+!bf2 p0616_bit_popcount
+; Count all set bits with a total range fold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a total range fold; each iteration is one logical shift, one mask, and one add.
+fn step(I I I)->I:(sadd $0 (band (ushr $2 $1) 1))
+fn bit_popcount(I)->I:(fold (range 0 64) 0 @step $0)
+test check:(do (assert (== (@bit_popcount 0) 0)) (assert (== (@bit_popcount -1) 64)) (assert (== (@bit_popcount 42) 3)))

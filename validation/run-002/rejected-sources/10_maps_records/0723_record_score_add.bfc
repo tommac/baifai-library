@@ -1,0 +1,5 @@
+!bf2 p0723_record_score_add
+; Add points to a score while preserving player id.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (sadd (.1 $0) $1))
+test check:(assert (== (.0 (@main (tup 9 40) 3)) 42))

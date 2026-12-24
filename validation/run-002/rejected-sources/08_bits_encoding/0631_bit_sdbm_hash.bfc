@@ -1,0 +1,7 @@
+!bf2 p0631_bit_sdbm_hash
+; Compute the SDBM byte hash with wrapping operations.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(w+ (@at $2 $1) (w- (w+ (shl $0 6) (shl $0 16)) $0))
+fn main(Bytes)->I:(fold (range 0 (bytes_len $0)) 0 @step $0)
+test check:(assert (== (@main (str_to_bytes "hello")) 0x68F070A5EEBB))

@@ -1,0 +1,7 @@
+!bf2 p0927_rod_cutting
+; Compute maximum rod revenue using exhaustive cut recursion.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn price(I)->I:(case $0 (1 1) (2 5) (3 8) (4 9) (_ 0))
+fn cut(I I I)->I:(let ((v (sadd (@price $1) (@main (ssub $2 $1))))) (if (> v $0) v $0))
+fn main(I)->I ~ (clamp $0 0 100000):(if (<= $0 0) 0 (fold (range 1 (+ $0 1)) 0 @cut $0))
+test check:(do (assert (== (@main 4) 10)) (assert (== (@main 0) 0)))

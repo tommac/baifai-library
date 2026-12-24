@@ -1,0 +1,8 @@
+!bf2 p0015_minimum_of_three
+; Find the smallest of three integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn minimum_of_three(I I I)->I:(let ((m (if (< $0 $1) $0 $1))) (if (< $2 m) $2 m))
+test check:(do
+  (assert (== (@minimum_of_three 8 3 5) 3))
+  (assert (== (@minimum_of_three 8 9 10) 8)))

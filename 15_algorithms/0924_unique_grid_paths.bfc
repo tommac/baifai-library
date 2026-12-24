@@ -1,0 +1,7 @@
+!bf2 p0924_unique_grid_paths
+; Count monotone grid paths using iterative multiplicative binomial arithmetic.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->I ~ (clamp (ssub $2 $1) 0 100000):(if (>= $1 $2) $3 (@loop $0 (+ $1 1) $2 (sdiv_or (smul $3 (sadd (sadd (ssub $0 $2) $1) 1)) (+ $1 1) 0)))
+fn unique_grid_paths(I I)->I:(let ((k (if (< $0 $1) $0 $1)) (n (sadd $0 $1))) (if (& (>= $0 0) (>= $1 0)) (@loop n 0 k 1) 0))
+test check:(assert (== (@unique_grid_paths 2 2) 6))

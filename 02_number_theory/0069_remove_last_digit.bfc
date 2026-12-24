@@ -1,0 +1,8 @@
+!bf2 p0069_remove_last_digit
+; Remove the last decimal digit with truncation toward zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn remove_last_digit(I)->I:(sdiv_or $0 10 0)
+test check:(do
+  (assert (== (@remove_last_digit 123) 12))
+  (assert (== (@remove_last_digit -123) -12)))

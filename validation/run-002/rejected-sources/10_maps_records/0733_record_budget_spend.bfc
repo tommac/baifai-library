@@ -1,0 +1,5 @@
+!bf2 p0733_record_budget_spend
+; Spend from a budget only when affordable.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(if (<= $1 (.1 $0)) (tup (.0 $0) (ssub (.1 $0) $1)) $0)
+test check:(assert (== (.0 (@main (tup 3 10) 3)) 6))

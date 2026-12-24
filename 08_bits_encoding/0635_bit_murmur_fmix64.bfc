@@ -1,0 +1,6 @@
+!bf2 p0635_bit_murmur_fmix64
+; Apply MurmurHash3’s 64-bit final mix.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_murmur_fmix64(I)->I:(let ((a (w* (bxor $0 (ushr $0 33)) 0xFF51AFD7ED558CCD)) (b (w* (bxor a (ushr a 33)) 0xC4CEB9FE1A85EC53))) (bxor b (ushr b 33)))
+test check:(assert (== (@bit_murmur_fmix64 0) 0))

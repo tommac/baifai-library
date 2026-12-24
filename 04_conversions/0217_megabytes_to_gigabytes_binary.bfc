@@ -1,0 +1,6 @@
+!bf2 p0217_megabytes_to_gigabytes_binary
+; Convert mebibytes to whole gibibytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn megabytes_to_gigabytes_binary(I)->I:(sdiv_or $0 1024 0)
+test check:(assert (== (@megabytes_to_gigabytes_binary 4096) 4))

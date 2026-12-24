@@ -1,0 +1,6 @@
+!bf2 p0946_matrix_multiply_entry10
+; Compute row one column zero of a two-by-two matrix product.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn matrix_multiply_entry10(I I I I I I I I)->I:(sadd (smul $2 $4) (smul $3 $6))
+test check:(assert (== (@matrix_multiply_entry10 1 2 3 4 5 6 7 8) 43))

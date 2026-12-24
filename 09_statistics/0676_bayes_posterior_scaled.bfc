@@ -1,0 +1,6 @@
+!bf2 p0676_bayes_posterior_scaled
+; Compute posterior scaled by 10000 from likelihood, prior, and evidence.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bayes_posterior_scaled(I I I)->I:(sdiv_or (smul (smul $0 $1) 10000) $2 0)
+test check:(assert (== (@bayes_posterior_scaled 70 20 50) 280000))

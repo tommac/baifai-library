@@ -1,0 +1,6 @@
+!bf2 p0286_sales_tax_amount
+; Compute sales tax from a basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn sales_tax_amount(I I)->I:(sdiv_or (smul $0 $1) 10000 0)
+test check:(assert (== (@sales_tax_amount 12500 825) 1031))

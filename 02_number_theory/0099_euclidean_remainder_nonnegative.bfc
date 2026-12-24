@@ -1,0 +1,8 @@
+!bf2 p0099_euclidean_remainder_nonnegative
+; Compute a nonnegative remainder for a positive modulus.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn euclidean_remainder_nonnegative(I I)->I:(let ((r (smod_or $0 $1 0))) (if (< r 0) (sadd r $1) r))
+test check:(do
+  (assert (== (@euclidean_remainder_nonnegative -3 5) 2))
+  (assert (== (@euclidean_remainder_nonnegative 13 5) 3)))

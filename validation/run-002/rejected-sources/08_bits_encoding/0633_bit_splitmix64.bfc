@@ -1,0 +1,5 @@
+!bf2 p0633_bit_splitmix64
+; Apply the SplitMix64 finalizer to one word.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(I)->I:(let ((a (w+ $0 0x9E3779B97F4A7C15)) (b (w* (bxor a (ushr a 30)) 0xBF58476D1CE4E5B9)) (c (w* (bxor b (ushr b 27)) 0x94D049BB133111EB))) (bxor c (ushr c 31)))
+test check:(assert (== (@main 0) -699242807805583305))

@@ -1,0 +1,6 @@
+!bf2 p0588_bit_logical_right_one
+; Logical-shift right by one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_logical_right_one(I)->I:(ushr $0 1)
+test check:(assert (== (@bit_logical_right_one 81985529216486895) 40992764608243447))

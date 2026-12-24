@@ -1,0 +1,6 @@
+!bf2 p0983_csv_quote_encoding
+; Encode a doubled CSV quote as two bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn csv_quote_encoding()->Bytes:(u8_list_to_bytes (list I 34 34))
+test check:(assert (== (@csv_quote_encoding ) b"2222"))

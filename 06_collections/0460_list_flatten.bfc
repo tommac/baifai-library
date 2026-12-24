@@ -1,0 +1,8 @@
+!bf2 p0460_list_flatten
+; Flatten a list of integer lists.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step([I] [I])->[I]:(fold $1 $0 @push)
+fn push([I] I)->[I]:(list_push $0 $1)
+fn list_flatten([[I]])->[I]:(fold $0 (list I) @step)
+test check:(assert (== (@list_flatten (list [I] (list I 1 2) (list I) (list I 3))) (list I 1 2 3)))

@@ -1,0 +1,9 @@
+!bf2 p0905_counting_sort_small
+; Sort bounded nonnegative values by counting occurrences.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use an ordered frequency map and deterministic key iteration rather than nested comparisons.
+fn count_step({I I} I)->{I I}:(map_put $0 $1 (sadd (get_or $0 $1 0) 1))
+fn expand_step([I] I {I I})->[I]:(fold (range 0 (get_or $2 $1 0)) $0 @emit $1)
+fn emit([I] I I)->[I]:(list_push $0 $2)
+fn counting_sort_small([I])->[I]:(let ((m (fold $0 (map_new I I) @count_step))) (fold (map_keys m) (list I) @expand_step m))
+test check:(assert (== (@counting_sort_small (list I 3 1 3 2 1)) (list I 1 1 2 3 3)))

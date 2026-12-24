@@ -1,0 +1,6 @@
+!bf2 p0212_teaspoons_to_tablespoons
+; Convert teaspoons to whole tablespoons.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn teaspoons_to_tablespoons(I)->I:(sdiv_or $0 3 0)
+test check:(assert (== (@teaspoons_to_tablespoons 12) 4))

@@ -1,0 +1,8 @@
+!bf2 p0071_sum_of_digits
+; Sum decimal digits using bounded tail recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp (if (< $0 0) (ssub 0 $0) $0) 0 9223372036854775807):
+ (let ((n (if (< $0 0) (ssub 0 $0) $0))) (if (== n 0) $1 (@loop (sdiv_or n 10 0) (sadd $1 (smod_or n 10 0)))))
+fn sum_of_digits(I)->I:(@loop $0 0)
+test check:(do (assert (== (@sum_of_digits 12345) 15)) (assert (== (@sum_of_digits -907) 16)) (assert (== (@sum_of_digits 0) 0)))

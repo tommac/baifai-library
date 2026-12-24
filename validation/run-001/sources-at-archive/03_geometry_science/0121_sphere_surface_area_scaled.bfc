@@ -1,0 +1,5 @@
+!bf2 p0121_sphere_surface_area_scaled
+; Compute sphere surface area with pi scaled to 355/113.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I)->I:(sdiv_or (smul 1420 (smul $0 $0)) 113 0)
+test check:(assert (== (@main 3) 351))

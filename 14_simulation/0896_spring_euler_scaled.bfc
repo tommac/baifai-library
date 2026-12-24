@@ -1,0 +1,6 @@
+!bf2 p0896_spring_euler_scaled
+; Advance a damped spring state using scaled acceleration.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn spring_euler_scaled(I I I I I)->(* I I):(let ((a (ssub (smul $2 $0) (smul $3 $1))) (v (sadd $1 (sdiv_or (smul a $4) 1000 0)))) (tup (sadd $0 (sdiv_or (smul v $4) 1000 0)) v))
+test check:(assert (== (@spring_euler_scaled 1000 0 1 0 10) (tup 1000 10)))

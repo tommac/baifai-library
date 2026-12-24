@@ -1,0 +1,7 @@
+!bf2 p0547_string_palindrome_ascii
+; Test whether ASCII text equals its byte reverse.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(Bytes I I)->B ~ (clamp (ssub $2 $1) 0 100000):(if (>= $1 $2) true (& (== (byte_at $0 $1) (byte_at $0 $2)) (@loop $0 (+ $1 1) (- $2 1))))
+fn string_palindrome_ascii(S)->B:(let ((b (str_to_bytes $0))) (@loop b 0 (- (bytes_len b) 1)))
+test check:(do (assert (@string_palindrome_ascii "level")) (assert (== (@string_palindrome_ascii "Baifai") false)) (assert (@string_palindrome_ascii "")))

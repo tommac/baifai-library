@@ -1,0 +1,8 @@
+!bf2 p0032_opposite_sign
+; Test whether two nonzero integers have opposite signs.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn opposite_sign(I I)->B:(| (& (< $0 0) (> $1 0)) (& (> $0 0) (< $1 0)))
+test check:(do
+  (assert (== (@opposite_sign -2 8) true))
+  (assert (== (@opposite_sign -2 -8) false)))

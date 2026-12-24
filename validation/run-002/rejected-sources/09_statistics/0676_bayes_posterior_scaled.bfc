@@ -1,0 +1,5 @@
+!bf2 p0676_bayes_posterior_scaled
+; Compute posterior scaled by 10000 from likelihood, prior, and evidence.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I)->I:(sdiv_or (smul (smul $0 $1) 10000) $2 0)
+test check:(assert (== (@main 70 20 50) 28000))

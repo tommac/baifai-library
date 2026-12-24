@@ -1,0 +1,6 @@
+!bf2 p0715_record_bank_withdraw
+; Apply a withdrawal only when funds suffice.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_bank_withdraw((* I I) I)->(* I I):(if (<= $1 (.0 $0)) (tup (ssub (.0 $0) $1) (.1 $0)) $0)
+test check:(assert (== (.0 (@record_bank_withdraw (tup 100 0) 40)) 60))

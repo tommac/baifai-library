@@ -1,0 +1,8 @@
+!bf2 p0033_distance_on_line
+; Compute the saturated distance between two positions on a line.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn distance_on_line(I I)->I:(let ((d (ssub $0 $1))) (if (< d 0) (ssub 0 d) d))
+test check:(do
+  (assert (== (@distance_on_line 3 10) 7))
+  (assert (== (@distance_on_line 10 3) 7)))

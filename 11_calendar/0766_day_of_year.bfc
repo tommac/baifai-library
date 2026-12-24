@@ -1,0 +1,8 @@
+!bf2 p0766_day_of_year
+; Compute ordinal day of year with a lazy month table and leap correction.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn before(I)->I:(case $0 (1 0) (2 31) (3 59) (4 90) (5 120) (6 151) (7 181) (8 212) (9 243) (10 273) (11 304) (12 334) (_ 0))
+fn leap(I)->B:(| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0)))
+fn day_of_year(I I I)->I:(sadd (sadd (@before $1) $2) (if (& (> $1 2) (@leap $0)) 1 0))
+test check:(do (assert (== (@day_of_year 2024 3 1) 61)) (assert (== (@day_of_year 2023 12 31) 365)))

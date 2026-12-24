@@ -1,0 +1,7 @@
+!bf2 p0344_list_double
+; Double every integer in a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(smul $0 2)
+fn list_double([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_double (list I -3 0 2 5)) (list I -6 0 4 10)))

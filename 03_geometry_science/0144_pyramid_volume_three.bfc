@@ -1,0 +1,6 @@
+!bf2 p0144_pyramid_volume_three
+; Compute three times pyramid volume from base area and height.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn pyramid_volume_three(I I)->I:(smul $0 $1)
+test check:(assert (== (@pyramid_volume_three 20 6) 120))

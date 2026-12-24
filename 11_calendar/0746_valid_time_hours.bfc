@@ -1,0 +1,6 @@
+!bf2 p0746_valid_time_hours
+; Test an hour value in 0..23.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn valid_time_hours(I)->B:(& (>= $0 0) (<= $0 23))
+test check:(assert (== (@valid_time_hours 23) true))

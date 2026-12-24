@@ -1,0 +1,8 @@
+!bf2 p0830_validate_csv_simple
+; Reject comma, quote, and newline in a simple CSV field.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Validate in one short-circuiting byte fold with no exception path and explicit empty-input semantics.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(B I Bytes)->B:(& $0 (let ((b (@at $2 $1))) (& (!= b 44) (& (!= b 34) (!= b 10)))))
+fn validate_csv_simple(S)->B:(let ((b (str_to_bytes $0))) (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @step b)))
+test check:(assert (== (@validate_csv_simple "Baifai") true))

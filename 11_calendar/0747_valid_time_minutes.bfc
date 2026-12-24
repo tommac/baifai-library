@@ -1,0 +1,6 @@
+!bf2 p0747_valid_time_minutes
+; Test a minute value in 0..59.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn valid_time_minutes(I)->B:(& (>= $0 0) (<= $0 59))
+test check:(assert (== (@valid_time_minutes 59) true))

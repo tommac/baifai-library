@@ -1,0 +1,6 @@
+!bf2 p0732_record_position_step
+; Advance position by current velocity.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_position_step((* I I I))->(* I I I):(tup (.0 $0) (sadd (.1 $0) (.2 $0)) (.2 $0))
+test check:(assert (== (.1 (@record_position_step (tup 3 10 4))) 14))

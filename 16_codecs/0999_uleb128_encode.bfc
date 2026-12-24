@@ -1,0 +1,7 @@
+!bf2 p0999_uleb128_encode
+; Encode a nonnegative integer as unsigned LEB128 bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I [I])->[I] ~ (clamp $0 0 9223372036854775807):(let ((b (band $0 127)) (rest (ushr $0 7))) (if (== rest 0) (list_push $1 b) (@loop rest (list_push $1 (bor b 128)))))
+fn uleb128_encode(I)->Bytes:(if (< $0 0) b"" (u8_list_to_bytes (@loop $0 (list I))))
+test check:(assert (== (@uleb128_encode 624485) b"E58E26"))

@@ -1,0 +1,8 @@
+!bf2 p0532_text_count_punctuation
+; Count selected ASCII punctuation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Count in one byte fold with constant state and no intermediate collection.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(let ((b (@at $2 $1))) (sadd $0 (if (| (== b 33) (| (== b 46) (== b 44))) 1 0)))
+fn text_count_punctuation(S)->I:(let ((b (str_to_bytes $0))) (fold (range 0 (bytes_len b)) 0 @step b))
+test check:(assert (== (@text_count_punctuation "Baifai Code 123!") 1))

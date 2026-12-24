@@ -1,0 +1,6 @@
+!bf2 p0857_validate_currency_code
+; Require exactly three ASCII bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_currency_code(S)->B:(== (str_len $0) 3)
+test check:(assert (== (@validate_currency_code "USD") true))

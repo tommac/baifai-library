@@ -1,0 +1,6 @@
+!bf2 p0714_record_bank_deposit
+; Apply an immutable bank-account deposit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_bank_deposit((* I I) I)->(* I I):(tup (sadd (.0 $0) $1) (.1 $0))
+test check:(assert (== (.0 (@record_bank_deposit (tup 100 0) 50)) 150))

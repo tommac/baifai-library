@@ -1,0 +1,6 @@
+!bf2 p0719_record_counter_reset
+; Reset a counter while preserving metadata.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_counter_reset((* I I) I)->(* I I):(tup 0 (.1 $0))
+test check:(assert (== (.0 (@record_counter_reset (tup 41 7) 3)) 0))

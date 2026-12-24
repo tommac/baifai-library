@@ -1,0 +1,8 @@
+!bf2 p0013_is_even
+; Test whether an integer is even.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_even(I)->B:(== (band $0 1) 0)
+test check:(do
+  (assert (== (@is_even 42) true))
+  (assert (== (@is_even 43) false)))

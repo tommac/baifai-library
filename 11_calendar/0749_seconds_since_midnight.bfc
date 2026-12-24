@@ -1,0 +1,6 @@
+!bf2 p0749_seconds_since_midnight
+; Convert hour, minute, and second to seconds since midnight.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn seconds_since_midnight(I I I)->I:(sadd (sadd (smul $0 3600) (smul $1 60)) $2)
+test check:(assert (== (@seconds_since_midnight 1 2 3) 3723))

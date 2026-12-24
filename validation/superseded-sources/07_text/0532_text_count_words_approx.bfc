@@ -1,0 +1,7 @@
+!bf2 p0532_text_count_words_approx
+; Count space-separated word starts, counting the first non-space byte.
+; Baifai optimization: Count in one byte fold with constant state and no intermediate collection.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(let ((b (@at $2 $1))) (sadd $0 (if (& (!= b 32) true) 1 0)))
+fn main(S)->I:(let ((b (str_to_bytes $0))) (fold (range 0 (bytes_len b)) 0 @step b))
+test check:(assert (== (@main "Baifai Code 123!") 14))

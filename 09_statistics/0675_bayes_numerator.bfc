@@ -1,0 +1,6 @@
+!bf2 p0675_bayes_numerator
+; Compute Bayes numerator likelihood times prior.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bayes_numerator(I I)->I:(smul $0 $1)
+test check:(assert (== (@bayes_numerator 70 20) 1400))

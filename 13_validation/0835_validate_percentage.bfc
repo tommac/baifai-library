@@ -1,0 +1,6 @@
+!bf2 p0835_validate_percentage
+; Require an integer percentage in 0..100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_percentage(I)->B:(& (>= $0 0) (<= $0 100))
+test check:(assert (== (@validate_percentage 100) true))

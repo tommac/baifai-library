@@ -1,0 +1,6 @@
+!bf2 p0728_record_thermostat_cool
+; Lower a thermostat setpoint while preserving room id.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_thermostat_cool((* I I) I)->(* I I):(tup (.0 $0) (ssub (.1 $0) $1))
+test check:(assert (== (.1 (@record_thermostat_cool (tup 3 20) 2)) 18))

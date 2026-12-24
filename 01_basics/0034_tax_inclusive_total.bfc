@@ -1,0 +1,6 @@
+!bf2 p0034_tax_inclusive_total
+; Add an integer basis-point rate to an amount, rounding down.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn tax_inclusive_total(I I)->I:(sadd $0 (sdiv_or (smul $0 $1) 10000 0))
+test check:(assert (== (@tax_inclusive_total 10000 825) 10825))

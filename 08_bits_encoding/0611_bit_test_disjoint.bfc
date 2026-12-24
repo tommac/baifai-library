@@ -1,0 +1,6 @@
+!bf2 p0611_bit_test_disjoint
+; Test whether two bit masks are disjoint.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_test_disjoint(I I)->I:(b2i (== (band $0 $1) 0))
+test check:(assert (== (@bit_test_disjoint 4660 3855) 0))

@@ -1,0 +1,6 @@
+!bf2 p0696_map_remove
+; Delete a key immutably from a map.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_remove({S I} S)->{S I}:(map_del $0 $1)
+test check:(assert (== (map_len (@map_remove (map_put (map_new S I) "x" 4) "x")) 0))

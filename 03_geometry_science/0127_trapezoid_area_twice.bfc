@@ -1,0 +1,6 @@
+!bf2 p0127_trapezoid_area_twice
+; Compute twice trapezoid area from two bases and height.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn trapezoid_area_twice(I I I)->I:(smul (sadd $0 $1) $2)
+test check:(assert (== (@trapezoid_area_twice 3 5 4) 32))

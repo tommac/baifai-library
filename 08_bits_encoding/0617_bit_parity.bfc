@@ -1,0 +1,7 @@
+!bf2 p0617_bit_parity
+; Compute parity by folding xor of the input bits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I I)->I:(bxor $0 (band (ushr $2 $1) 1))
+fn bit_parity(I)->I:(fold (range 0 64) 0 @step $0)
+test check:(do (assert (== (@bit_parity 7) 1)) (assert (== (@bit_parity 15) 0)))

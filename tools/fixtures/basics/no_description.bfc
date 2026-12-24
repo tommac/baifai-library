@@ -1,0 +1,3 @@
+!bf2 no_description
+fn one()->I:1
+test check:(assert (== (@one) 1))

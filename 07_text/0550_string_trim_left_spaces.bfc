@@ -1,0 +1,7 @@
+!bf2 p0550_string_trim_left_spaces
+; Remove leading ASCII spaces with a decreasing remaining-length measure.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(S I)->S ~ (clamp (ssub (str_len $0) $1) 0 100000):(if (>= $1 (str_len $0)) "" (if (== (str_slice $0 $1 (+ $1 1)) (some O<S> " ")) (@loop $0 (+ $1 1)) (match (str_slice $0 $1 (str_len $0)) ((_) "") ((s) s))))
+fn string_trim_left_spaces(S)->S:(@loop $0 0)
+test check:(assert (== (@string_trim_left_spaces "  Baifai ") "Baifai "))

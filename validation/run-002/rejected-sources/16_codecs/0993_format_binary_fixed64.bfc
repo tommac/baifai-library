@@ -1,0 +1,6 @@
+!bf2 p0993_format_binary_fixed64
+; Format a word as exactly sixty-four binary digits.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step([I] I I)->[I]:(list_push $0 (sadd 48 (bits $2 (w- 63 $1) 1)))
+fn main(I)->S:(match (bytes_to_str (u8_list_to_bytes (fold (range 0 64) (list I) @step $0))) ((_) "") ((s) s))
+test check:(assert (== (@main 1) "0000000000000000000000000000000000000000000000000000000000000001"))

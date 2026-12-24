@@ -1,0 +1,6 @@
+!bf2 p0666_accuracy_bp
+; Compute classification accuracy in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn accuracy_bp(I I I)->I:(sdiv_or (smul $0 10000) $1 $2)
+test check:(assert (== (@accuracy_bp 45 50 0) 9000))

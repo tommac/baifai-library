@@ -1,0 +1,6 @@
+!bf2 p0899_token_bucket_refill
+; Refill a token bucket up to capacity.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn token_bucket_refill(I I I)->I:(clamp (sadd $0 $1) 0 $2)
+test check:(assert (== (@token_bucket_refill 4 3 5) 5))

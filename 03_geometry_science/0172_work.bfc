@@ -1,0 +1,6 @@
+!bf2 p0172_work
+; Compute work from force and displacement.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn work(I I)->I:(smul $0 $1)
+test check:(assert (== (@work 3 4) 12))

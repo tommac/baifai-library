@@ -1,0 +1,6 @@
+!bf2 p0290_markup_amount
+; Compute a markup from an integer percentage.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn markup_amount(I I)->I:(sdiv_or (smul $0 $1) 100 0)
+test check:(assert (== (@markup_amount 200 30) 60))

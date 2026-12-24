@@ -1,0 +1,6 @@
+!bf2 p0201_inches_to_centimeters_scaled
+; Convert inches to centimeters, scaled by 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn inches_to_centimeters_scaled(I)->I:(sdiv_or (smul $0 254) 100 0)
+test check:(assert (== (@inches_to_centimeters_scaled 10) 25))

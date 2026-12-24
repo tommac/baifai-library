@@ -1,0 +1,6 @@
+!bf2 p0296_break_even_units
+; Compute break-even units, rounding up.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn break_even_units(I I I)->I:(let ((m (ssub $1 $2))) (if (<= m 0) 0 (sdiv_or (sadd $0 (ssub m 1)) m 0)))
+test check:(assert (== (@break_even_units 1000 50 30) 50))

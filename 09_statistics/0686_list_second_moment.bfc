@@ -1,0 +1,7 @@
+!bf2 p0686_list_second_moment
+; Compute the unnormalized second moment.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step(I I)->I:(sadd $0 (smul $1 $1))
+fn list_second_moment([I])->I:(let ((r (fold $0 0 @step))) r)
+test check:(assert (== (@list_second_moment (list I 2 4 6)) 56))

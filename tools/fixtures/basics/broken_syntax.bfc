@@ -1,0 +1,4 @@
+!bf2 broken_syntax
+; A string that never ends.
+fn hi()->S:"hello
+test check:(assert (== (@hi) "hello"))

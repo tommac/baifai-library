@@ -1,0 +1,8 @@
+!bf2 p0539_text_count_words_approx
+; Count space-separated words using previous-byte state.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Count in one byte fold with constant state and no intermediate collection.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 32) ((b) b))
+fn step((* I B) I Bytes)->(* I B):(let ((b (@at $2 $1)) (word (!= b 32))) (tup (sadd (.0 $0) (if (& word (! (.1 $0))) 1 0)) word))
+fn text_count_words_approx(S)->I:(let ((b (str_to_bytes $0))) (.0 (fold (range 0 (bytes_len b)) (tup 0 false) @step b)))
+test check:(do (assert (== (@text_count_words_approx "Baifai Code 123!") 3)) (assert (== (@text_count_words_approx "  one   two ") 2)) (assert (== (@text_count_words_approx "   ") 0)))

@@ -1,0 +1,10 @@
+!bf2 p0856_validate_country_code
+; Require exactly two uppercase ASCII letters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_country_code(S)->B:(let ((b (str_to_bytes $0)) (a (match (byte_at b 0) ((_) 0) ((x) x))) (z (match (byte_at b 1) ((_) 0) ((x) x)))) (& (== (str_len $0) 2) (& (& (>= a 65) (<= a 90)) (& (>= z 65) (<= z 90)))))
+test check:(do
+  (assert (== (@validate_country_code "US") true))
+  (assert (== (@validate_country_code "U1") false))
+  (assert (== (@validate_country_code "us") false))
+  (assert (== (@validate_country_code "USA") false)))

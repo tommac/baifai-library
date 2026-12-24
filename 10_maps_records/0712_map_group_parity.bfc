@@ -1,0 +1,7 @@
+!bf2 p0712_map_group_parity
+; Group integers into even and odd map buckets.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({I [I]} I)->{I [I]}:(let ((k (band $1 1))) (map_put $0 k (list_push (get_or $0 k (list I)) $1)))
+fn map_group_parity([I])->{I [I]}:(fold $0 (map_new I [I]) @step)
+test check:(assert (== (get_or (@map_group_parity (list I 1 2 3 4)) 0 (list I)) (list I 2 4)))

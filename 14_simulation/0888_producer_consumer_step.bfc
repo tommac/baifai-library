@@ -1,0 +1,7 @@
+!bf2 p0888_producer_consumer_step
+; Move one item from a source buffer to a destination buffer.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn producer_consumer_step([I] [I])->(* [I] [I]):(if (== (list_len $0) 0) (tup $0 $1) (tup (fold (range 1 (- (list_len $0) 1)) (list I) @tail $0) (list_push $1 (get_or $0 0 0))))
+fn tail([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(assert (== (@producer_consumer_step (list I 1 2) (list I 3)) (tup (list I 2) (list I 3 1))))

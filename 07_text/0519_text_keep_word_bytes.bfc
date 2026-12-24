@@ -1,0 +1,8 @@
+!bf2 p0519_text_keep_word_bytes
+; Keep ASCII letters, digits, and underscores.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Filter bytes directly into one output list; preserve order and avoid repeated string slicing.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (if (| (== b 95) (| (& (>= b 48) (<= b 57)) (| (& (>= b 65) (<= b 90)) (& (>= b 97) (<= b 122))))) (list_push $0 b) $0))
+fn text_keep_word_bytes(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@text_keep_word_bytes "Baifai Code 123!") "BaifaiCode123"))

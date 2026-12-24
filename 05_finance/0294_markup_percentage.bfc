@@ -1,0 +1,6 @@
+!bf2 p0294_markup_percentage
+; Compute markup percentage over cost.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn markup_percentage(I I I)->I:(sdiv_or (smul (ssub $0 $1) 100) $1 $2)
+test check:(assert (== (@markup_percentage 500 400 0) 25))

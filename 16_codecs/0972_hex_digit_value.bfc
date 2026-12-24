@@ -1,0 +1,6 @@
+!bf2 p0972_hex_digit_value
+; Decode one uppercase or lowercase ASCII hexadecimal digit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hex_digit_value(I)->I:(if (& (>= $0 48) (<= $0 57)) (ssub $0 48) (if (& (>= $0 65) (<= $0 70)) (ssub $0 55) (if (& (>= $0 97) (<= $0 102)) (ssub $0 87) -1)))
+test check:(assert (== (@hex_digit_value 102) 15))

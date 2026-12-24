@@ -1,0 +1,6 @@
+!bf2 p0995_bytes_concatenate
+; Concatenate two immutable byte buffers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bytes_concatenate(Bytes Bytes)->Bytes:(bytes_concat $0 $1)
+test check:(assert (== (@bytes_concatenate b"0102" b"03") b"010203"))

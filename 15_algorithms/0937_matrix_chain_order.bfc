@@ -1,0 +1,6 @@
+!bf2 p0937_matrix_chain_order
+; Compute minimum scalar multiplication cost when every matrix dimension is one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the unit-dimension invariant that every parenthesization of n matrices needs exactly n-1 multiplications.
+fn matrix_chain_order(I I)->I:(let ((n (ssub $1 $0))) (if (<= n 1) 0 (ssub n 1)))
+test check:(do (assert (== (@matrix_chain_order 0 1) 0)) (assert (== (@matrix_chain_order 0 4) 3)))

@@ -1,0 +1,7 @@
+!bf2 p1007_csv_quote_field
+; Quote a simple CSV field by surrounding it with quotes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Construct quote delimiters from byte values to avoid ambiguous nested source escaping; preserve the field as native text.
+fn quote()->S:(match (bytes_to_str (u8_list_to_bytes (list I 34))) ((_) "") ((s) s))
+fn csv_quote_field(S)->S:(str_concat (@quote) (str_concat $0 (@quote)))
+test check:(assert (== (str_to_bytes (@csv_quote_field "Baifai")) (u8_list_to_bytes (list I 34 66 97 105 102 97 105 34))))

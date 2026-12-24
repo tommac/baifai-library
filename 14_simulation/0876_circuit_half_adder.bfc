@@ -1,0 +1,6 @@
+!bf2 p0876_circuit_half_adder
+; Return sum and carry for a half adder.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn circuit_half_adder(I I)->(* I I):(tup (band (bxor $0 $1) 1) (band $0 $1))
+test check:(assert (== (@circuit_half_adder 1 1) (tup 0 1)))

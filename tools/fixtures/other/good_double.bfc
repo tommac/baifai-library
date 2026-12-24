@@ -1,0 +1,4 @@
+!bf2 good_double
+; A second program that takes a name already in use.
+fn triple(I)->I:(smul $0 3)
+test small:(assert (== (@triple 3) 9))

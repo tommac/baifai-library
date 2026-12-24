@@ -1,0 +1,6 @@
+!bf2 p0777_blackjack_hand_value
+; Compute simple blackjack value with aces already scored.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn blackjack_hand_value(I I I)->I:(sadd (sadd $0 $1) $2)
+test check:(assert (== (@blackjack_hand_value 10 11 5) 26))

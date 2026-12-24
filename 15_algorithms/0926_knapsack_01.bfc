@@ -1,0 +1,7 @@
+!bf2 p0926_knapsack_01
+; Solve zero-one knapsack with measured item-index recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([(* I I)] I I)->I ~ (clamp (ssub (list_len $0) $2) 0 100000):(if (>= $2 (list_len $0)) 0 (let ((item (get_or $0 $2 (tup 0 0))) (skip (@loop $0 $1 (+ $2 1)))) (if (> (.0 item) $1) skip (let ((take (sadd (.1 item) (@loop $0 (ssub $1 (.0 item)) (+ $2 1))))) (if (> take skip) take skip)))))
+fn knapsack_01([(* I I)] I)->I:(@loop $0 $1 0)
+test check:(do (assert (== (@knapsack_01 (list (* I I) (tup 2 3) (tup 3 4) (tup 4 5)) 5) 7)) (assert (== (@knapsack_01 (list (* I I)) 5) 0)))

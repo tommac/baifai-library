@@ -1,0 +1,7 @@
+!bf2 p0406_list_sum_of_squares
+; Sum the squares of list items.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (smul $1 $1))
+fn list_sum_of_squares([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_of_squares (list I 3 2 5 4)) 54))

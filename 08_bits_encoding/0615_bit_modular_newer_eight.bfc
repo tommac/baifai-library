@@ -1,0 +1,6 @@
+!bf2 p0615_bit_modular_newer_eight
+; Compare eight-bit wrapping counters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_modular_newer_eight(I I)->I:(b2i (newer $0 $1 8))
+test check:(assert (== (@bit_modular_newer_eight 130 127) 1))

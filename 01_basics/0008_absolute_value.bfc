@@ -1,0 +1,9 @@
+!bf2 p0008_absolute_value
+; Return the saturated absolute value of an integer.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn absolute_value(I)->I:(if (< $0 0) (ssub 0 $0) $0)
+test check:(do
+  (assert (== (@absolute_value -42) 42))
+  (assert (== (@absolute_value 0) 0))
+  (assert (== (@absolute_value -9223372036854775808) 9223372036854775807)))

@@ -1,0 +1,5 @@
+!bf2 p0647_probability_favorable
+; Compute probability as favorable outcomes over total outcomes with fallback.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I)->I:(sdiv_or $0 $1 $2)
+test check:(assert (== (@main 3 10 0) 0))

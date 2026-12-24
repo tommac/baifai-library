@@ -1,0 +1,6 @@
+!bf2 p0133_regular_polygon_exterior_angle
+; Compute one regular polygon exterior angle in degrees.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn regular_polygon_exterior_angle(I)->I:(sdiv_or 360 $0 0)
+test check:(assert (== (@regular_polygon_exterior_angle 6) 60))

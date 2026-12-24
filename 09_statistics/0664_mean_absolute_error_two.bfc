@@ -1,0 +1,6 @@
+!bf2 p0664_mean_absolute_error_two
+; Compute mean absolute error of two pairs.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn mean_absolute_error_two(I I I I)->I:(let ((a (ssub $0 $2)) (b (ssub $1 $3))) (sdiv_or (sadd (if (< a 0) (ssub 0 a) a) (if (< b 0) (ssub 0 b) b)) 2 0))
+test check:(assert (== (@mean_absolute_error_two 15 8 12 10) 2))

@@ -1,0 +1,9 @@
+!bf2 p0006_safe_division
+; Divide two integers and return a caller-selected fallback on invalid division.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn safe_division(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(do
+  (assert (== (@safe_division 84 2 -1) 42))
+  (assert (== (@safe_division 84 0 -1) -1))
+  (assert (== (@safe_division -9223372036854775808 -1 -1) -1)))

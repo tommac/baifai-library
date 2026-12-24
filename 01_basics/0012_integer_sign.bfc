@@ -1,0 +1,9 @@
+!bf2 p0012_integer_sign
+; Return -1, 0, or 1 according to an integer sign.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn integer_sign(I)->I:(if (< $0 0) -1 (if (> $0 0) 1 0))
+test check:(do
+  (assert (== (@integer_sign -9) -1))
+  (assert (== (@integer_sign 0) 0))
+  (assert (== (@integer_sign 9) 1)))

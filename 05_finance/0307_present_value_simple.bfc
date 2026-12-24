@@ -1,0 +1,6 @@
+!bf2 p0307_present_value_simple
+; Compute present value under simple interest.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn present_value_simple(I I I I)->I:(sdiv_or (smul $0 100) (sadd 100 (smul $1 $2)) $3)
+test check:(assert (== (@present_value_simple 1150 5 3 0) 1000))

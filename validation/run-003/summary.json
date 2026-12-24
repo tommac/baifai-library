@@ -1,0 +1,55 @@
+{
+  "run": 3,
+  "programs": 1007,
+  "compiled": 1006,
+  "tested": 1002,
+  "failed": [
+    {
+      "id": 495,
+      "name": "ascii_reverse_bits_per_byte",
+      "path": "07_text/0495_ascii_reverse_bits_per_byte.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "rejected_source_sha256": "8c9ef0dcc83840e77063fd182fa7ca2cdc8006d07239fb1075e90775286e7010"
+    },
+    {
+      "id": 914,
+      "name": "exponential_search_bound",
+      "path": "15_algorithms/0914_exponential_search_bound.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "rejected_source_sha256": "51801c8e1f1bfb79a40889086ba791e11584aefeb65f8fe1c80a41faa0e2e3ab"
+    },
+    {
+      "id": 925,
+      "name": "minimum_path_cost",
+      "path": "15_algorithms/0925_minimum_path_cost.bfc",
+      "compile_exit": 1,
+      "run_exit": null,
+      "rejected_source_sha256": "0ceedd2a4d0b1b053ba651f7ca3e2f766012507a031ae389a3cd9ebfd1eaaae6"
+    },
+    {
+      "id": 927,
+      "name": "rod_cutting",
+      "path": "15_algorithms/0927_rod_cutting.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "rejected_source_sha256": "dca548c1a3d9a6805348f80dd9d7f1e7698459cf12590e4779f0df018011c858"
+    },
+    {
+      "id": 936,
+      "name": "optimal_bst_simple_cost",
+      "path": "15_algorithms/0936_optimal_bst_simple_cost.bfc",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "rejected_source_sha256": "591bc799ffeb98ebbc6c766437a0c58550cbfa2d4964665624d88a9b24921ff2"
+    }
+  ],
+  "wall_seconds": 6.227768,
+  "guest_compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
+  "tokenizer": "o200k_base",
+  "visible_source_tokens": 119854,
+  "provider_tokens": null,
+  "source_bytes": 361978,
+  "rejected_sources": "rejected-sources; exact bytes at validation time"
+}

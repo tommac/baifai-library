@@ -1,0 +1,8 @@
+!bf2 p0453_list_slice
+; Return a bounded list slice using start and count.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I I [I])->[I] ~ (clamp $2 0 100000):
+ (if (| (<= $2 0) (>= $3 (list_len $0))) $4 (@loop $0 $1 (- $2 1) (+ $3 1) (list_push $4 (get_or $0 $3 0))))
+fn list_slice([I] I I)->[I]:(@loop $0 $1 $2 (clamp $1 0 (list_len $0)) (list I))
+test check:(do (assert (== (@list_slice (list I 1 2 3 4 5) 1 3) (list I 2 3 4))) (assert (== (@list_slice (list I 1 2) -4 1) (list I 1))))

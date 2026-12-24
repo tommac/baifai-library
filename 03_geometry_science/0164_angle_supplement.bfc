@@ -1,0 +1,6 @@
+!bf2 p0164_angle_supplement
+; Compute the supplement of an angle in degrees.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn angle_supplement(I)->I:(ssub 180 $0)
+test check:(assert (== (@angle_supplement 30) 150))

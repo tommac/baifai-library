@@ -1,0 +1,6 @@
+!bf2 p0544_string_middle_slice
+; Extract a byte slice using start and end positions.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_middle_slice(S I I)->S:(match (str_slice $0 $1 $2) ((_) "") ((s) s))
+test check:(assert (== (@string_middle_slice "Baifai" 1 4) "aif"))

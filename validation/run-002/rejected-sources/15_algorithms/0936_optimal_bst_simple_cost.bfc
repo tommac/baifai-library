@@ -1,0 +1,6 @@
+!bf2 p0936_optimal_bst_simple_cost
+; Compute a small optimal search-tree cost recursively over contiguous ranges.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main(I I)->I ~ (clamp (ssub $1 $0) 0 100000):(if (>= $0 $1) 0 (fold (range $0 (ssub $1 $0)) 1000000 @root $0 $1))
+fn root(I I I I)->I:(let ((c (sadd (sadd (@main $2 $1) (@main (+ $1 1) $3)) (ssub $3 $2)))) (if (< c $0) c $0))
+test check:(assert (>= (@main 0 3) 0))

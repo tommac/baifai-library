@@ -1,0 +1,6 @@
+!bf2 p0734_is_leap_year
+; Test whether a Gregorian year is leap.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_leap_year(I)->B:(| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0)))
+test check:(assert (== (@is_leap_year 2024) true))

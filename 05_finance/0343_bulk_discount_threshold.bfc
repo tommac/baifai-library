@@ -1,0 +1,6 @@
+!bf2 p0343_bulk_discount_threshold
+; Apply a discount only when quantity meets a threshold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bulk_discount_threshold(I I I I)->I:(if (>= $1 $2) (ssub $0 (sdiv_or (smul $0 $3) 100 0)) $0)
+test check:(assert (== (@bulk_discount_threshold 1000 10 10 20) 800))

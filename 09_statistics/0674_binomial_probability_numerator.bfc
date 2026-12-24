@@ -1,0 +1,6 @@
+!bf2 p0674_binomial_probability_numerator
+; Compute an unnormalized binomial probability numerator with integer percentages.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn binomial_probability_numerator(I I I I)->I:(smul (smul $0 $1) (smul $2 $3))
+test check:(assert (== (@binomial_probability_numerator 10 70 3 30) 63000))

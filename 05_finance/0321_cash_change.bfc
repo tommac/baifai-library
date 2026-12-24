@@ -1,0 +1,6 @@
+!bf2 p0321_cash_change
+; Compute change due from cash paid and total.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cash_change(I I)->I:(ssub $0 $1)
+test check:(assert (== (@cash_change 100 73) 27))

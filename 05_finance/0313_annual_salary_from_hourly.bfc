@@ -1,0 +1,6 @@
+!bf2 p0313_annual_salary_from_hourly
+; Compute annual salary from hourly wage and annual hours.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn annual_salary_from_hourly(I I)->I:(smul $0 $1)
+test check:(assert (== (@annual_salary_from_hourly 25 2080) 52000))

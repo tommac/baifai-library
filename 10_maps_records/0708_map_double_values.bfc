@@ -1,0 +1,7 @@
+!bf2 p0708_map_double_values
+; Double every map value while preserving keys.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({S I} S {S I})->{S I}:(map_put $0 $1 (smul 2 (get_or $2 $1 0)))
+fn map_double_values({S I})->{S I}:(fold (map_keys $0) (map_new S I) @step $0)
+test check:(assert (== (get_or (@map_double_values (map_put (map_new S I) "a" 3)) "a" 0) 6))

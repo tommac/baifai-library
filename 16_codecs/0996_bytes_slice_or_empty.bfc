@@ -1,0 +1,6 @@
+!bf2 p0996_bytes_slice_or_empty
+; Extract an end-exclusive byte slice with an empty fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bytes_slice_or_empty(Bytes I I)->Bytes:(match (bytes_slice $0 $1 $2) ((_) b"") ((b) b))
+test check:(assert (== (@bytes_slice_or_empty b"00010203" 1 3) b"0102"))

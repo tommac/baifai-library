@@ -1,0 +1,8 @@
+!bf2 p0106_binomial_coefficient
+; Compute n choose k by an exact iterative product with division each step.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->I ~ (clamp (ssub $2 $1) 0 100000):
+ (if (>= $1 $2) $3 (@loop $0 (+ $1 1) $2 (sdiv_or (smul $3 (ssub $0 $1)) (+ $1 1) 0)))
+fn binomial_coefficient(I I)->I:(let ((k (if (> $1 (ssub $0 $1)) (ssub $0 $1) $1))) (if (| (< $0 0) (| (< $1 0) (> $1 $0))) 0 (@loop $0 0 k 1)))
+test check:(do (assert (== (@binomial_coefficient 5 2) 10)) (assert (== (@binomial_coefficient 10 3) 120)) (assert (== (@binomial_coefficient 5 7) 0)))

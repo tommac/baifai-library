@@ -1,0 +1,7 @@
+!bf2 p0105_count_trailing_decimal_zeros
+; Count consecutive trailing zeros in decimal notation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $0 0 9223372036854775807):(if (| (== $0 0) (!= (smod_or $0 10 0) 0)) $1 (@loop (sdiv_or $0 10 0) (+ $1 1)))
+fn count_trailing_decimal_zeros(I)->I:(@loop (if (< $0 0) (ssub 0 $0) $0) 0)
+test check:(do (assert (== (@count_trailing_decimal_zeros 12000) 3)) (assert (== (@count_trailing_decimal_zeros 123) 0)))

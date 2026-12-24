@@ -1,0 +1,6 @@
+!bf2 p0985_ascii_del
+; Return the ASCII DEL control byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn ascii_del()->I:127
+test check:(assert (== (@ascii_del ) 127))

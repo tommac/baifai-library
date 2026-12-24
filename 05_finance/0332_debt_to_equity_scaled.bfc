@@ -1,0 +1,6 @@
+!bf2 p0332_debt_to_equity_scaled
+; Compute debt-to-equity ratio scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn debt_to_equity_scaled(I I I)->I:(sdiv_or (smul $0 1000) $1 $2)
+test check:(assert (== (@debt_to_equity_scaled 400 200 0) 2000))

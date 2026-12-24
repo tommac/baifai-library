@@ -1,0 +1,6 @@
+!bf2 p0862_elevator_up
+; Move an elevator up without exceeding the top floor.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn elevator_up(I I)->I:(if (< $0 $1) (+ $0 1) $1)
+test check:(assert (== (@elevator_up 2 5) 3))

@@ -1,0 +1,6 @@
+!bf2 p0022_pair_difference
+; Subtract the second component of a pair from the first.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn pair_difference((* I I))->I:(ssub (.0 $0) (.1 $0))
+test check:(assert (== (@pair_difference (tup 50 8)) 42))

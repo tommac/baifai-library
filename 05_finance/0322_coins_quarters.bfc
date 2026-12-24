@@ -1,0 +1,6 @@
+!bf2 p0322_coins_quarters
+; Compute the number of quarters in a cent amount.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn coins_quarters(I)->I:(sdiv_or $0 25 0)
+test check:(assert (== (@coins_quarters 137) 5))

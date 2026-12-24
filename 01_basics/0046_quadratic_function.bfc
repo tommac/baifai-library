@@ -1,0 +1,6 @@
+!bf2 p0046_quadratic_function
+; Evaluate a*x^2+b*x+c with saturating arithmetic.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn quadratic_function(I I I I I)->I:(sadd (sadd (smul $0 (smul $3 $3)) (smul $1 $3)) $2)
+test check:(assert (== (@quadratic_function 2 3 4 5 0) 69))

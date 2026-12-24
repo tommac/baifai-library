@@ -1,0 +1,9 @@
+!bf2 p0011_clamp_percentage
+; Clamp an integer to the inclusive percentage range 0 through 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn clamp_percentage(I)->I:(clamp $0 0 100)
+test check:(do
+  (assert (== (@clamp_percentage 142) 100))
+  (assert (== (@clamp_percentage -4) 0))
+  (assert (== (@clamp_percentage 42) 42)))

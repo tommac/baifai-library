@@ -1,0 +1,6 @@
+!bf2 p0155_point_line_distance_twice
+; Compute twice point-line distance numerator for a horizontal line.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn point_line_distance_twice(I I I I)->I:(let ((d (ssub $1 $3))) (if (< d 0) (ssub 0 d) d))
+test check:(assert (== (@point_line_distance_twice 2 7 0 3) 4))

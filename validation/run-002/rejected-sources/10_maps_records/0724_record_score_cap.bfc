@@ -1,0 +1,5 @@
+!bf2 p0724_record_score_cap
+; Cap a score at 100 while preserving player id.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (clamp (sadd (.1 $0) $1) 0 100))
+test check:(assert (== (.0 (@main (tup 9 95) 3)) 100))

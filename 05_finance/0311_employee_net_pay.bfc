@@ -1,0 +1,6 @@
+!bf2 p0311_employee_net_pay
+; Compute net pay after a basis-point withholding rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn employee_net_pay(I I)->I:(ssub $0 (sdiv_or (smul $0 $1) 10000 0))
+test check:(assert (== (@employee_net_pay 1000 2000) 800))

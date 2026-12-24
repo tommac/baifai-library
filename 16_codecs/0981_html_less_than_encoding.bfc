@@ -1,0 +1,6 @@
+!bf2 p0981_html_less_than_encoding
+; Encode an HTML less-than entity.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn html_less_than_encoding()->S:"&lt;"
+test check:(assert (== (@html_less_than_encoding ) "&lt;"))

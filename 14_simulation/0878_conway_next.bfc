@@ -1,0 +1,6 @@
+!bf2 p0878_conway_next
+; Compute one Conway Life cell from alive state and neighbor count.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn conway_next(I I)->I:(b2i (if (!= $0 0) (| (== $1 2) (== $1 3)) (== $1 3)))
+test check:(assert (== (@conway_next 1 3) 1))

@@ -1,0 +1,7 @@
+!bf2 p0434_list_sum_signs
+; Sum item signs.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (if (< $1 0) -1 (if (> $1 0) 1 0)))
+fn list_sum_signs([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_signs (list I 3 2 5 4)) 4))

@@ -1,0 +1,6 @@
+!bf2 p0148_sector_area_twice_scaled
+; Compute twice sector area with angle turns represented in degrees and pi=355/113.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn sector_area_twice_scaled(I I)->I:(sdiv_or (smul 355 (smul (smul $0 $0) $1)) 40680 0)
+test check:(assert (== (@sector_area_twice_scaled 6 90) 28))

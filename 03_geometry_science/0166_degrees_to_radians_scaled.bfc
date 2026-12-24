@@ -1,0 +1,6 @@
+!bf2 p0166_degrees_to_radians_scaled
+; Convert degrees to scaled radians using pi=355/113.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn degrees_to_radians_scaled(I)->I:(sdiv_or (smul $0 355) 20340 0)
+test check:(assert (== (@degrees_to_radians_scaled 180) 3))

@@ -1,0 +1,6 @@
+!bf2 p0868_vending_refund
+; Refund all credit and return zero stored credit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn vending_refund(I)->(* I I):(tup 0 $0)
+test check:(assert (== (@vending_refund 75) (tup 0 75)))

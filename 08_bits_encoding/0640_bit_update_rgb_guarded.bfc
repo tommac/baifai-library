@@ -1,0 +1,7 @@
+!bf2 p0640_bit_update_rgb_guarded
+; Update RGB channels atomically only when all fit their fields.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Color(red u8 green u8 blue u8)
+fn bit_update_rgb_guarded(Color I I I)->Color:(txn Color $0 true red $1 green $2 blue $3)
+test check:(do (assert (== (@bit_update_rgb_guarded 0 1 2 3) 0x030201)) (assert (== (@bit_update_rgb_guarded 0 256 2 3) 0)))

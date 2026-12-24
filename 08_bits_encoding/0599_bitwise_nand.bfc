@@ -1,0 +1,6 @@
+!bf2 p0599_bitwise_nand
+; Compute bitwise nand of two words.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bitwise_nand(I I)->I:(bxor (band $0 $1) -1)
+test check:(assert (== (@bitwise_nand 4660 3855) -517))

@@ -1,0 +1,5 @@
+!bf2 p0875_circuit_xor_gate
+; Simulate a two-input XOR gate.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(B B)->I:(b2i (!= $0 $1))
+test check:(assert (== (@main 1 1) 0))

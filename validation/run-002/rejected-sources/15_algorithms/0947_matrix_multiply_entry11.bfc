@@ -1,0 +1,5 @@
+!bf2 p0947_matrix_multiply_entry11
+; Compute row one column one of a two-by-two matrix product.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I I I I I I)->I:(sadd (smul $2 $5) (smul $3 $7))
+test check:(assert (== (@main 1 2 3 4 5 6 7 8) 46))

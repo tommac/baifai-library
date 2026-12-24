@@ -1,0 +1,8 @@
+!bf2 p0997_bytes_reverse
+; Reverse a byte buffer with a total range fold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(list_push $0 (@at $2 (w- (bytes_len $2) (w+ $1 1))))
+fn bytes_reverse(Bytes)->Bytes:(u8_list_to_bytes (fold (range 0 (bytes_len $0)) (list I) @step $0))
+test check:(assert (== (@bytes_reverse b"010203") b"030201"))

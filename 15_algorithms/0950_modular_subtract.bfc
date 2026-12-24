@@ -1,0 +1,6 @@
+!bf2 p0950_modular_subtract
+; Compute a nonnegative modular subtraction.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn modular_subtract(I I I)->I:(let ((r (smod_or (ssub $0 $1) $2 0))) (if (< r 0) (sadd r $2) r))
+test check:(assert (== (@modular_subtract 3 8 7) 2))

@@ -1,0 +1,6 @@
+!bf2 p0853_validate_iso_time_length
+; Require the ISO time-of-day byte length of 8.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_iso_time_length(S)->B:(== (str_len $0) 8)
+test check:(assert (== (@validate_iso_time_length "23:59:59") true))

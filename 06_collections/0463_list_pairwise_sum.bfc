@@ -1,0 +1,8 @@
+!bf2 p0463_list_pairwise_sum
+; Add corresponding items through the shorter length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] [I] I [I])->[I] ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (| (>= $2 (list_len $0)) (>= $2 (list_len $1))) $3 (@loop $0 $1 (+ $2 1) (list_push $3 (sadd (get_or $0 $2 0) (get_or $1 $2 0)))))
+fn list_pairwise_sum([I] [I])->[I]:(@loop $0 $1 0 (list I))
+test check:(assert (== (@list_pairwise_sum (list I 1 2 3) (list I 10 20)) (list I 11 22)))

@@ -1,0 +1,6 @@
+!bf2 p0697_map_size
+; Return the number of keys in a map.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_size({S I})->I:(map_len $0)
+test check:(assert (== (@map_size (map_put (map_new S I) "x" 4)) 1))

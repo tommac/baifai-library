@@ -1,0 +1,6 @@
+!bf2 p0684_list_mean
+; Compute the arithmetic mean of a list.
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step((* I I) I):(tup (sadd (.0 $0) $1) (+ (.1 $0) 1))
+fn main([I])->I:(let ((r (fold $0 (tup 0 0) @step))) (sdiv_or (.0 r) (.1 r) 0))
+test check:(assert (== (@main (list I 2 4 6)) 4))

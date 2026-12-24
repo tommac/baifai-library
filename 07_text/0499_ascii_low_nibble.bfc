@@ -1,0 +1,8 @@
+!bf2 p0499_ascii_low_nibble
+; Keep only the low nibble of each byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (band b 15)))
+fn ascii_low_nibble(S)->Bytes:(let ((b (str_to_bytes $0))) (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b)))
+test check:(assert (== (@ascii_low_nibble "Baifai Code 123!") (u8_list_to_bytes (list I 2 1 9 6 1 9 0 3 15 4 5 0 1 2 3 1))))

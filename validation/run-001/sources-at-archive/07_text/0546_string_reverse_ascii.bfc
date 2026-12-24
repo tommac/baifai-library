@@ -1,0 +1,7 @@
+!bf2 p0546_string_reverse_ascii
+; Reverse ASCII text through a reverse-index byte fold.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(Bytes I [I])->[I] ~ (clamp (+ $1 1) 0 100000):(if (< $1 0) $2 (@loop $0 (- $1 1) (list_push $2 (@at $0 $1))))
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn main(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (@loop b (- (bytes_len b) 1) (list I)))) ((_) "") ((s) s)))
+test check:(assert (== (@main "Baifai") "iafiaB"))

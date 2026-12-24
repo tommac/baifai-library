@@ -1,0 +1,6 @@
+!bf2 p0250_cubic_meters_to_liters
+; Convert cubic meters to liters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cubic_meters_to_liters(I)->I:(smul $0 1000)
+test check:(assert (== (@cubic_meters_to_liters 3) 3000))

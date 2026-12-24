@@ -1,0 +1,6 @@
+!bf2 p0268_bar_to_pascals
+; Convert bar to pascals.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bar_to_pascals(I)->I:(smul $0 100000)
+test check:(assert (== (@bar_to_pascals 3) 300000))

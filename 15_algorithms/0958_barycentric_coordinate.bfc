@@ -1,0 +1,6 @@
+!bf2 p0958_barycentric_coordinate
+; Compute a barycentric weight numerator for a point on a line.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn barycentric_coordinate(I I I I)->I:(sdiv_or (ssub $0 $1) (ssub $2 $1) $3)
+test check:(assert (== (@barycentric_coordinate 5 0 10 0) 0))

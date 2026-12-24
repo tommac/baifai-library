@@ -1,0 +1,8 @@
+!bf2 p0003_add_two_numbers
+; Add two signed integers without overflow traps.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn add_two_numbers(I I)->I:(sadd $0 $1)
+test check:(do
+  (assert (== (@add_two_numbers 20 22) 42))
+  (assert (== (@add_two_numbers 9223372036854775807 1) 9223372036854775807)))

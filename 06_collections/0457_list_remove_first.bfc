@@ -1,0 +1,8 @@
+!bf2 p0457_list_remove_first
+; Remove the first occurrence of a target, preserving later duplicates.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I B [I])->[I] ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (>= $2 (list_len $0)) $4 (let ((x (get_or $0 $2 0))) (if (& (! $3) (== x $1)) (@loop $0 $1 (+ $2 1) true $4) (@loop $0 $1 (+ $2 1) $3 (list_push $4 x)))))
+fn list_remove_first([I] I)->[I]:(@loop $0 $1 0 false (list I))
+test check:(assert (== (@list_remove_first (list I 1 2 1 3) 1) (list I 2 1 3)))

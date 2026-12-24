@@ -1,0 +1,6 @@
+!bf2 p0159_rotate_90_x
+; Compute the x coordinate after a quarter turn counterclockwise.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn rotate_90_x(I I)->I:(ssub 0 $1)
+test check:(assert (== (@rotate_90_x 3 4) -4))

@@ -1,0 +1,6 @@
+!bf2 p0205_grams_to_ounces_scaled
+; Convert grams to ounces, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn grams_to_ounces_scaled(I)->I:(sdiv_or (smul $0 100000) 2834952 0)
+test check:(assert (== (@grams_to_ounces_scaled 100) 3))

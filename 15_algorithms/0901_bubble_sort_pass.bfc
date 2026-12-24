@@ -1,0 +1,9 @@
+!bf2 p0901_bubble_sort_pass
+; Perform one adjacent-swap bubble pass over an integer list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn set([I] I I)->[I]:(match (list_set $0 $1 $2) ((_) $0) ((xs) xs))
+fn loop([I] I)->[I] ~ (clamp (ssub (list_len $0) $1) 0 100000):
+ (if (>= (+ $1 1) (list_len $0)) $0 (let ((a (get_or $0 $1 0)) (b (get_or $0 (+ $1 1) 0))) (if (> a b) (@loop (@set (@set $0 $1 b) (+ $1 1) a) (+ $1 1)) (@loop $0 (+ $1 1)))))
+fn bubble_sort_pass([I])->[I]:(@loop $0 0)
+test check:(do (assert (== (@bubble_sort_pass (list I 3 1 2)) (list I 1 2 3))) (assert (== (@bubble_sort_pass (list I 2 2 1)) (list I 2 1 2))) (assert (== (@bubble_sort_pass (list I)) (list I))))

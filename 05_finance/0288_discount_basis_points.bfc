@@ -1,0 +1,6 @@
+!bf2 p0288_discount_basis_points
+; Compute a discount from a basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn discount_basis_points(I I)->I:(sdiv_or (smul $0 $1) 10000 0)
+test check:(assert (== (@discount_basis_points 12500 500) 625))

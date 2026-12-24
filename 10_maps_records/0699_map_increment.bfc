@@ -1,0 +1,6 @@
+!bf2 p0699_map_increment
+; Increment a key’s value, inserting one when absent.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_increment({S I} S)->{S I}:(map_put $0 $1 (sadd (get_or $0 $1 0) 1))
+test check:(assert (== (get_or (@map_increment (map_new S I) "x") "x" 0) 1))

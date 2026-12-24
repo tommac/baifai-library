@@ -1,0 +1,8 @@
+!bf2 p0085_is_perfect_square
+; Test whether a nonnegative integer is a perfect square using binary search.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->B ~ (clamp (ssub (+ $2 1) $1) 0 1000000):
+ (if (> $1 $2) false (let ((m (sadd $1 (sdiv_or (ssub $2 $1) 2 0))) (q (sdiv_or $0 m -1))) (if (== $0 (smul m m)) true (if (< m q) (@loop $0 (+ m 1) $2) (@loop $0 $1 (- m 1))))))
+fn is_perfect_square(I)->B:(if (< $0 0) false (if (< $0 2) true (@loop $0 1 $0)))
+test check:(do (assert (@is_perfect_square 49)) (assert (== (@is_perfect_square 50) false)) (assert (@is_perfect_square 0)) (assert (== (@is_perfect_square -4) false)))

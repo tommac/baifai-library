@@ -1,0 +1,6 @@
+!bf2 p0304_expense_ratio_bp
+; Compute expense ratio in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn expense_ratio_bp(I I I)->I:(sdiv_or (smul $0 10000) $1 $2)
+test check:(assert (== (@expense_ratio_bp 4000 5000 0) 8000))

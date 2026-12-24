@@ -1,0 +1,7 @@
+!bf2 p0388_filter_at_most_ten
+; Keep integers at most ten.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(<= $0 10)
+fn filter_at_most_ten([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_at_most_ten (list I -10 -3 0 2 5 10 15 42)) (list I -10 -3 0 2 5 10)))

@@ -1,0 +1,5 @@
+!bf2 p0613_bit_rotate_right_eight
+; Rotate a word right by eight using two shifts.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I)->I:(bor (ushr $0 8) (shl $0 56))
+test check:(assert (== (@main 4660 3855) 335788388216744181778))

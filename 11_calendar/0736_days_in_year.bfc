@@ -1,0 +1,6 @@
+!bf2 p0736_days_in_year
+; Return 366 for a Gregorian leap year and 365 otherwise.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn days_in_year(I)->I:(if (| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0))) 366 365)
+test check:(assert (== (@days_in_year 2024) 366))

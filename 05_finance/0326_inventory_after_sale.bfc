@@ -1,0 +1,6 @@
+!bf2 p0326_inventory_after_sale
+; Compute inventory after a sale, never below zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn inventory_after_sale(I I)->I:(if (> $1 $0) 0 (ssub $0 $1))
+test check:(assert (== (@inventory_after_sale 50 8) 42))

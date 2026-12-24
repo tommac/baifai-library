@@ -1,0 +1,8 @@
+!bf2 p0491_ascii_vowels_to_stars
+; Replace lowercase ASCII vowels with stars.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (if (| (== b 97) (| (== b 101) (| (== b 105) (| (== b 111) (== b 117))))) 42 b)))
+fn ascii_vowels_to_stars(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@ascii_vowels_to_stars "Baifai Code 123!") "B**f** C*d* 123!"))

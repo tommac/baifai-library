@@ -1,0 +1,7 @@
+!bf2 p0959_gcd_three
+; Compute the gcd of three integers with a two-stage helper.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn gcd(I I)->I ~ (clamp (if (< $1 0) (ssub 0 $1) $1) 0 9223372036854775807):(if (== $1 0) (if (< $0 0) (ssub 0 $0) $0) (@gcd $1 (smod_or $0 $1 0)))
+fn gcd_three(I I I)->I:(@gcd (@gcd $0 $1) $2)
+test check:(do (assert (== (@gcd_three 12 18 24) 6)) (assert (== (@gcd_three 0 0 7) 7)) (assert (== (@gcd_three -12 18 24) 6)))

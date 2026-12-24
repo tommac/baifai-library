@@ -1,0 +1,8 @@
+!bf2 p0514_text_keep_vowels
+; Keep lowercase and uppercase ASCII vowels.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Filter bytes directly into one output list; preserve order and avoid repeated string slicing.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (if (| (== b 97) (| (== b 101) (| (== b 105) (| (== b 111) (| (== b 117) (| (== b 65) (| (== b 69) (| (== b 73) (| (== b 79) (== b 85)))))))))) (list_push $0 b) $0))
+fn text_keep_vowels(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@text_keep_vowels "Baifai Code 123!") "aiaioe"))

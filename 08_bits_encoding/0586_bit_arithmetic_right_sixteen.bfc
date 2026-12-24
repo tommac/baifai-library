@@ -1,0 +1,6 @@
+!bf2 p0586_bit_arithmetic_right_sixteen
+; Arithmetic-shift right by sixteen.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_arithmetic_right_sixteen(I)->I:(>> $0 16)
+test check:(assert (== (@bit_arithmetic_right_sixteen 81985529216486895) 1250999896491))

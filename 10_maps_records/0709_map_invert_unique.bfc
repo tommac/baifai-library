@@ -1,0 +1,7 @@
+!bf2 p0709_map_invert_unique
+; Invert an integer-valued map, with later structural keys winning duplicates.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({I S} S {S I})->{I S}:(map_put $0 (get_or $2 $1 0) $1)
+fn map_invert_unique({S I})->{I S}:(fold (map_keys $0) (map_new I S) @step $0)
+test check:(assert (== (get_or (@map_invert_unique (map_put (map_new S I) "a" 3)) 3 "") "a"))

@@ -1,0 +1,6 @@
+!bf2 p0894_monte_carlo_hit
+; Score a scaled point inside the unit circle.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn monte_carlo_hit(I I)->B:(<= (sadd (smul $0 $0) (smul $1 $1)) 1000000)
+test check:(assert (@monte_carlo_hit 600 800))

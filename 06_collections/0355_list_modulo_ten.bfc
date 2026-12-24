@@ -1,0 +1,7 @@
+!bf2 p0355_list_modulo_ten
+; Compute each list item modulo ten.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(smod_or $0 10 0)
+fn list_modulo_ten([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_modulo_ten (list I -3 0 2 5)) (list I -3 0 2 5)))

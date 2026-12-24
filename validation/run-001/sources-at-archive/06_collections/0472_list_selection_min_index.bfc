@@ -1,0 +1,6 @@
+!bf2 p0472_list_selection_min_index
+; Find the first index of the minimum item or -1 for an empty list.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* I I I) I [I])->(* I I I):(let ((x (get_or $2 $1 0))) (if (< x (.1 $0)) (tup $1 x $1) (tup $1 (.1 $0) (.2 $0))))
+fn main([I])->I:(if (== (list_len $0) 0) -1 (.2 (fold (range 0 (list_len $0)) (tup 0 (get_or $0 0 0) 0) @step $0)))
+test check:(do (assert (== (@main (list I 4 2 3 2)) 1)) (assert (== (@main (list I)) -1)))

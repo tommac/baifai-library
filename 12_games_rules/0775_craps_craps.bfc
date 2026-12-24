@@ -1,0 +1,6 @@
+!bf2 p0775_craps_craps
+; Test whether a come-out roll is two, three, or twelve.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn craps_craps(I)->B:(| (== $0 2) (| (== $0 3) (== $0 12)))
+test check:(assert (== (@craps_craps 3) true))

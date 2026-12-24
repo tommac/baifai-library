@@ -1,0 +1,6 @@
+!bf2 p0942_determinant_2x2
+; Compute a two-by-two determinant.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn determinant_2x2(I I I I)->I:(ssub (smul $0 $3) (smul $1 $2))
+test check:(assert (== (@determinant_2x2 1 2 3 4) -2))

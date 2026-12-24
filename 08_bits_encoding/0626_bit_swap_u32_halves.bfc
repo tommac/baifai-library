@@ -1,0 +1,6 @@
+!bf2 p0626_bit_swap_u32_halves
+; Swap the high and low thirty-two-bit halves.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_swap_u32_halves(I)->I:(bor (shl (bits $0 0 32) 32) (bits $0 32 32))
+test check:(assert (== (@bit_swap_u32_halves 0x0000000100000002) 0x0000000200000001))

@@ -1,0 +1,7 @@
+!bf2 p0359_list_twice_plus_one
+; Map x to two x plus one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(sadd (smul $0 2) 1)
+fn list_twice_plus_one([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_twice_plus_one (list I -3 0 2 5)) (list I -5 1 5 11)))

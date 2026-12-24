@@ -1,0 +1,7 @@
+!bf2 p0636_bit_pack_nibbles
+; Pack sixteen low nibbles into one 64-bit word with a fold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I)->I:(bor (shl $0 4) (band $1 15))
+fn bit_pack_nibbles([I])->I:(fold $0 0 @step)
+test check:(assert (== (@bit_pack_nibbles (list I 1 2 3 4)) 0x1234))

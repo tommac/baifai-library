@@ -1,0 +1,6 @@
+!bf2 p0840_validate_port
+; Require a nonzero TCP/UDP port in 1..65535.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_port(I)->B:(& (>= $0 1) (<= $0 65535))
+test check:(assert (== (@validate_port 443) true))

@@ -1,0 +1,8 @@
+!bf2 p0024_boolean_or
+; Combine two Boolean decisions with short-circuit disjunction.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn boolean_or(B B)->B:(| $0 $1)
+test check:(do
+  (assert (== (@boolean_or false true) true))
+  (assert (== (@boolean_or false false) false)))

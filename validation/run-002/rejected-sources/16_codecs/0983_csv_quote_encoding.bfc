@@ -1,0 +1,5 @@
+!bf2 p0983_csv_quote_encoding
+; Encode a doubled CSV quote.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main()->S:""""
+test check:(assert (== (@main ) """"))

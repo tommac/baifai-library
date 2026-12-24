@@ -1,0 +1,6 @@
+!bf2 p0922_house_robber
+; Compute maximum nonadjacent house sum with two-state dynamic programming.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* I I) I)->(* I I):(tup (if (> (.1 $0) $1) (.1 $0) $1) (sadd (.0 $0) $1))
+fn main([I])->I:(let ((r (fold $0 (tup 0 0) @step))) (if (> (.0 r) (.1 r)) (.0 r) (.1 r)))
+test check:(assert (== (@main (list I 2 7 9 3 1)) 12))

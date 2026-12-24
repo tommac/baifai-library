@@ -1,0 +1,6 @@
+!bf2 p0310_employee_gross_pay
+; Compute gross pay with overtime paid at 1.5 after 40 hours.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn employee_gross_pay(I I)->I:(let ((regular (if (< $0 40) $0 40)) (overtime (if (> $0 40) (ssub $0 40) 0))) (sadd (smul regular $1) (sdiv_or (smul (smul overtime $1) 3) 2 0)))
+test check:(assert (== (@employee_gross_pay 45 20) 950))

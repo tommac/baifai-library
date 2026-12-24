@@ -1,0 +1,7 @@
+!bf2 p0401_filter_signed_high_bit
+; Keep negative values using their sign bit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(== (bits $0 63 1) 1)
+fn filter_signed_high_bit([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_signed_high_bit (list I -10 -3 0 2 5 10 15 42)) (list I -10 -3)))

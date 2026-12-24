@@ -1,0 +1,7 @@
+!bf2 p0428_list_polynomial_horner
+; Evaluate x^3 coefficients by a fixed Horner step at x=2.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd (smul $0 2) $1)
+fn list_polynomial_horner([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_polynomial_horner (list I 3 2 5 4)) 46))

@@ -1,0 +1,7 @@
+!bf2 p0474_list_unzip_pairs
+; Split a list of pairs into two lists.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* [I] [I]) (* I I))->(* [I] [I]):(tup (list_push (.0 $0) (.0 $1)) (list_push (.1 $0) (.1 $1)))
+fn list_unzip_pairs([(* I I)])->(* [I] [I]):(fold $0 (tup (list I) (list I)) @step)
+test check:(assert (== (@list_unzip_pairs (list (* I I) (tup 1 4) (tup 2 5))) (tup (list I 1 2) (list I 4 5))))

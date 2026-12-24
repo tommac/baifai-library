@@ -1,0 +1,8 @@
+!bf2 p0823_validate_slug
+; Require lowercase letters, digits, and dashes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Validate in one short-circuiting byte fold with no exception path and explicit empty-input semantics.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(B I Bytes)->B:(& $0 (let ((b (@at $2 $1))) (| (== b 45) (| (& (>= b 48) (<= b 57)) (& (>= b 97) (<= b 122))))))
+fn validate_slug(S)->B:(let ((b (str_to_bytes $0))) (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @step b)))
+test check:(assert (== (@validate_slug "valid-slug-2") true))

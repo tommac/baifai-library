@@ -1,0 +1,7 @@
+!bf2 p0371_list_reciprocal_unit
+; Divide 120 by each item with a zero fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(sdiv_or 120 $0 0)
+fn list_reciprocal_unit([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_reciprocal_unit (list I -3 0 2 5)) (list I -40 0 60 24)))

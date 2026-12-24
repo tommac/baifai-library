@@ -1,0 +1,6 @@
+!bf2 p0663_absolute_percentage_error_bp
+; Compute absolute percentage error in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn absolute_percentage_error_bp(I I I)->I:(let ((d (ssub $0 $1)) (a (if (< d 0) (ssub 0 d) d))) (sdiv_or (smul a 10000) $0 $2))
+test check:(assert (== (@absolute_percentage_error_bp 15 12 0) 2000))

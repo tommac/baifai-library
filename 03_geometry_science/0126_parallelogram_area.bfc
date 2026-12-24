@@ -1,0 +1,6 @@
+!bf2 p0126_parallelogram_area
+; Compute parallelogram area from base and height.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn parallelogram_area(I I)->I:(smul $0 $1)
+test check:(assert (== (@parallelogram_area 6 7) 42))

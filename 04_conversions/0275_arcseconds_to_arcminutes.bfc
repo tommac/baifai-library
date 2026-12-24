@@ -1,0 +1,6 @@
+!bf2 p0275_arcseconds_to_arcminutes
+; Convert arcseconds to whole arcminutes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn arcseconds_to_arcminutes(I)->I:(sdiv_or $0 60 0)
+test check:(assert (== (@arcseconds_to_arcminutes 180) 3))

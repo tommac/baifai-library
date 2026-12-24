@@ -1,0 +1,6 @@
+!bf2 p0002_personalized_greeting
+; Build a personalized greeting from a name.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn personalized_greeting(S)->S:(str_concat "Hello, " $0)
+test check:(assert (== (@personalized_greeting "Ada") "Hello, Ada"))

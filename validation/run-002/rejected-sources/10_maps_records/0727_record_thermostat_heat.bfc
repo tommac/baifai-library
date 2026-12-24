@@ -1,0 +1,5 @@
+!bf2 p0727_record_thermostat_heat
+; Raise a thermostat setpoint while preserving room id.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (sadd (.1 $0) $1))
+test check:(assert (== (.0 (@main (tup 3 20) 3)) 22))

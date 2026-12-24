@@ -1,0 +1,6 @@
+!bf2 p0091_nth_triangular_number
+; Compute the nth triangular number.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn nth_triangular_number(I)->I:(if (<= $0 0) 0 (sdiv_or (smul $0 (+ $0 1)) 2 0))
+test check:(assert (== (@nth_triangular_number 8) 36))

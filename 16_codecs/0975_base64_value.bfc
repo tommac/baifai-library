@@ -1,0 +1,6 @@
+!bf2 p0975_base64_value
+; Decode one base64 ASCII byte or return -1.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn base64_value(I)->I:(if (& (>= $0 65) (<= $0 90)) (ssub $0 65) (if (& (>= $0 97) (<= $0 122)) (ssub $0 71) (if (& (>= $0 48) (<= $0 57)) (sadd $0 4) (if (== $0 43) 62 (if (== $0 47) 63 -1)))))
+test check:(assert (== (@base64_value 43) 62))

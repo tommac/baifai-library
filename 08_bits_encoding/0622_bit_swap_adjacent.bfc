@@ -1,0 +1,6 @@
+!bf2 p0622_bit_swap_adjacent
+; Swap adjacent bits throughout a word.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_swap_adjacent(I)->I:(bor (band (shl $0 1) 0xAAAAAAAAAAAAAAAA) (band (ushr $0 1) 0x5555555555555555))
+test check:(assert (== (bits (@bit_swap_adjacent 1) 0 2) 2))

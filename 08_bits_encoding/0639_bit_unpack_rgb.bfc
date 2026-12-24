@@ -1,0 +1,7 @@
+!bf2 p0639_bit_unpack_rgb
+; Unpack red, green, and blue bytes into a triple.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Color(red u8 green u8 blue u8)
+fn bit_unpack_rgb(Color)->(* I I I):(tup (field Color red $0) (field Color green $0) (field Color blue $0))
+test check:(assert (== (@bit_unpack_rgb 0x030201) (tup 1 2 3)))

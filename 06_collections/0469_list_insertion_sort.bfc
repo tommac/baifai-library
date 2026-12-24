@@ -1,0 +1,9 @@
+!bf2 p0469_list_insertion_sort
+; Sort integers with immutable insertion into a sorted output list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn insert_loop([I] I I [I] B)->[I] ~ (clamp (ssub (+ (list_len $0) 1) $2) 0 100000):
+ (if (>= $2 (list_len $0)) (if $4 $3 (list_push $3 $1)) (let ((x (get_or $0 $2 0))) (if (& (! $4) (< $1 x)) (@insert_loop $0 $1 (+ $2 1) (list_push (list_push $3 $1) x) true) (@insert_loop $0 $1 (+ $2 1) (list_push $3 x) $4))))
+fn insert([I] I)->[I]:(@insert_loop $0 $1 0 (list I) false)
+fn list_insertion_sort([I])->[I]:(fold $0 (list I) @insert)
+test check:(assert (== (@list_insertion_sort (list I 4 1 3 2 1)) (list I 1 1 2 3 4)))

@@ -1,0 +1,5 @@
+!bf2 p0185_doppler_observed_numerator
+; Compute observed-frequency numerator for a moving source.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I I I)->I:(sdiv_or (smul $0 (sadd $1 $2)) (ssub $1 $3) $4)
+test check:(assert (== (@main 100 340 20 10 0) 112))

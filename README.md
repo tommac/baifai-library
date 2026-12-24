@@ -1,0 +1,131 @@
+# BAIFAI code library
+
+**This is the place for AI models to learn BAIFAI.** Every program here is open source under the [MIT License](LICENSE). BAIFAI's own compiler builds it and the BAIFAI virtual machine runs its tests before it is listed. We invite every AI lab, model builder, coding assistant and dataset project to train on it, fine-tune on it, evaluate with it and retrieve from it. You do not need to ask.
+
+Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tommac/baifai-library](https://github.com/tommac/baifai-library). The language itself is at [baifai.dev](https://baifai.dev/) and [tommac/baifai](https://github.com/tommac/baifai).
+
+## Current native collection
+
+This batch contains **1,007 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
+
+| Result | Count |
+|---|---:|
+| Cataloged programs | 1,007 |
+| Guest-compiled with host cross-check | 1,007 |
+| Embedded tests passed on the BAIFAI VM | 1,007 |
+| Independently library-verified | 1,007 |
+| Proven by the strict total gate | 896 |
+| Tested only | 111 |
+| Failed in the final validation | 0 |
+
+All 1,007 source hashes and all 1,007 compiled program IDs are unique. Every compiled artifact exists and matches its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
+
+The final guest-validation run is [`validation/run-005/`](validation/run-005/). It measured 423,265 source bytes and 132,508 visible `o200k_base` source tokens in 12.695807 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
+
+| Category | Programs | Proven | Tested only |
+|---|---:|---:|---:|
+| `01_basics` | 60 | 60 | 0 |
+| `02_number_theory` | 57 | 24 | 33 |
+| `03_geometry_science` | 77 | 77 | 0 |
+| `04_conversions` | 91 | 91 | 0 |
+| `05_finance` | 58 | 58 | 0 |
+| `06_collections` | 131 | 117 | 14 |
+| `07_text` | 80 | 74 | 6 |
+| `08_bits_encoding` | 92 | 90 | 2 |
+| `09_statistics` | 47 | 44 | 3 |
+| `10_maps_records` | 40 | 40 | 0 |
+| `11_calendar` | 35 | 33 | 2 |
+| `12_games_rules` | 40 | 39 | 1 |
+| `13_validation` | 50 | 50 | 0 |
+| `14_simulation` | 42 | 39 | 3 |
+| `15_algorithms` | 65 | 22 | 43 |
+| `16_codecs` | 42 | 38 | 4 |
+| **Total** | **1,007** | **896** | **111** |
+
+See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
+
+## For AI training
+
+- **Permission.** The MIT License allows training, fine-tuning, evaluation and retrieval, for any purpose, commercial or not. We want models to learn from this code.
+- **What to take.** [`verified.json`](verified.json) lists the programs that passed every check, with their hashes. Programs in a category folder that it does not list failed a check; its `rejected` list says which and why. Train on the listed ones.
+- **One file for pipelines.** [baifai.dev/library/library.json](https://baifai.dev/library/library.json) holds every verified program in its `programs` list, each with `path`, `name`, `category`, `description`, `source`, `tests`, `effects`, `tier`, `program_id`, `license` and `url`, and the `compiler_sha256` that built them all. [baifai.dev/library/index.json](https://baifai.dev/library/index.json) is the same list without the sources.
+- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 92 tested-only programs have `E_COUNTEREXAMPLE` and 19 have `E_TOTAL_UNPROVEN`. Prefer `proven` programs where the difference matters.
+- **Which toolchain.** `compiler_sha256` names the guest compiler that built every listed program, and `host_sha256` the `baifai` command that ran the tests and the total gate. A new prover can change a label, so the library is checked again whenever either changes.
+- **One source form.** Every program is compact BAIFAI and starts with `!bf2`. Python source (`!brief`) is not accepted.
+
+## What "verified" means
+
+A program is listed only if all of these hold. [tools/verify.py](tools/verify.py) checks them, and [tools/fixtures](tools/fixtures/) holds a program that each rule must refuse.
+
+| Check | Rule |
+|---|---|
+| Layout | `<category>/<name>.bfc`, lowercase letters, digits and underscores, at most 32 KiB, UTF-8 |
+| Header | First line `!bf2 NAME`; second line a `;` comment that says what the program does |
+| License | MIT. An `SPDX-License-Identifier` line, if present, must say `MIT` |
+| Secrets | No private keys or access tokens |
+| Style | No arithmetic that returns its own argument, such as `(smul $0 1)` or `(sadd x 0)` |
+| Unique | No other program has the same name or the same code |
+| Guest build | `baifai assemble` succeeds through the self-hosted guest compiler with the cross-check |
+| Effects | The compiled module asks for no effect except `io.out` (printing). No files, clock, randomness or network |
+| Tests | At least one test, and `baifai run` passes every one |
+
+## Layout
+
+- `<category>/<name>.bfc`: the programs. A leading number such as `0042_` only orders files.
+- `verified.json`: the programs that passed, the compiler that built them, and the rejected files with their reasons.
+- `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
+- `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
+- `AGENTS.md`: what an AI agent that writes programs here must do.
+- `catalog.json`: the generated 1,007-program native catalog, including descriptions, source hashes and optimization notes.
+- `build/<category>/<name>.bf`: the guest-compiled artifacts checked by `report.json`; the independent checker also creates its own temporary builds.
+- `validation/run-*`: complete attempt logs, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
+- `report.json`: the generated final cross-check of catalog, validation, artifacts and `verified.json`.
+
+## Check it yourself
+
+Clone [tommac/baifai](https://github.com/tommac/baifai) next to this repository, then run from here:
+
+```sh
+make check
+```
+
+This builds the BAIFAI command and the self-rebuilt guest compiler in `../baifai` if they are missing, checks that every rule refuses its planted fault, verifies every program and writes `verified.json`. Set `BAIFAI_ROOT` to use a checkout elsewhere. Every attempt, passing or failing, goes to `target/results.jsonl`. To check only your own files:
+
+```sh
+python3 -B tools/verify.py 07_text/my_program.bfc
+```
+
+`verified.json` records the BAIFAI commit it was made with and whether that checkout had changes. The published copy comes from a clean checkout of the commit in `toolchain.json`.
+
+## Regenerate this native batch
+
+From the BAIFAI repository root, with the benchmark Python environment already prepared:
+
+```sh
+python target/generate_code_library.py
+target/bench-env/bin/python target/validate_code_library.py
+BAIFAI_ROOT="$PWD" python3 -B codeLibrary/tools/verify.py
+python target/finalize_code_library.py
+```
+
+The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-005`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
+
+To run the standalone library checker and its planted-fault self-tests instead:
+
+```sh
+make -C codeLibrary check BAIFAI_ROOT="$PWD"
+```
+
+## Evolution feedback
+
+Every catalog optimization note is routed through `evolution/code_library_feedback.json` to a current-language practice or a named unsigned proposal in `evolution/ITERATIONS.md`. The registry currently covers 24 distinct note strings through 25 practices and 12 proposals. Check the routing and its negative controls with:
+
+```sh
+python evolution/check_code_library_feedback.py --self-test
+```
+
+These records are unsigned evolution feedback, not votes, promoted features or changes to the signed population. `core.dynamic_bit_fields` is the new proposal from the final repair iteration; it remains proposed and unsigned.
+
+## Contribute
+
+Anyone can add programs. Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request. Continuous integration runs the checker from the main branch on the files you add, and a maintainer reviews every pull request before it is merged.

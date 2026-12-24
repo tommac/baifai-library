@@ -1,0 +1,6 @@
+!bf2 p0859_traffic_light_next
+; Advance a traffic light red=0, green=1, yellow=2.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn traffic_light_next(I)->I:(case $0 (0 1) (1 2) (2 0) (_ 0))
+test check:(assert (== (@traffic_light_next 0) 1))

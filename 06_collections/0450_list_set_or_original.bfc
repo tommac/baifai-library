@@ -1,0 +1,6 @@
+!bf2 p0450_list_set_or_original
+; Replace an indexed item, returning the original list when the index is invalid.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_set_or_original([I] I I)->[I]:(match (list_set $0 $1 $2) ((_) $0) ((xs) xs))
+test check:(do (assert (== (@list_set_or_original (list I 1 2 3) 1 9) (list I 1 9 3))) (assert (== (@list_set_or_original (list I 1 2) 8 9) (list I 1 2))))

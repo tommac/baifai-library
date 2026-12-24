@@ -1,0 +1,6 @@
+!bf2 p0295_return_on_investment_bp
+; Compute return on investment in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn return_on_investment_bp(I I I)->I:(sdiv_or (smul (ssub $0 $1) 10000) $1 $2)
+test check:(assert (== (@return_on_investment_bp 600 500 0) 2000))

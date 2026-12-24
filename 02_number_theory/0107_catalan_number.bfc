@@ -1,0 +1,8 @@
+!bf2 p0107_catalan_number
+; Compute the nth Catalan number from the binomial coefficient.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn choose_loop(I I I I)->I ~ (clamp (ssub $2 $1) 0 100000):(if (>= $1 $2) $3 (@choose_loop $0 (+ $1 1) $2 (sdiv_or (smul $3 (ssub $0 $1)) (+ $1 1) 0)))
+fn choose(I I)->I:(let ((k (if (> $1 (ssub $0 $1)) (ssub $0 $1) $1))) (if (| (< $0 0) (| (< $1 0) (> $1 $0))) 0 (@choose_loop $0 0 k 1)))
+fn catalan_number(I)->I:(if (< $0 0) 0 (sdiv_or (@choose (smul 2 $0) $0) (+ $0 1) 0))
+test check:(do (assert (== (@catalan_number 0) 1)) (assert (== (@catalan_number 5) 42)) (assert (== (@catalan_number 4) 14)))

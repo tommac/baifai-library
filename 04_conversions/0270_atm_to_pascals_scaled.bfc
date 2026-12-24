@@ -1,0 +1,6 @@
+!bf2 p0270_atm_to_pascals_scaled
+; Convert atmospheres to pascals, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn atm_to_pascals_scaled(I)->I:(sdiv_or (smul $0 101325000) 1000 0)
+test check:(assert (== (@atm_to_pascals_scaled 2) 202650))

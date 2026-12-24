@@ -1,0 +1,6 @@
+!bf2 p0001_hello_world
+; Print the classic Hello, World! message.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn hello_world()->S eff(io.out):(do (emit "Hello, World!") "Hello, World!")
+test check eff(io.out):(assert (== (@hello_world) "Hello, World!"))

@@ -1,0 +1,6 @@
+!bf2 p0800_battleship_ship_length
+; Compute inclusive horizontal ship length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn battleship_ship_length(I I)->I:(sadd (ssub $1 $0) 1)
+test check:(assert (== (@battleship_ship_length 2 5) 4))

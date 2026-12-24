@@ -1,0 +1,7 @@
+!bf2 p0110_tribonacci_number
+; Compute the nth tribonacci number using three rolling values.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->I ~ (clamp $0 0 100000):(if (<= $0 0) $1 (@loop (- $0 1) $2 $3 (sadd (sadd $1 $2) $3)))
+fn tribonacci_number(I)->I:(if (< $0 0) 0 (@loop $0 0 0 1))
+test check:(do (assert (== (@tribonacci_number 0) 0)) (assert (== (@tribonacci_number 6) 7)) (assert (== (@tribonacci_number 8) 24)))

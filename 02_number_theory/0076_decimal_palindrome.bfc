@@ -1,0 +1,7 @@
+!bf2 p0076_decimal_palindrome
+; Test whether the decimal representation is a palindrome.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn rev(I I)->I ~ (clamp $0 0 9223372036854775807):(if (== $0 0) $1 (@rev (sdiv_or $0 10 0) (sadd (smul $1 10) (smod_or $0 10 0))))
+fn decimal_palindrome(I)->B:(let ((n (if (< $0 0) (ssub 0 $0) $0))) (== n (@rev n 0)))
+test check:(do (assert (@decimal_palindrome 12321)) (assert (== (@decimal_palindrome 1234) false)) (assert (@decimal_palindrome -121)))

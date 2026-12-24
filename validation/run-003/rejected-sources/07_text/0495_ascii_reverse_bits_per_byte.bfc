@@ -1,0 +1,7 @@
+!bf2 p0495_ascii_reverse_bits_per_byte
+; Reverse the low eight bits of each byte.
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (let ((a (bor (shl (band b 1) 7) (ushr (band b 128) 7))) (b (bor (shl (band b 2) 5) (ushr (band b 64) 5))) (c (bor (shl (band b 4) 3) (ushr (band b 32) 3))) (d (bor (shl (band b 8) 1) (ushr (band b 16) 1)))) (bor (bor a b) (bor c d)))))
+fn main(S)->Bytes:(let ((b (str_to_bytes $0))) (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b)))
+test check:(assert (== (@main "Baifai Code 123!") (u8_list_to_bytes (list I 66 134 150 102 134 150 4 194 246 38 166 4 140 76 204 132))))

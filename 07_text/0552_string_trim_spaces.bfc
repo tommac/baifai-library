@@ -1,0 +1,8 @@
+!bf2 p0552_string_trim_spaces
+; Trim both ends using one forward and one backward scan.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn left(S I)->S ~ (clamp (ssub (str_len $0) $1) 0 100000):(if (>= $1 (str_len $0)) "" (if (== (str_slice $0 $1 (+ $1 1)) (some O<S> " ")) (@left $0 (+ $1 1)) (match (str_slice $0 $1 (str_len $0)) ((_) "") ((s) s))))
+fn right(S I)->S ~ (clamp $1 0 100000):(if (<= $1 0) "" (if (== (str_slice $0 (- $1 1) $1) (some O<S> " ")) (@right $0 (- $1 1)) (match (str_slice $0 0 $1) ((_) "") ((s) s))))
+fn string_trim_spaces(S)->S:(@right (@left $0 0) (str_len (@left $0 0)))
+test check:(assert (== (@string_trim_spaces "  Baifai  ") "Baifai"))

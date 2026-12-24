@@ -1,0 +1,7 @@
+!bf2 p0444_list_reverse
+; Reverse a persistent list with one indexed range fold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Build each singleton once and fold immutably; no random-access writes.
+fn step([I] I [I])->[I]:(list_push $0 (get_or $2 (ssub (list_len $2) (+ $1 1)) 0))
+fn list_reverse([I])->[I]:(fold (range 0 (list_len $0)) (list I) @step $0)
+test check:(do (assert (== (@list_reverse (list I 1 2 3 4)) (list I 4 3 2 1))) (assert (== (@list_reverse (list I)) (list I))))

@@ -1,0 +1,6 @@
+!bf2 p0179_series_resistance_two
+; Compute total resistance of two series resistors.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn series_resistance_two(I I)->I:(sadd $0 $1)
+test check:(assert (== (@series_resistance_two 3 4) 7))

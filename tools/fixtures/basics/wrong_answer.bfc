@@ -1,0 +1,4 @@
+!bf2 wrong_answer
+; A test that expects the wrong result.
+fn square(I)->I:(smul $0 $0)
+test check:(assert (== (@square 3) 10))

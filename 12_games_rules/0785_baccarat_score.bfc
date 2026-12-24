@@ -1,0 +1,6 @@
+!bf2 p0785_baccarat_score
+; Compute baccarat score modulo ten.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn baccarat_score(I I)->I:(smod_or (sadd $0 $1) 10 0)
+test check:(assert (== (@baccarat_score 8 7) 5))

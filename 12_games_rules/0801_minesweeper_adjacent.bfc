@@ -1,0 +1,6 @@
+!bf2 p0801_minesweeper_adjacent
+; Test whether two distinct cells are adjacent.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn minesweeper_adjacent(I I I I)->B:(let ((a (ssub $0 $2)) (b (ssub $1 $3)) (x (if (< a 0) (ssub 0 a) a)) (y (if (< b 0) (ssub 0 b) b))) (& (> (sadd x y) 0) (& (<= x 1) (<= y 1))))
+test check:(assert (== (@minesweeper_adjacent 1 1 1 2) true))

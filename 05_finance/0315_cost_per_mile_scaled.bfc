@@ -1,0 +1,6 @@
+!bf2 p0315_cost_per_mile_scaled
+; Compute cost per mile scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cost_per_mile_scaled(I I I)->I:(sdiv_or (smul $0 1000) $1 $2)
+test check:(assert (== (@cost_per_mile_scaled 5000 100 0) 50000))

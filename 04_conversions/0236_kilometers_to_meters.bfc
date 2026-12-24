@@ -1,0 +1,6 @@
+!bf2 p0236_kilometers_to_meters
+; Convert kilometers to meters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn kilometers_to_meters(I)->I:(smul $0 1000)
+test check:(assert (== (@kilometers_to_meters 3) 3000))

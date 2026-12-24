@@ -1,0 +1,8 @@
+!bf2 p0630_bit_djb2_hash
+; Compute the DJB2 string hash over bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(w+ (w* $0 33) (@at $2 $1))
+fn bit_djb2_hash(Bytes)->I:(fold (range 0 (bytes_len $0)) 5381 @step $0)
+test check:(assert (== (@bit_djb2_hash (str_to_bytes "hello")) 0x310F923099))

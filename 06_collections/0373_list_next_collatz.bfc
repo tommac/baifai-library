@@ -1,0 +1,7 @@
+!bf2 p0373_list_next_collatz
+; Advance every list item by one Collatz step.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(if (== (band $0 1) 0) (sdiv_or $0 2 0) (sadd (smul 3 $0) 1))
+fn list_next_collatz([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_next_collatz (list I -3 0 2 5)) (list I -8 0 1 16)))

@@ -1,0 +1,22 @@
+{
+ "full": {
+  "basics/good_double.bfc": "proven",
+  "basics/plain_area.bfc": "verified",
+  "basics/python_source.bfc": "E_LIB_HEADER",
+  "basics/same_as_double.bfc": "E_LIB_DUPLICATE_CODE",
+  "other/good_double.bfc": "E_LIB_DUPLICATE_NAME",
+  "basics/clock_reader.bfc": "E_LIB_EFFECT",
+  "basics/no_tests.bfc": "E_LIB_NO_TESTS",
+  "basics/padded.bfc": "E_LIB_NOOP",
+  "basics/no_header.bfc": "E_LIB_HEADER",
+  "basics/no_description.bfc": "E_LIB_DESCRIPTION",
+  "basics/gpl.bfc": "E_LIB_LICENSE",
+  "basics/wrong_answer.bfc": "E_TEST_ASSERT",
+  "basics/broken_syntax.bfc": "E_COMPACT_SYNTAX",
+  "basics/leaked_key.bfc": "E_LIB_SECRET",
+  "basics/Upper_Case.bfc": "E_LIB_NAME"
+ },
+ "pull_request": {
+  "basics/aaa_double_again.bfc": "E_LIB_DUPLICATE_CODE"
+ }
+}

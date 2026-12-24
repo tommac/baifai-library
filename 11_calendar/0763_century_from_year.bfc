@@ -1,0 +1,6 @@
+!bf2 p0763_century_from_year
+; Compute the century containing a positive year.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn century_from_year(I)->I:(sadd (sdiv_or (ssub $0 1) 100 0) 1)
+test check:(assert (== (@century_from_year 2024) 21))

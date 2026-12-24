@@ -1,0 +1,7 @@
+!bf2 p0765_valid_gregorian_date
+; Validate a Gregorian year/month/day triple.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn dim(I I)->I:(case $1 ((1 3 5 7 8 10 12) 31) ((4 6 9 11) 30) (2 (if (| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0))) 29 28)) (_ 0))
+fn valid_gregorian_date(I I I)->B:(let ((d (@dim $0 $1))) (& (> d 0) (& (>= $2 1) (<= $2 d))))
+test check:(do (assert (@valid_gregorian_date 2024 2 29)) (assert (== (@valid_gregorian_date 2023 2 29) false)) (assert (== (@valid_gregorian_date 2024 13 1) false)))

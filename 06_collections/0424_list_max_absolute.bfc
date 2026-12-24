@@ -1,0 +1,7 @@
+!bf2 p0424_list_max_absolute
+; Find the largest absolute value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(let ((a (if (< $1 0) (ssub 0 $1) $1))) (if (> a $0) a $0))
+fn list_max_absolute([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_max_absolute (list I 3 2 5 4)) 5))

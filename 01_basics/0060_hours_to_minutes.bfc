@@ -1,0 +1,6 @@
+!bf2 p0060_hours_to_minutes
+; Convert whole hours to minutes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hours_to_minutes(I)->I:(smul $0 60)
+test check:(assert (== (@hours_to_minutes 3) 180))

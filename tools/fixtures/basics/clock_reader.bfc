@@ -1,0 +1,4 @@
+!bf2 clock_reader
+; Read the clock, an effect the library does not allow.
+fn now()->I eff(clock):(clock_now)
+test check:(assert (== 1 1))

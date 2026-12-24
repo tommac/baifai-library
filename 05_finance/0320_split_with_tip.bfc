@@ -1,0 +1,6 @@
+!bf2 p0320_split_with_tip
+; Compute each person’s share including tip, rounding down.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn split_with_tip(I I I I)->I:(sdiv_or (sadd $0 (sdiv_or (smul $0 $1) 100 0)) $2 $3)
+test check:(assert (== (@split_with_tip 100 20 4 0) 30))

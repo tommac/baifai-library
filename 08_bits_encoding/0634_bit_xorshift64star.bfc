@@ -1,0 +1,6 @@
+!bf2 p0634_bit_xorshift64star
+; Advance an xorshift64* state.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_xorshift64star(I)->I:(let ((a (bxor $0 (ushr $0 12))) (b (bxor a (shl a 25))) (c (bxor b (ushr b 27)))) (w* c 0x2545F4914F6CDD1D))
+test check:(assert (!= (@bit_xorshift64star 1) 0))

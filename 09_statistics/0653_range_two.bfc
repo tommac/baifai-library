@@ -1,0 +1,6 @@
+!bf2 p0653_range_two
+; Compute the range of two observations.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn range_two(I I)->I:(let ((d (ssub $0 $1))) (if (< d 0) (ssub 0 d) d))
+test check:(assert (== (@range_two 4 8) 4))

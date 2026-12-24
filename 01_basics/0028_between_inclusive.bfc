@@ -1,0 +1,8 @@
+!bf2 p0028_between_inclusive
+; Test whether a value lies in an inclusive interval.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn between_inclusive(I I I)->B:(& (>= $0 $1) (<= $0 $2))
+test check:(do
+  (assert (== (@between_inclusive 5 1 9) true))
+  (assert (== (@between_inclusive 0 1 9) false)))

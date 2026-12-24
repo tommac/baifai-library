@@ -1,0 +1,8 @@
+!bf2 p0100_floor_division_positive_divisor
+; Compute floor division for a positive divisor.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn floor_division_positive_divisor(I I)->I:(let ((q (sdiv_or $0 $1 0)) (r (smod_or $0 $1 0))) (if (< r 0) (ssub q 1) q))
+test check:(do
+  (assert (== (@floor_division_positive_divisor -13 5) -3))
+  (assert (== (@floor_division_positive_divisor 13 5) 2)))

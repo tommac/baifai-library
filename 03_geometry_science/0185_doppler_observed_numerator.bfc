@@ -1,0 +1,6 @@
+!bf2 p0185_doppler_observed_numerator
+; Compute observed-frequency numerator for a moving source.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn doppler_observed_numerator(I I I I I)->I:(sdiv_or (smul $0 (sadd $1 $2)) (ssub $1 $3) $4)
+test check:(assert (== (@doppler_observed_numerator 100 340 20 10 0) 109))

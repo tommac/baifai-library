@@ -1,0 +1,6 @@
+!bf2 p0540_string_length_bytes
+; Measure a string’s UTF-8 byte length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_length_bytes(S)->I:(str_len $0)
+test check:(do (assert (== (@string_length_bytes "Baifai") 6)) (assert (== (@string_length_bytes "") 0)))

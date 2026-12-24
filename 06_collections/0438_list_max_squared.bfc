@@ -1,0 +1,7 @@
+!bf2 p0438_list_max_squared
+; Find the maximum squared item.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(let ((s (smul $1 $1))) (if (> s $0) s $0))
+fn list_max_squared([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_max_squared (list I 3 2 5 4)) 25))

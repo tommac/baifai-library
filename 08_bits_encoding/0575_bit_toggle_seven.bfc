@@ -1,0 +1,6 @@
+!bf2 p0575_bit_toggle_seven
+; Toggle bit seven.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_toggle_seven(I)->I:(bxor $0 128)
+test check:(assert (== (@bit_toggle_seven 81985529216486895) 81985529216486767))

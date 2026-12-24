@@ -1,0 +1,6 @@
+!bf2 p0338_tax_bracket_two
+; Compute two-bracket progressive tax with basis-point rates.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn tax_bracket_two(I I I I)->I:(sadd (sdiv_or (smul (if (< $0 $1) $0 $1) $2) 10000 0) (sdiv_or (smul (if (> $0 $1) (ssub $0 $1) 0) $3) 10000 0))
+test check:(assert (== (@tax_bracket_two 60000 50000 1000 2000) 7000))

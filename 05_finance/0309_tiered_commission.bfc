@@ -1,0 +1,6 @@
+!bf2 p0309_tiered_commission
+; Compute commission with a bonus rate above a threshold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn tiered_commission(I I I I)->I:(sadd (sdiv_or (smul (if (< $0 $1) $0 $1) $2) 10000 0) (sdiv_or (smul (if (> $0 $1) (ssub $0 $1) 0) $3) 10000 0))
+test check:(assert (== (@tiered_commission 20000 10000 200 300) 500))

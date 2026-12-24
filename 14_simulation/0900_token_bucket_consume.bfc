@@ -1,0 +1,6 @@
+!bf2 p0900_token_bucket_consume
+; Consume tokens when available and report success plus remaining tokens.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn token_bucket_consume(I I)->(* B I):(if (>= $0 $1) (tup true (ssub $0 $1)) (tup false $0))
+test check:(do (assert (== (@token_bucket_consume 5 3) (tup true 2))) (assert (== (@token_bucket_consume 2 3) (tup false 2))))

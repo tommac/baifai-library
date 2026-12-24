@@ -1,0 +1,5 @@
+!bf2 p0717_record_inventory_ship
+; Decrease on-hand inventory without going below zero.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (if (> $1 (.0 $0)) 0 (ssub (.0 $0) $1)) (.1 $0))
+test check:(assert (== (.0 (@main (tup 10 2) 3)) 5))

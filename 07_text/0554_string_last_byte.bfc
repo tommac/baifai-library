@@ -1,0 +1,6 @@
+!bf2 p0554_string_last_byte
+; Return the final byte or -1 for an empty string.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_last_byte(S)->I:(match (byte_at (str_to_bytes $0) (- (str_len $0) 1)) ((_) -1) ((b) b))
+test check:(do (assert (== (@string_last_byte "Baifai") 105)) (assert (== (@string_last_byte "") -1)))

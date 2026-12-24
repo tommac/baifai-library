@@ -1,0 +1,6 @@
+!bf2 p0187_ideal_gas_pv
+; Compute ideal-gas pressure-times-volume.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn ideal_gas_pv(I I I)->I:(smul (smul $0 $1) $2)
+test check:(assert (== (@ideal_gas_pv 2 8 300) 4800))

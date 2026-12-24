@@ -1,0 +1,6 @@
+!bf2 p0971_varint_has_continuation
+; Test the ULEB128 continuation bit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn varint_has_continuation(I)->B:(!= (band $0 128) 0)
+test check:(assert (== (@varint_has_continuation 170) true))

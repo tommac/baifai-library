@@ -1,0 +1,8 @@
+!bf2 p0768_add_days_to_ordinal
+; Add days to an ordinal date while normalizing only the year length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn leap(I)->B:(| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0)))
+fn loop(I I)->(* I I) ~ (clamp $1 0 1000000):(let ((n (if (@leap $0) 366 365))) (if (< $1 n) (tup $0 $1) (@loop (+ $0 1) (ssub $1 n))))
+fn add_days_to_ordinal(I I I)->(* I I):(@loop $0 (sadd $1 $2))
+test check:(assert (== (@add_days_to_ordinal 2023 364 1) (tup 2024 0)))

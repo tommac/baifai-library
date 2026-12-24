@@ -1,0 +1,6 @@
+!bf2 p0256_watt_hours_to_joules
+; Convert watt-hours to joules.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn watt_hours_to_joules(I)->I:(smul $0 3600)
+test check:(assert (== (@watt_hours_to_joules 3) 10800))

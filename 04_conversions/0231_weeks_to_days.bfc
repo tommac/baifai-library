@@ -1,0 +1,6 @@
+!bf2 p0231_weeks_to_days
+; Convert weeks to days.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn weeks_to_days(I)->I:(smul $0 7)
+test check:(assert (== (@weeks_to_days 3) 21))

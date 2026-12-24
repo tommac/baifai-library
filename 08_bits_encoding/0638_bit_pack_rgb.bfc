@@ -1,0 +1,7 @@
+!bf2 p0638_bit_pack_rgb
+; Pack red, green, and blue bytes into a 24-bit color.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Color(red u8 green u8 blue u8)
+fn bit_pack_rgb(I I I)->Color:(txn Color 0 true red $0 green $1 blue $2)
+test check:(assert (== (@bit_pack_rgb 1 2 3) 0x030201))

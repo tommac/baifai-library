@@ -1,0 +1,6 @@
+!bf2 p0316_fuel_cost
+; Compute trip fuel cost from distance, consumption, and fuel price.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn fuel_cost(I I I I)->I:(sdiv_or (smul $0 $2) $1 $3)
+test check:(assert (== (@fuel_cost 300 15 4 0) 80))

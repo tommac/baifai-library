@@ -1,0 +1,11 @@
+!bf2 p0925_minimum_path_cost
+; Compute minimum cost to reach a grid cell from the top-left with right/down moves.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn minimum_path_cost(I I)->I ~ (clamp (sadd $0 $1) 0 100000):
+ (if (& (== $0 0) (== $1 0)) 1
+  (if (== $0 0) (sadd 1 (@minimum_path_cost $0 (- $1 1)))
+   (if (== $1 0) (sadd 1 (@minimum_path_cost (- $0 1) $1))
+    (let ((a (@minimum_path_cost (- $0 1) $1)) (b (@minimum_path_cost $0 (- $1 1))))
+     (sadd 1 (if (< a b) a b))))))
+test check:(do (assert (== (@minimum_path_cost 2 2) 5)) (assert (== (@minimum_path_cost 0 0) 1)) (assert (== (@minimum_path_cost 0 3) 4)))

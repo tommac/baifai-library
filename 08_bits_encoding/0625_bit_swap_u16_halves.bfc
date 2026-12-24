@@ -1,0 +1,6 @@
+!bf2 p0625_bit_swap_u16_halves
+; Swap the high and low sixteen-bit halves of a word.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_swap_u16_halves(I)->I:(bor (shl (bits $0 0 16) 48) (bor (shl (bits $0 16 16) 32) (bor (shl (bits $0 32 16) 16) (bits $0 48 16))))
+test check:(assert (== (@bit_swap_u16_halves 0x0001000200030004) 0x0004000300020001))

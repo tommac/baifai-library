@@ -1,0 +1,7 @@
+!bf2 p0464_list_running_sum
+; Compute prefix sums with the scan combinator.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I)->I:(sadd $0 $1)
+fn list_running_sum([I])->[I]:(scan $0 0 @step)
+test check:(assert (== (@list_running_sum (list I 1 2 3 4)) (list I 1 3 6 10)))

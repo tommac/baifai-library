@@ -1,0 +1,6 @@
+!bf2 p0336_retention_ratio_bp
+; Compute earnings retention ratio in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn retention_ratio_bp(I I)->I:(ssub 10000 (sdiv_or (smul $0 10000) $1 0))
+test check:(assert (== (@retention_ratio_bp 40 100) 6000))

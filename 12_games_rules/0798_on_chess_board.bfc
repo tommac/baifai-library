@@ -1,0 +1,6 @@
+!bf2 p0798_on_chess_board
+; Test whether a coordinate lies on an eight-by-eight board.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn on_chess_board(I I)->B:(& (& (>= $0 0) (< $0 8)) (& (>= $1 0) (< $1 8)))
+test check:(assert (== (@on_chess_board 7 7) true))

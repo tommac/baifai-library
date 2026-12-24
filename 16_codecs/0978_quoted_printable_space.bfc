@@ -1,0 +1,6 @@
+!bf2 p0978_quoted_printable_space
+; Encode a space as a quoted-printable byte sequence.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn quoted_printable_space()->S:"=20"
+test check:(assert (== (@quoted_printable_space ) "=20"))

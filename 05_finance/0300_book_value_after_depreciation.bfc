@@ -1,0 +1,6 @@
+!bf2 p0300_book_value_after_depreciation
+; Compute book value after whole years of straight-line depreciation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn book_value_after_depreciation(I I I I)->I:(ssub $0 (smul $3 (sdiv_or (ssub $0 $1) $2 0)))
+test check:(assert (== (@book_value_after_depreciation 10000 1000 5 3) 4600))

@@ -1,0 +1,6 @@
+!bf2 p0333_earnings_per_share_scaled
+; Compute earnings per share scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn earnings_per_share_scaled(I I I)->I:(sdiv_or (smul $0 1000) $1 $2)
+test check:(assert (== (@earnings_per_share_scaled 10000 2000 0) 5000))

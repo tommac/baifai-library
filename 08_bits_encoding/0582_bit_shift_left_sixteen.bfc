@@ -1,0 +1,6 @@
+!bf2 p0582_bit_shift_left_sixteen
+; Shift left sixteen with wrapping semantics.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_shift_left_sixteen(I)->I:(shl $0 16)
+test check:(assert (== (@bit_shift_left_sixteen 81985529216486895) 5001117282205630464))

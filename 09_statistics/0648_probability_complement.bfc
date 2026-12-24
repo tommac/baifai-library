@@ -1,0 +1,6 @@
+!bf2 p0648_probability_complement
+; Compute complementary probability numerator over a common denominator.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn probability_complement(I I)->I:(ssub $1 $0)
+test check:(assert (== (@probability_complement 3 10) 7))

@@ -1,0 +1,8 @@
+!bf2 p0018_floor_average
+; Compute the floor average of two integers with a zero fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn floor_average(I I)->I:(sdiv_or (sadd $0 $1) 2 0)
+test check:(do
+  (assert (== (@floor_average 40 44) 42))
+  (assert (== (@floor_average 41 44) 42)))

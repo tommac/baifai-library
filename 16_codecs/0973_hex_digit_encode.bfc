@@ -1,0 +1,6 @@
+!bf2 p0973_hex_digit_encode
+; Encode one nibble as a lowercase ASCII hexadecimal digit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hex_digit_encode(I)->I:(if (< (band $0 15) 10) (sadd 48 (band $0 15)) (sadd 87 (band $0 15)))
+test check:(assert (== (@hex_digit_encode 15) 102))

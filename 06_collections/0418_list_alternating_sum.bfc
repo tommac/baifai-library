@@ -1,0 +1,7 @@
+!bf2 p0418_list_alternating_sum
+; Compute alternating sum starting with subtraction of the first item from zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(ssub $0 $1)
+fn list_alternating_sum([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_alternating_sum (list I 3 2 5 4)) -14))

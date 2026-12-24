@@ -1,0 +1,6 @@
+!bf2 p0721_record_point_scale
+; Scale a 2D point by an integer factor.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_point_scale((* I I) I)->(* I I):(tup (smul (.0 $0) $1) (smul (.1 $0) $1))
+test check:(assert (== (.1 (@record_point_scale (tup 2 3) 4)) 12))

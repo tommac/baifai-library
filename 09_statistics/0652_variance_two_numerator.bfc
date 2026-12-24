@@ -1,0 +1,6 @@
+!bf2 p0652_variance_two_numerator
+; Compute twice the squared deviation sum for a two-value sample.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn variance_two_numerator(I I)->I:(smul (ssub $0 $1) (ssub $0 $1))
+test check:(assert (== (@variance_two_numerator 4 8) 16))

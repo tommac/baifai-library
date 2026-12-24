@@ -1,0 +1,6 @@
+!bf2 p0797_king_move_valid
+; Test a one-square king displacement.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn king_move_valid(I I)->B:(let ((a (if (< $0 0) (ssub 0 $0) $0)) (b (if (< $1 0) (ssub 0 $1) $1))) (& (> (sadd a b) 0) (& (<= a 1) (<= b 1))))
+test check:(assert (== (@king_move_valid 1 1) true))

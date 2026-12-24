@@ -1,0 +1,6 @@
+!bf2 p0156_linear_interpolation
+; Interpolate linearly using an integer percentage.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn linear_interpolation(I I I)->I:(sadd $0 (sdiv_or (smul (ssub $1 $0) $2) 100 0))
+test check:(assert (== (@linear_interpolation 20 40 25) 25))

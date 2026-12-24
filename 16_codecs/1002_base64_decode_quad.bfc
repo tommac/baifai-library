@@ -1,0 +1,7 @@
+!bf2 p1002_base64_decode_quad
+; Decode four base64 bytes into three bytes with zero for malformed input.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn val(I)->I:(if (& (>= $0 65) (<= $0 90)) (ssub $0 65) (if (& (>= $0 97) (<= $0 122)) (ssub $0 71) (if (& (>= $0 48) (<= $0 57)) (sadd $0 4) (if (== $0 43) 62 (if (== $0 47) 63 -1)))))
+fn base64_decode_quad(I I I I)->Bytes:(let ((a (@val $0)) (b (@val $1)) (c (@val $2)) (d (@val $3))) (if (| (< a 0) (| (< b 0) (| (< c 0) (< d 0)))) b"" (u8_list_to_bytes (list I (bor (shl a 2) (bits b 4 2)) (bor (shl (bits b 0 4) 4) (bits c 2 4)) (bor (shl (bits c 0 2) 6) d)))))
+test check:(assert (== (@base64_decode_quad 84 87 70 117) (str_to_bytes "Man")))

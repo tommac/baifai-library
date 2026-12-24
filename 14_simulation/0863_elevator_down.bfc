@@ -1,0 +1,6 @@
+!bf2 p0863_elevator_down
+; Move an elevator down without crossing floor zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn elevator_down(I)->I:(clamp (ssub $0 1) 0 1000000)
+test check:(assert (== (@elevator_down 3) 2))

@@ -1,0 +1,6 @@
+!bf2 p0259_watts_to_horsepower_scaled
+; Convert watts to mechanical horsepower, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn watts_to_horsepower_scaled(I)->I:(sdiv_or (smul $0 1000000) 745700 0)
+test check:(assert (== (@watts_to_horsepower_scaled 1500) 2011))

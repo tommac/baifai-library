@@ -1,0 +1,7 @@
+!bf2 p0889_sieve_of_eratosthenes_step
+; Mark multiples of a prime in a bounded boolean list model.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn sieve_of_eratosthenes_step([I] I)->[I]:(fold (range 0 (list_len $0)) $0 @mark $1)
+fn mark([I] I I)->[I]:(if (& (> $1 1) (& (!= $1 $2) (== (smod_or $1 $2 1) 0))) (match (list_set $0 $1 0) ((_) $0) ((xs) xs)) $0)
+test check:(assert (== (@sieve_of_eratosthenes_step (list I 0 0 1 1 1 1 1) 2) (list I 0 0 1 1 0 1 0)))

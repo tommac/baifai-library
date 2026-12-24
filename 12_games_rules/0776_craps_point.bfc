@@ -1,0 +1,6 @@
+!bf2 p0776_craps_point
+; Test whether a come-out roll establishes a point.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn craps_point(I)->B:(& (>= $0 4) (<= $0 10))
+test check:(assert (== (@craps_point 8) true))

@@ -1,0 +1,6 @@
+!bf2 p0783_straight_consecutive
+; Test three ordered consecutive ranks.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn straight_consecutive(I I I)->B:(& (== $1 (+ $0 1)) (== $2 (+ $1 1)))
+test check:(assert (== (@straight_consecutive 5 6 7) true))

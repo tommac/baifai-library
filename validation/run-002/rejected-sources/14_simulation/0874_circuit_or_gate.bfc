@@ -1,0 +1,5 @@
+!bf2 p0874_circuit_or_gate
+; Simulate a two-input OR gate.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(B B)->I:(b2i (| $0 $1))
+test check:(assert (== (@main 0 1) 1))

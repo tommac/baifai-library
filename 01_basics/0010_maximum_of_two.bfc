@@ -1,0 +1,8 @@
+!bf2 p0010_maximum_of_two
+; Find the larger of two integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn maximum_of_two(I I)->I:(if (> $0 $1) $0 $1)
+test check:(do
+  (assert (== (@maximum_of_two 8 3) 8))
+  (assert (== (@maximum_of_two 3 8) 8)))

@@ -1,0 +1,12 @@
+!bf2 p0904_merge_sorted_lists
+; Merge two sorted lists while preserving duplicates.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] [I] I I [I])->[I] ~ (clamp (ssub (sadd (list_len $0) (list_len $1)) (sadd $2 $3)) 0 100000):
+ (if (>= $2 (list_len $0)) (fold (range $3 (- (list_len $1) $3)) $4 @right $1)
+  (if (>= $3 (list_len $1)) (fold (range $2 (- (list_len $0) $2)) $4 @left $0)
+   (if (<= (get_or $0 $2 0) (get_or $1 $3 0)) (@loop $0 $1 (+ $2 1) $3 (list_push $4 (get_or $0 $2 0))) (@loop $0 $1 $2 (+ $3 1) (list_push $4 (get_or $1 $3 0))))))
+fn right([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+fn left([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+fn merge_sorted_lists([I] [I])->[I]:(@loop $0 $1 0 0 (list I))
+test check:(assert (== (@merge_sorted_lists (list I 1 3 5) (list I 2 3 4)) (list I 1 2 3 3 4 5)))

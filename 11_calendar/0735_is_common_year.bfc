@@ -1,0 +1,6 @@
+!bf2 p0735_is_common_year
+; Test whether a Gregorian year has 365 days.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_common_year(I)->B:(! (| (== (smod_or $0 400 0) 0) (& (!= (smod_or $0 100 0) 0) (== (smod_or $0 4 0) 0))))
+test check:(assert (== (@is_common_year 2023) true))

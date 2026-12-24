@@ -1,0 +1,8 @@
+!bf2 p0025_boolean_not
+; Negate a Boolean decision.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn boolean_not(B)->B:(! $0)
+test check:(do
+  (assert (== (@boolean_not true) false))
+  (assert (== (@boolean_not false) true)))

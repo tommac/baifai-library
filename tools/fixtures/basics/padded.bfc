@@ -1,0 +1,4 @@
+!bf2 padded
+; Arithmetic that does nothing.
+fn seconds(I)->I:(sdiv_or (sadd (smul $0 1) 0) 1000 0)
+test check:(assert (== (@seconds 2500) 2))

@@ -1,0 +1,7 @@
+!bf2 p0380_filter_odd
+; Keep odd integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(!= (band $0 1) 0)
+fn filter_odd([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_odd (list I -10 -3 0 2 5 10 15 42)) (list I -3 5 15)))

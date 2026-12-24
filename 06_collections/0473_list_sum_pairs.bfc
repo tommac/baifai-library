@@ -1,0 +1,7 @@
+!bf2 p0473_list_sum_pairs
+; Sum corresponding pair components.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I (* I I))->I:(sadd $0 (sadd (.0 $1) (.1 $1)))
+fn list_sum_pairs([(* I I)])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_pairs (list (* I I) (tup 1 2) (tup 3 4))) 10))

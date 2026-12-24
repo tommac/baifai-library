@@ -1,0 +1,7 @@
+!bf2 p0383_filter_multiples_fifteen
+; Keep multiples of fifteen.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(== (smod_or $0 15 1) 0)
+fn filter_multiples_fifteen([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_multiples_fifteen (list I -10 -3 0 2 5 10 15 42)) (list I 0 15)))

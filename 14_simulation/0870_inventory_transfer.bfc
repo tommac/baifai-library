@@ -1,0 +1,6 @@
+!bf2 p0870_inventory_transfer
+; Move stock between warehouses with a sufficient-stock guard.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn inventory_transfer(I I I)->(* I I):(if (& (>= $2 0) (>= $1 $2)) (tup (sadd $0 $2) (ssub $1 $2)) (tup $0 $1))
+test check:(assert (== (@inventory_transfer 10 20 5) (tup 15 15)))

@@ -1,0 +1,7 @@
+!bf2 p0116_geometric_series_sum
+; Sum n terms of a geometric series by iteration.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I I)->I ~ (clamp $2 0 100000):(if (<= $2 0) $3 (@loop $0 $1 (- $2 1) (sadd $3 $4) (smul $4 $1)))
+fn geometric_series_sum(I I I)->I:(if (< $2 0) 0 (@loop $0 $1 $2 0 $0))
+test check:(assert (== (@geometric_series_sum 3 2 5) 93))

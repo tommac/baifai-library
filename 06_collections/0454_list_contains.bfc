@@ -1,0 +1,8 @@
+!bf2 p0454_list_contains
+; Test whether a list contains a target using a short-circuiting recursive search.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I)->B ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (>= $2 (list_len $0)) false (if (== (get_or $0 $2 0) $1) true (@loop $0 $1 (+ $2 1))))
+fn list_contains([I] I)->B:(@loop $0 $1 0)
+test check:(do (assert (@list_contains (list I 3 5 7) 5)) (assert (== (@list_contains (list I 3 5 7) 4) false)))

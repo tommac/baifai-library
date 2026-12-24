@@ -1,0 +1,7 @@
+!bf2 p0459_list_concat
+; Concatenate two lists with a fold over the second.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step([I] I)->[I]:(list_push $0 $1)
+fn list_concat([I] [I])->[I]:(fold $1 $0 @step)
+test check:(assert (== (@list_concat (list I 1 2) (list I 3 4)) (list I 1 2 3 4)))

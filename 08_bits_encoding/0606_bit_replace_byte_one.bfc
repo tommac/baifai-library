@@ -1,0 +1,6 @@
+!bf2 p0606_bit_replace_byte_one
+; Replace byte one with a dynamic value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_replace_byte_one(I I)->I:(putbits $0 8 8 $1)
+test check:(assert (== (@bit_replace_byte_one 4660 3855) 3892))

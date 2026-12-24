@@ -1,0 +1,6 @@
+!bf2 p0581_bit_shift_left_eight
+; Shift left eight with wrapping semantics.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_shift_left_eight(I)->I:(shl $0 8)
+test check:(assert (== (@bit_shift_left_eight 81985529216486895) 2541551405711093504))

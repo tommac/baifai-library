@@ -1,0 +1,6 @@
+!bf2 p0145_prism_volume
+; Compute prism volume from base area and height.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn prism_volume(I I)->I:(smul $0 $1)
+test check:(assert (== (@prism_volume 20 6) 120))

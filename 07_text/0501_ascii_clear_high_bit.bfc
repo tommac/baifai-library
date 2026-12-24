@@ -1,0 +1,8 @@
+!bf2 p0501_ascii_clear_high_bit
+; Clear the high bit of each byte.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (band b 127)))
+fn ascii_clear_high_bit(S)->Bytes:(let ((b (str_to_bytes $0))) (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b)))
+test check:(assert (== (@ascii_clear_high_bit "Baifai Code 123!") (u8_list_to_bytes (list I 66 97 105 102 97 105 32 67 111 100 101 32 49 50 51 33))))

@@ -1,0 +1,6 @@
+!bf2 p0881_rule_110_cell
+; Compute elementary cellular automaton Rule 110.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn rule_110_cell(I I I)->I:(let ((i (sadd (shl (band $0 1) 2) (sadd (shl (band $1 1) 1) (band $2 1))))) (band (ushr 110 i) 1))
+test check:(assert (== (@rule_110_cell 1 1 0) 1))

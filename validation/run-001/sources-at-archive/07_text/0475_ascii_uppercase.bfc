@@ -1,0 +1,7 @@
+!bf2 p0475_ascii_uppercase
+; Convert ASCII lowercase letters to uppercase in one byte pass.
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (if (& (>= b 97) (<= b 122)) (w- b 32) b)))
+fn main(S)->S:(let ((b (str_to_bytes $0))) (match (bytes_to_str (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b))) ((_) "") ((s) s)))
+test check:(assert (== (@main "Baifai Code 123!") "BAIFAI CODE 123!"))

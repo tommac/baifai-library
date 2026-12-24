@@ -1,0 +1,8 @@
+!bf2 p0058_split_bill
+; Split a total among people, returning a fallback for zero people.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn split_bill(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(do
+  (assert (== (@split_bill 100 4 0) 25))
+  (assert (== (@split_bill 100 0 -1) -1)))

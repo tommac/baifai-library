@@ -1,0 +1,6 @@
+!bf2 p0162_angle_normalize_360
+; Normalize an angle in degrees to 0..359.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn angle_normalize_360(I)->I:(let ((r (smod_or $0 360 0))) (if (< r 0) (sadd r 360) r))
+test check:(assert (== (@angle_normalize_360 -30) 330))

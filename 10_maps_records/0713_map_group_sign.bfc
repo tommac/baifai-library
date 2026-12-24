@@ -1,0 +1,7 @@
+!bf2 p0713_map_group_sign
+; Group integers by their sign.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step({I [I]} I)->{I [I]}:(let ((k (if (< $1 0) -1 (if (> $1 0) 1 0)))) (map_put $0 k (list_push (get_or $0 k (list I)) $1)))
+fn map_group_sign([I])->{I [I]}:(fold $0 (map_new I [I]) @step)
+test check:(assert (== (get_or (@map_group_sign (list I -1 2 -3)) -1 (list I)) (list I -1 -3)))

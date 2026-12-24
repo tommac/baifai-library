@@ -1,0 +1,6 @@
+!bf2 p0596_bitwise_and
+; Compute bitwise and of two words.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bitwise_and(I I)->I:(band $0 $1)
+test check:(assert (== (@bitwise_and 4660 3855) 516))

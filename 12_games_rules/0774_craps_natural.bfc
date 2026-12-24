@@ -1,0 +1,6 @@
+!bf2 p0774_craps_natural
+; Test whether a come-out roll is seven or eleven.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn craps_natural(I)->B:(| (== $0 7) (== $0 11))
+test check:(assert (== (@craps_natural 7) true))

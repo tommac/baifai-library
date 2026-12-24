@@ -1,0 +1,6 @@
+!bf2 p0788_nim_xor_three
+; Compute the Nim-sum of three heaps.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nim_xor_three(I I I)->I:(bxor (bxor $0 $1) $2)
+test check:(assert (== (@nim_xor_three 3 5 6) 0))

@@ -1,0 +1,8 @@
+!bf2 p0029_between_exclusive
+; Test whether a value lies strictly between two bounds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn between_exclusive(I I I)->B:(& (> $0 $1) (< $0 $2))
+test check:(do
+  (assert (== (@between_exclusive 5 1 9) true))
+  (assert (== (@between_exclusive 1 1 9) false)))

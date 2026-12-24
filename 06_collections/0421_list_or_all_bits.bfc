@@ -1,0 +1,7 @@
+!bf2 p0421_list_or_all_bits
+; Combine all items with bitwise or.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(bor $0 $1)
+fn list_or_all_bits([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_or_all_bits (list I 3 2 5 4)) 7))

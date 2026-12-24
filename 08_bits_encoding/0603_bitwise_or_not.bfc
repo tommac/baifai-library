@@ -1,0 +1,6 @@
+!bf2 p0603_bitwise_or_not
+; Set all bits except those selected in the inverse mask.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bitwise_or_not(I I)->I:(bor $0 (bxor $1 -1))
+test check:(assert (== (@bitwise_or_not 4660 3855) -3340))

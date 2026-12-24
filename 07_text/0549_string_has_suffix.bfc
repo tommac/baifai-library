@@ -1,0 +1,6 @@
+!bf2 p0549_string_has_suffix
+; Test a string suffix by exact slice equality and length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_has_suffix(S S)->B:(if (> (str_len $1) (str_len $0)) false (== (str_slice $0 (ssub (str_len $0) (str_len $1)) (str_len $0)) (some O<S> $1)))
+test check:(do (assert (@string_has_suffix "Baifai" "fai")) (assert (== (@string_has_suffix "Baifai" "Bai") false)))

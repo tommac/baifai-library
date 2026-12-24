@@ -1,0 +1,6 @@
+!bf2 p0692_list_median_lower_sorted
+; Return the lower median of an already sorted list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn list_median_lower_sorted([I])->I:(get_or $0 (sdiv_or (- (list_len $0) 1) 2 0) 0)
+test check:(assert (== (@list_median_lower_sorted (list I 2 4 6 8)) 4))

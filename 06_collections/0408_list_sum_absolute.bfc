@@ -1,0 +1,7 @@
+!bf2 p0408_list_sum_absolute
+; Sum absolute values.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (if (< $1 0) (ssub 0 $1) $1))
+fn list_sum_absolute([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_absolute (list I 3 2 5 4)) 14))

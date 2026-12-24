@@ -1,0 +1,6 @@
+!bf2 p0193_spring_force
+; Compute spring force magnitude from spring constant and extension.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn spring_force(I I)->I:(smul $0 $1)
+test check:(assert (== (@spring_force 3 4) 12))

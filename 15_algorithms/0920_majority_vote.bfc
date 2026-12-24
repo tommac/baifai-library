@@ -1,0 +1,7 @@
+!bf2 p0920_majority_vote
+; Find a majority candidate with Boyer–Moore voting.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* I I) I)->(* I I):(if (== (.1 $0) 0) (tup $1 1) (if (== (.0 $0) $1) (tup $1 (+ (.1 $0) 1)) (tup (.0 $0) (- (.1 $0) 1))))
+fn majority_vote([I])->I:(.0 (fold $0 (tup 0 0) @step))
+test check:(assert (== (@majority_vote (list I 2 1 2 3 2)) 2))

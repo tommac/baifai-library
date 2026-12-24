@@ -1,0 +1,7 @@
+!bf2 p0466_list_rotate_left
+; Rotate a nonempty list left by one position.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_rotate_left([I])->[I]:(if (<= (list_len $0) 1) $0 (list_push (fold (range 1 (- (list_len $0) 1)) (list I) @rot $0) (get_or $0 0 0)))
+fn rot([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(do (assert (== (@list_rotate_left (list I 1 2 3)) (list I 2 3 1))) (assert (== (@list_rotate_left (list I)) (list I))))

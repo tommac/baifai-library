@@ -1,0 +1,5 @@
+!bf2 p0674_binomial_probability_numerator
+; Compute an unnormalized binomial probability numerator with integer percentages.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I I)->I:(smul (smul $0 $1) (smul $2 $3))
+test check:(assert (== (@main 10 70 3 30) 14700))

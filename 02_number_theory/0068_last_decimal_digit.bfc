@@ -1,0 +1,8 @@
+!bf2 p0068_last_decimal_digit
+; Return the last decimal digit without its sign.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn last_decimal_digit(I)->I:(let ((d (if (< $0 0) (ssub 0 $0) $0))) (smod_or d 10 0))
+test check:(do
+  (assert (== (@last_decimal_digit -123) 3))
+  (assert (== (@last_decimal_digit 42) 2)))

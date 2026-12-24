@@ -1,0 +1,6 @@
+!bf2 p0952_trapezoid_integration
+; Integrate a linear function with one trapezoid.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn trapezoid_integration(I I I I)->I:(sdiv_or (smul (ssub $1 $0) (sadd $2 $3)) 2 0)
+test check:(assert (== (@trapezoid_integration 0 2 0 4) 4))

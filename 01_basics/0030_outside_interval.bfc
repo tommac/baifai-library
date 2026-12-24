@@ -1,0 +1,8 @@
+!bf2 p0030_outside_interval
+; Test whether a value lies outside an inclusive interval.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn outside_interval(I I I)->B:(| (< $0 $1) (> $0 $2))
+test check:(do
+  (assert (== (@outside_interval 0 1 9) true))
+  (assert (== (@outside_interval 5 1 9) false)))

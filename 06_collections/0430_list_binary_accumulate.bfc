@@ -1,0 +1,7 @@
+!bf2 p0430_list_binary_accumulate
+; Interpret items as binary digits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd (smul $0 2) $1)
+fn list_binary_accumulate([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_binary_accumulate (list I 1 0 1 1)) 11))

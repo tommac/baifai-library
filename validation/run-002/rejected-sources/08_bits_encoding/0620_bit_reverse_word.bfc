@@ -1,0 +1,6 @@
+!bf2 p0620_bit_reverse_word
+; Reverse all 64 bits with a branch-free step fold.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I I)->I:(bor $0 (shl (bits $2 $1 1) (w- 63 $1)))
+fn main(I)->I:(fold (range 0 64) 0 @step $0)
+test check:(do (assert (== (@main 1) -9223372036854775808)) (assert (== (@main 0) 0)) (assert (== (@main -1) -1)))

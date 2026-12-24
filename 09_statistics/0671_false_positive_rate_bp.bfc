@@ -1,0 +1,6 @@
+!bf2 p0671_false_positive_rate_bp
+; Compute false-positive rate in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn false_positive_rate_bp(I I I)->I:(sdiv_or (smul $0 10000) (sadd $0 $1) $2)
+test check:(assert (== (@false_positive_rate_bp 5 45 0) 1000))

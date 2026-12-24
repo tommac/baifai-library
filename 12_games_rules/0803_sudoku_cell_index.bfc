@@ -1,0 +1,6 @@
+!bf2 p0803_sudoku_cell_index
+; Compute a flat Sudoku cell index.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn sudoku_cell_index(I I)->I:(sadd (smul $0 9) $1)
+test check:(assert (== (@sudoku_cell_index 4 5) 41))

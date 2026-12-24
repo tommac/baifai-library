@@ -1,0 +1,6 @@
+!bf2 p0115_arithmetic_series_sum
+; Sum n terms of an arithmetic sequence using its closed form.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn arithmetic_series_sum(I I I)->I:(if (<= $2 0) 0 (sdiv_or (smul $2 (sadd (smul 2 $0) (smul (ssub $2 1) $1))) 2 0))
+test check:(assert (== (@arithmetic_series_sum 3 5 4) 42))

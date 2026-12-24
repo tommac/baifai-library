@@ -1,0 +1,6 @@
+!bf2 p0884_stack_push
+; Push an integer onto an immutable stack.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn stack_push([I] I)->[I]:(list_push $0 $1)
+test check:(assert (== (@stack_push (list I 1 2) 3) (list I 1 2 3)))

@@ -1,0 +1,6 @@
+!bf2 p0923_coin_change_count
+; Count ordered compositions with coin sizes one, two and three.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use an explicit decreasing measure and saturating arithmetic; share subproblem state where it reduces work.
+fn coin_change_count(I)->I ~ (clamp $0 0 100000):(if (< $0 0) 0 (if (== $0 0) 1 (sadd (sadd (@coin_change_count (ssub $0 1)) (@coin_change_count (ssub $0 2))) (@coin_change_count (ssub $0 3)))))
+test check:(assert (== (@coin_change_count 4) 7))

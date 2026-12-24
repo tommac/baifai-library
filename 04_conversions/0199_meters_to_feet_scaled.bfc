@@ -1,0 +1,6 @@
+!bf2 p0199_meters_to_feet_scaled
+; Convert meters to feet, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn meters_to_feet_scaled(I)->I:(sdiv_or (smul $0 1000000) 304800 0)
+test check:(assert (== (@meters_to_feet_scaled 10) 32))

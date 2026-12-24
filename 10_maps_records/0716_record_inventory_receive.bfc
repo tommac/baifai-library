@@ -1,0 +1,6 @@
+!bf2 p0716_record_inventory_receive
+; Increase on-hand inventory in a record.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_inventory_receive((* I I) I)->(* I I):(tup (sadd (.0 $0) $1) (.1 $0))
+test check:(assert (== (.0 (@record_inventory_receive (tup 10 2) 10)) 20))

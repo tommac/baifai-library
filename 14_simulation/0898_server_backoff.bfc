@@ -1,0 +1,6 @@
+!bf2 p0898_server_backoff
+; Compute exponential retry backoff capped at a maximum.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn server_backoff(I I)->I:(clamp (smul $0 2) 1 $1)
+test check:(assert (== (@server_backoff 100 300) 200))

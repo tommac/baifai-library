@@ -1,0 +1,7 @@
+!bf2 p0685_list_variance_population
+; Compute population variance from sum and sum of squares.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use sufficient statistics in one total fold and finish with a single scalar expression.
+fn step((* I I) I)->(* I I):(tup (sadd (.0 $0) $1) (sadd (.1 $0) (smul $1 $1)))
+fn list_variance_population([I])->I:(let ((r (fold $0 (tup 0 0) @step))) (ssub (sdiv_or (.1 r) (list_len $0) 0) (smul (sdiv_or (.0 r) (list_len $0) 0) (sdiv_or (.0 r) (list_len $0) 0))))
+test check:(assert (== (@list_variance_population (list I 2 4 6)) 2))

@@ -1,0 +1,6 @@
+!bf2 p0285_microfarads_to_farads
+; Convert microfarads to whole farads.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn microfarads_to_farads(I)->I:(sdiv_or $0 1000000 0)
+test check:(assert (== (@microfarads_to_farads 3000000) 3))

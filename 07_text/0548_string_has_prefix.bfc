@@ -1,0 +1,6 @@
+!bf2 p0548_string_has_prefix
+; Test a string prefix by exact slice equality and length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn string_has_prefix(S S)->B:(if (> (str_len $1) (str_len $0)) false (== (str_slice $0 0 (str_len $1)) (some O<S> $1)))
+test check:(do (assert (@string_has_prefix "Baifai" "Bai")) (assert (== (@string_has_prefix "Baifai" "fai") false)))

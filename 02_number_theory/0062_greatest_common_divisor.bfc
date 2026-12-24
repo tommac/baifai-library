@@ -1,0 +1,8 @@
+!bf2 p0062_greatest_common_divisor
+; Compute the greatest common divisor with Euclid’s algorithm.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp (if (< $1 0) (ssub 0 $1) $1) 0 9223372036854775807):
+ (if (== $1 0) (if (< $0 0) (ssub 0 $0) $0) (@loop $1 (smod_or $0 $1 0)))
+fn greatest_common_divisor(I I)->I:(@loop $0 $1)
+test check:(do (assert (== (@greatest_common_divisor 84 30) 6)) (assert (== (@greatest_common_divisor -84 30) 6)) (assert (== (@greatest_common_divisor 0 0) 0)))

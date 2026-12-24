@@ -1,0 +1,6 @@
+!bf2 p0750_hour_from_seconds
+; Extract the hour from seconds since midnight.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hour_from_seconds(I)->I:(smod_or (sdiv_or $0 3600 0) 24 0)
+test check:(assert (== (@hour_from_seconds 3723) 1))

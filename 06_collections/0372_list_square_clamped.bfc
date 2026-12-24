@@ -1,0 +1,7 @@
+!bf2 p0372_list_square_clamped
+; Square after clamping each item to +/-1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(let ((x (clamp $0 -1000 1000))) (smul x x))
+fn list_square_clamped([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_square_clamped (list I -3 0 2 5)) (list I 9 0 4 25)))

@@ -1,0 +1,6 @@
+!bf2 p0317_fuel_efficiency_scaled
+; Compute fuel efficiency scaled by 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn fuel_efficiency_scaled(I I I)->I:(sdiv_or (smul $0 100) $1 $2)
+test check:(assert (== (@fuel_efficiency_scaled 500 25 0) 2000))

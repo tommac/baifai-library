@@ -1,0 +1,7 @@
+!bf2 p0646_bit_rgb_brightness
+; Compute a packed RGB brightness sum.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Color(r u8 g u8 b u8)
+fn bit_rgb_brightness(Color)->I:(sadd (sadd (field Color r $0) (field Color g $0)) (field Color b $0))
+test check:(assert (== (@bit_rgb_brightness 0x030201) 6))

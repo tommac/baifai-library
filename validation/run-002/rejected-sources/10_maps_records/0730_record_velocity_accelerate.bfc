@@ -1,0 +1,5 @@
+!bf2 p0730_record_velocity_accelerate
+; Advance velocity while preserving entity id.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (sadd (.1 $0) $1))
+test check:(assert (== (.0 (@main (tup 3 10) 3)) 14))

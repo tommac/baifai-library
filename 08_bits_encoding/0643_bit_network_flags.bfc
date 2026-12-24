@@ -1,0 +1,7 @@
+!bf2 p0643_bit_network_flags
+; Update network flags only when the connected bit is set.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Net(connected B encrypted B compressed B mode u5)
+fn bit_network_flags(Net B B I)->Net:(txn Net $0 (field Net connected $0) encrypted $1 compressed $2 mode $3)
+test check:(do (assert (== (@bit_network_flags 1 true true 7) 63)) (assert (== (@bit_network_flags 0 true true 7) 0)))

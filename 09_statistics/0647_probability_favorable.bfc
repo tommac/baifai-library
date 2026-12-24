@@ -1,0 +1,6 @@
+!bf2 p0647_probability_favorable
+; Compute probability as favorable outcomes over total outcomes with fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn probability_favorable(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(assert (== (@probability_favorable 3 10 0) 0))

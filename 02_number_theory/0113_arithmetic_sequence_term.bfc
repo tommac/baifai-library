@@ -1,0 +1,6 @@
+!bf2 p0113_arithmetic_sequence_term
+; Compute the nth term of an arithmetic sequence.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn arithmetic_sequence_term(I I I)->I:(sadd $0 (smul $2 $1))
+test check:(assert (== (@arithmetic_sequence_term 3 5 7) 38))

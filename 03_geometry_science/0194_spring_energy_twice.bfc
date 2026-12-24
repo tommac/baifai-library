@@ -1,0 +1,6 @@
+!bf2 p0194_spring_energy_twice
+; Compute twice spring potential energy.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn spring_energy_twice(I I)->I:(smul $0 (smul $1 $1))
+test check:(assert (== (@spring_energy_twice 3 4) 48))

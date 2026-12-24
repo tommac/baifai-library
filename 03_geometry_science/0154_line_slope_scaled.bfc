@@ -1,0 +1,6 @@
+!bf2 p0154_line_slope_scaled
+; Compute slope as rise over run with a zero-run fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn line_slope_scaled(I I I I I)->I:(sdiv_or (ssub $3 $1) (ssub $2 $0) $4)
+test check:(assert (== (@line_slope_scaled 0 0 3 6 0) 2))

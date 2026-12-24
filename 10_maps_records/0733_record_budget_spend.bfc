@@ -1,0 +1,6 @@
+!bf2 p0733_record_budget_spend
+; Spend from a budget only when affordable.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_budget_spend((* I I) I)->(* I I):(if (<= $1 (.1 $0)) (tup (.0 $0) (ssub (.1 $0) $1)) $0)
+test check:(assert (== (.1 (@record_budget_spend (tup 3 10) 4)) 6))

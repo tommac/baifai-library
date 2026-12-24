@@ -1,0 +1,6 @@
+!bf2 p0136_chebyshev_distance_2d
+; Compute Chebyshev distance between two 2D points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn chebyshev_distance_2d(I I I I)->I:(let ((dx (ssub $0 $2)) (dy (ssub $1 $3)) (ax (if (< dx 0) (ssub 0 dx) dx)) (ay (if (< dy 0) (ssub 0 dy) dy))) (if (> ax ay) ax ay))
+test check:(assert (== (@chebyshev_distance_2d 0 0 3 4) 4))

@@ -1,0 +1,6 @@
+!bf2 p0782_poker_three_kind
+; Test whether three card ranks match.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn poker_three_kind(I I I)->B:(& (== $0 $1) (== $1 $2))
+test check:(assert (== (@poker_three_kind 7 7 7) true))

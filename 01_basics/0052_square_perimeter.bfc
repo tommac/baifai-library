@@ -1,0 +1,6 @@
+!bf2 p0052_square_perimeter
+; Calculate the perimeter of a square.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn square_perimeter(I)->I:(smul 4 $0)
+test check:(assert (== (@square_perimeter 9) 36))

@@ -1,0 +1,6 @@
+!bf2 p0340_vat_from_inclusive
+; Extract VAT from a tax-inclusive price using a basis-point rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn vat_from_inclusive(I I)->I:(ssub $0 (sdiv_or (smul $0 10000) (sadd 10000 $1) 0))
+test check:(assert (== (@vat_from_inclusive 10825 825) 825))

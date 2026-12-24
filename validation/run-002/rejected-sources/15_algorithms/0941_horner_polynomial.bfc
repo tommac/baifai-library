@@ -1,0 +1,5 @@
+!bf2 p0941_horner_polynomial
+; Evaluate degree-three polynomial coefficients with Horner’s rule.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I I I)->I:(sadd (smul (sadd (smul (sadd (smul (sadd (smul $0 $4) $3) $4) $2) $4) $1) $4) $0)
+test check:(assert (== (@main 1 2 3 4 2) 49))

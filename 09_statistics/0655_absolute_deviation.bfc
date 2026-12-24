@@ -1,0 +1,6 @@
+!bf2 p0655_absolute_deviation
+; Compute absolute deviation from a center.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn absolute_deviation(I I)->I:(let ((d (ssub $0 $1))) (if (< d 0) (ssub 0 d) d))
+test check:(assert (== (@absolute_deviation 4 8) 4))

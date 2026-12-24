@@ -1,0 +1,6 @@
+!bf2 p0787_nim_xor_two
+; Compute the Nim-sum of two heaps.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nim_xor_two(I I)->I:(bxor $0 $1)
+test check:(assert (== (@nim_xor_two 3 5) 6))

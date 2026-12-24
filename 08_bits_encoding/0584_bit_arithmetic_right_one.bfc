@@ -1,0 +1,6 @@
+!bf2 p0584_bit_arithmetic_right_one
+; Arithmetic-shift right by one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_arithmetic_right_one(I)->I:(>> $0 1)
+test check:(assert (== (@bit_arithmetic_right_one 81985529216486895) 40992764608243447))

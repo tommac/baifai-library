@@ -1,0 +1,7 @@
+!bf2 p0940_maximum_sum_circular
+; Compute circular max subarray from total and minimum subarray.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* I I I I I) I)->(* I I I I I):(let ((hi (if (> (+ (.0 $0) $1) $1) (+ (.0 $0) $1) $1)) (lo (if (< (+ (.1 $0) $1) $1) (+ (.1 $0) $1) $1))) (tup hi lo (if (> hi (.2 $0)) hi (.2 $0)) (if (< lo (.3 $0)) lo (.3 $0)) (sadd (.4 $0) $1)))
+fn maximum_sum_circular([I])->I:(let ((r (fold $0 (tup 0 0 -1000000 1000000 0) @step)) (wrap (ssub (.4 r) (.3 r)))) (if (> wrap (.2 r)) wrap (.2 r)))
+test check:(assert (== (@maximum_sum_circular (list I 5 -3 5)) 10))

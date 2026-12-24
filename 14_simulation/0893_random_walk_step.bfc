@@ -1,0 +1,6 @@
+!bf2 p0893_random_walk_step
+; Advance a random walk from a supplied deterministic step.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn random_walk_step(I I)->I:(sadd $0 $1)
+test check:(assert (== (@random_walk_step 10 -3) 7))

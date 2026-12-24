@@ -1,0 +1,3 @@
+; The header line is missing.
+fn one()->I:1
+test check:(assert (== (@one) 1))

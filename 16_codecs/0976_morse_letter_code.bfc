@@ -1,0 +1,6 @@
+!bf2 p0976_morse_letter_code
+; Encode a letter index as a compact Morse bit code for A through D.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn morse_letter_code(I)->I:(case $0 (0 2) (1 8) (2 10) (3 4) (_ 0))
+test check:(assert (== (@morse_letter_code 0) 2))

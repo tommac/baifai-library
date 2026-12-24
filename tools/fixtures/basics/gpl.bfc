@@ -1,0 +1,5 @@
+!bf2 gpl
+; A program under another license.
+; SPDX-License-Identifier: GPL-3.0-only
+fn one()->I:1
+test check:(assert (== (@one) 1))

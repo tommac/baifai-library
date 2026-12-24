@@ -1,0 +1,8 @@
+!bf2 p0073_reverse_integer
+; Reverse decimal digits with saturating accumulation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $0 0 9223372036854775807):
+ (if (== $0 0) $1 (@loop (sdiv_or $0 10 0) (sadd (smul $1 10) (smod_or $0 10 0))))
+fn reverse_integer(I)->I:(let ((n (if (< $0 0) (ssub 0 $0) $0)) (r (@loop (if (< $0 0) (ssub 0 $0) $0) 0))) (if (< $0 0) (ssub 0 r) r))
+test check:(do (assert (== (@reverse_integer 1234) 4321)) (assert (== (@reverse_integer -120) -21)) (assert (== (@reverse_integer 0) 0)))

@@ -1,0 +1,6 @@
+!bf2 p0238_meters_to_centimeters
+; Convert meters to centimeters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn meters_to_centimeters(I)->I:(smul $0 100)
+test check:(assert (== (@meters_to_centimeters 3) 300))

@@ -1,0 +1,7 @@
+!bf2 p0436_list_sum_integer_halves
+; Sum truncated halves of all items.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (sdiv_or $1 2 0))
+fn list_sum_integer_halves([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_sum_integer_halves (list I 3 2 5 4)) 6))

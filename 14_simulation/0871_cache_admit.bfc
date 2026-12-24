@@ -1,0 +1,6 @@
+!bf2 p0871_cache_admit
+; Admit a value when frequency reaches a threshold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cache_admit(I I)->I:(b2i (>= $0 $1))
+test check:(assert (== (@cache_admit 3 3) 1))

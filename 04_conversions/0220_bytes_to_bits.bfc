@@ -1,0 +1,6 @@
+!bf2 p0220_bytes_to_bits
+; Convert bytes to bits.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bytes_to_bits(I)->I:(smul $0 8)
+test check:(assert (== (@bytes_to_bits 8) 64))

@@ -1,0 +1,8 @@
+!bf2 p0629_bit_fnv1a_64
+; Compute 64-bit FNV-1a over bytes using wrapping multiplication.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes)->I:(w* (bxor $0 (@at $2 $1)) 0x100000001B3)
+fn bit_fnv1a_64(Bytes)->I:(fold (range 0 (bytes_len $0)) 0xCBF29CE484222325 @step $0)
+test check:(assert (== (@bit_fnv1a_64 (str_to_bytes "hello")) 0xA430D84680AABD0B))

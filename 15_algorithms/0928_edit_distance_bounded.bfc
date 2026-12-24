@@ -1,0 +1,9 @@
+!bf2 p0928_edit_distance_bounded
+; Compute Levenshtein distance for two small ASCII strings by measured recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn tail(S)->S:(match (str_slice $0 1 (str_len $0)) ((_) "") ((s) s))
+fn eq(S S)->B:(== (str_slice $0 0 1) (str_slice $1 0 1))
+fn edit_distance_bounded(S S)->I ~ (clamp (sadd (str_len $0) (str_len $1)) 0 100000):
+ (if (== $0 "") (str_len $1) (if (== $1 "") (str_len $0) (if (@eq $0 $1) (@edit_distance_bounded (@tail $0) (@tail $1)) (sadd 1 (let ((a (@edit_distance_bounded (@tail $0) $1)) (b (@edit_distance_bounded $0 (@tail $1))) (c (@edit_distance_bounded (@tail $0) (@tail $1))) (m (if (< a b) a b))) (if (< c m) c m))))))
+test check:(assert (== (@edit_distance_bounded "kitten" "sitting") 3))

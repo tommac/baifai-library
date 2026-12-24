@@ -1,0 +1,6 @@
+!bf2 p0743_valid_month_number
+; Test whether a month number is in 1..12.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn valid_month_number(I)->B:(& (>= $0 1) (<= $0 12))
+test check:(assert (== (@valid_month_number 12) true))

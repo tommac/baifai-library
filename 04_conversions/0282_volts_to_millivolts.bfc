@@ -1,0 +1,6 @@
+!bf2 p0282_volts_to_millivolts
+; Convert volts to millivolts.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn volts_to_millivolts(I)->I:(smul $0 1000)
+test check:(assert (== (@volts_to_millivolts 3) 3000))

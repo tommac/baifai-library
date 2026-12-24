@@ -1,0 +1,6 @@
+!bf2 p0657_z_score_scaled
+; Compute a z-score scaled by 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn z_score_scaled(I I I I)->I:(sdiv_or (smul (ssub $0 $1) 100) $2 $3)
+test check:(assert (== (@z_score_scaled 12 10 2 0) 100))

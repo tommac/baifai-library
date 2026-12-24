@@ -1,0 +1,5 @@
+!bf2 p0578_bit_toggle_sign
+; Toggle the sign bit.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I)->I:(bxor $0 -9223372036854775808)
+test check:(assert (== (@main 81985529216486895) 9305357566071262703))

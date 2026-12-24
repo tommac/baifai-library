@@ -1,0 +1,6 @@
+!bf2 p0190_distance_constant_acceleration_twice
+; Compute twice displacement under constant acceleration.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn distance_constant_acceleration_twice(I I I)->I:(sadd (smul 2 (smul $0 $2)) (smul $1 (smul $2 $2)))
+test check:(assert (== (@distance_constant_acceleration_twice 10 3 4) 128))

@@ -1,0 +1,6 @@
+!bf2 p0851_validate_uuid_length
+; Require the canonical UUID byte length of 36.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_uuid_length(S)->B:(== (str_len $0) 36)
+test check:(assert (== (@validate_uuid_length "12345678-1234-1234-1234-123456789012") true))

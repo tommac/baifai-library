@@ -1,0 +1,6 @@
+!bf2 p0153_pythagorean_hypotenuse_squared
+; Compute squared hypotenuse from two legs.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn pythagorean_hypotenuse_squared(I I)->I:(sadd (smul $0 $0) (smul $1 $1))
+test check:(assert (== (@pythagorean_hypotenuse_squared 3 4) 25))

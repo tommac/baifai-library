@@ -1,0 +1,6 @@
+!bf2 p0580_bit_shift_left_four
+; Shift left four with wrapping semantics.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_shift_left_four(I)->I:(shl $0 4)
+test check:(assert (== (@bit_shift_left_four 81985529216486895) 1311768467463790320))

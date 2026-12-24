@@ -1,0 +1,7 @@
+!bf2 p0471_list_is_sorted
+; Test whether a list is sorted in nondecreasing order.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* B I) I)->(* B I):(tup (& (.0 $0) (<= (.1 $0) $1)) $1)
+fn list_is_sorted([I])->B:(if (<= (list_len $0) 1) true (.0 (fold $0 (tup true (get_or $0 0 0)) @step)))
+test check:(do (assert (@list_is_sorted (list I 1 2 2 4))) (assert (== (@list_is_sorted (list I 1 3 2)) false)))

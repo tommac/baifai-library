@@ -1,0 +1,6 @@
+!bf2 p0446_list_first_or_default
+; Return the first list item or a caller-selected default.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_first_or_default([I] I)->I:(get_or $0 0 $1)
+test check:(do (assert (== (@list_first_or_default (list I 7 8) -1) 7)) (assert (== (@list_first_or_default (list I) -1) -1)))

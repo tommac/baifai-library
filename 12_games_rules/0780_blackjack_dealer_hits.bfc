@@ -1,0 +1,6 @@
+!bf2 p0780_blackjack_dealer_hits
+; Test whether the dealer hits below seventeen.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn blackjack_dealer_hits(I)->B:(< $0 17)
+test check:(assert (== (@blackjack_dealer_hits 16) true))

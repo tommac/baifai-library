@@ -1,0 +1,6 @@
+!bf2 p0604_bit_masked_merge
+; Merge bits from two words under a mask.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_masked_merge(I I I)->I:(bor (band $0 $2) (band $1 (bxor $2 -1)))
+test check:(assert (== (@bit_masked_merge 4660 3855 65280) 4623))

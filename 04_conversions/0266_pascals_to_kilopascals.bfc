@@ -1,0 +1,6 @@
+!bf2 p0266_pascals_to_kilopascals
+; Convert pascals to whole kilopascals.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn pascals_to_kilopascals(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@pascals_to_kilopascals 2500) 2))

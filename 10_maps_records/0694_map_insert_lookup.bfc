@@ -1,0 +1,6 @@
+!bf2 p0694_map_insert_lookup
+; Insert a string key and retrieve its value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_insert_lookup(S I)->I:(get_or (map_put (map_new S I) $0 $1) $0 0)
+test check:(assert (== (@map_insert_lookup "answer" 42) 42))

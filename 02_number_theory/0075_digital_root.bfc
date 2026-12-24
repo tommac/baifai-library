@@ -1,0 +1,8 @@
+!bf2 p0075_digital_root
+; Repeatedly sum decimal digits until one digit remains.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn sumloop(I I)->I ~ (clamp $0 0 9223372036854775807):(if (== $0 0) $1 (@sumloop (sdiv_or $0 10 0) (+ $1 (smod_or $0 10 0))))
+fn root(I)->I ~ (clamp $0 0 9223372036854775807):(if (< $0 10) $0 (@root (@sumloop $0 0)))
+fn digital_root(I)->I:(@root (if (< $0 0) (ssub 0 $0) $0))
+test check:(do (assert (== (@digital_root 9999) 9)) (assert (== (@digital_root 42) 6)) (assert (== (@digital_root 0) 0)))

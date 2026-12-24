@@ -1,0 +1,6 @@
+!bf2 p0221_milliseconds_to_seconds
+; Convert milliseconds to whole seconds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn milliseconds_to_seconds(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@milliseconds_to_seconds 2500) 2))

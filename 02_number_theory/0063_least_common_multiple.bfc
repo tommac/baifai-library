@@ -1,0 +1,8 @@
+!bf2 p0063_least_common_multiple
+; Compute a saturated least common multiple using gcd first to reduce overflow.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn gcd(I I)->I ~ (clamp (if (< $1 0) (ssub 0 $1) $1) 0 9223372036854775807):
+ (if (== $1 0) (if (< $0 0) (ssub 0 $0) $0) (@gcd $1 (smod_or $0 $1 0)))
+fn least_common_multiple(I I)->I:(let ((g (@gcd $0 $1))) (if (== g 0) 0 (smul (sdiv_or $0 g 0) $1)))
+test check:(do (assert (== (@least_common_multiple 21 6) 42)) (assert (== (@least_common_multiple 0 7) 0)))

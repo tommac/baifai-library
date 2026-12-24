@@ -1,0 +1,6 @@
+!bf2 p0739_month_first_half
+; Test whether a month lies in the first half of the year.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn month_first_half(I)->B:(<= $0 6)
+test check:(assert (== (@month_first_half 6) true))

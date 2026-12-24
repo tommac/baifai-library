@@ -1,0 +1,7 @@
+!bf2 p0962_modular_inverse
+; Find a modular inverse from extended gcd, returning zero when absent.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->(* I I) ~ (clamp $1 0 9223372036854775807):(if (== $1 0) (tup $0 $2) (@loop $1 (smod_or $0 $1 0) $3 (ssub $2 (smul (sdiv_or $0 $1 0) $3))))
+fn modular_inverse(I I)->I:(let ((r (@loop $0 $1 1 0))) (if (!= (.0 r) 1) 0 (let ((x (smod_or (.1 r) $1 0))) (if (< x 0) (sadd x $1) x))))
+test check:(assert (== (@modular_inverse 3 11) 4))

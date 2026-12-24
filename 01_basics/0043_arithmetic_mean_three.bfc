@@ -1,0 +1,6 @@
+!bf2 p0043_arithmetic_mean_three
+; Compute the truncated arithmetic mean of three integers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn arithmetic_mean_three(I I I)->I:(sdiv_or (sadd (sadd $0 $1) $2) 3 0)
+test check:(assert (== (@arithmetic_mean_three 30 40 50) 40))

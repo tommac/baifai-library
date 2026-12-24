@@ -1,0 +1,6 @@
+!bf2 p0954_finite_difference_forward
+; Estimate derivative with a forward difference.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn finite_difference_forward(I I I)->I:(sdiv_or (ssub $1 $0) $2 0)
+test check:(assert (== (@finite_difference_forward 1 5 2) 2))

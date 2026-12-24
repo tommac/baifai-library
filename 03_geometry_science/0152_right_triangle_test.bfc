@@ -1,0 +1,6 @@
+!bf2 p0152_right_triangle_test
+; Test whether three sorted side lengths form a right triangle.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn right_triangle_test(I I I)->B:(== (sadd (smul $0 $0) (smul $1 $1)) (smul $2 $2))
+test check:(assert (== (@right_triangle_test 3 4 5) true))

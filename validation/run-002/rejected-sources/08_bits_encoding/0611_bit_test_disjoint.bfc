@@ -1,0 +1,5 @@
+!bf2 p0611_bit_test_disjoint
+; Test whether two bit masks are disjoint.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I)->I:(== (band $0 $1) 0)
+test check:(assert (== (@main 4660 3855) 0))

@@ -1,0 +1,7 @@
+!bf2 p0367_list_shift_right_one
+; Arithmetic-shift every list item right by one.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(>> $0 1)
+fn list_shift_right_one([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_shift_right_one (list I -3 0 2 5)) (list I -2 0 1 2)))

@@ -1,0 +1,6 @@
+!bf2 p0324_coins_nickels_after_quarters_dimes
+; Compute nickels after quarters and dimes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn coins_nickels_after_quarters_dimes(I)->I:(sdiv_or (smod_or (smod_or $0 25 0) 10 0) 5 0)
+test check:(assert (== (@coins_nickels_after_quarters_dimes 137) 0))

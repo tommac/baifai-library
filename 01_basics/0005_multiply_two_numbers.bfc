@@ -1,0 +1,8 @@
+!bf2 p0005_multiply_two_numbers
+; Multiply two signed integers with saturation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn multiply_two_numbers(I I)->I:(smul $0 $1)
+test check:(do
+  (assert (== (@multiply_two_numbers 6 7) 42))
+  (assert (== (@multiply_two_numbers 3037000500 3037000500) 9223372036854775807)))

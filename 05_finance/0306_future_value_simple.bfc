@@ -1,0 +1,6 @@
+!bf2 p0306_future_value_simple
+; Compute future value under simple interest.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn future_value_simple(I I I)->I:(sadd $0 (sdiv_or (smul (smul $0 $1) $2) 100 0))
+test check:(assert (== (@future_value_simple 1000 5 3) 1150))

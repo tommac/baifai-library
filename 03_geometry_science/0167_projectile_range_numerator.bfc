@@ -1,0 +1,6 @@
+!bf2 p0167_projectile_range_numerator
+; Compute projectile range numerator with sine angle supplied as a ratio.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn projectile_range_numerator(I I I I I)->I:(sdiv_or (smul (smul $0 $0) (smul 2 (smul $1 $2))) (smul $3 $4) 0)
+test check:(assert (== (@projectile_range_numerator 10 3 4 5 10) 48))

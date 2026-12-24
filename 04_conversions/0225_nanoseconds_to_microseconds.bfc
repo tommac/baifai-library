@@ -1,0 +1,6 @@
+!bf2 p0225_nanoseconds_to_microseconds
+; Convert nanoseconds to whole microseconds.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nanoseconds_to_microseconds(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@nanoseconds_to_microseconds 2500) 2))

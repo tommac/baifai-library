@@ -1,0 +1,7 @@
+!bf2 p0397_filter_square_small
+; Keep values whose square is at most 100.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total filter combinator with a pure predicate; preserve input order without mutation.
+fn predicate(I)->B:(<= (smul $0 $0) 100)
+fn filter_square_small([I])->[I]:(filter $0 @predicate)
+test check:(assert (== (@filter_square_small (list I -10 -3 0 2 5 10 15 42)) (list I -10 -3 0 2 5 10)))

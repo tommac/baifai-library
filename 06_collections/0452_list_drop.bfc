@@ -1,0 +1,8 @@
+!bf2 p0452_list_drop
+; Drop at most n items from the front of a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I [I])->[I] ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (>= $2 (list_len $0)) $3 (@loop $0 $1 (+ $2 1) (list_push $3 (get_or $0 $2 0))))
+fn list_drop([I] I)->[I]:(@loop $0 $1 (clamp $1 0 (list_len $0)) (list I))
+test check:(do (assert (== (@list_drop (list I 1 2 3 4) 2) (list I 3 4))) (assert (== (@list_drop (list I 1 2) 8) (list I))))

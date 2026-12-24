@@ -1,0 +1,6 @@
+!bf2 p0246_hectares_to_square_kilometers
+; Convert hectares to whole square kilometers.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hectares_to_square_kilometers(I)->I:(sdiv_or $0 100 0)
+test check:(assert (== (@hectares_to_square_kilometers 300) 3))

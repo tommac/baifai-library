@@ -1,0 +1,6 @@
+!bf2 p0760_add_days_of_week
+; Add days to a Sunday=0 weekday modulo seven.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn add_days_of_week(I I)->I:(smod_or (sadd $0 $1) 7 0)
+test check:(assert (== (@add_days_of_week 5 3) 1))

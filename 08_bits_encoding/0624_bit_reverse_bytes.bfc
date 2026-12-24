@@ -1,0 +1,6 @@
+!bf2 p0624_bit_reverse_bytes
+; Reverse the eight bytes of a word using field extraction.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_reverse_bytes(I)->I:(bor (bor (shl (bits $0 0 8) 56) (shl (bits $0 8 8) 48)) (bor (bor (shl (bits $0 16 8) 40) (shl (bits $0 24 8) 32)) (bor (bor (shl (bits $0 32 8) 24) (shl (bits $0 40 8) 16)) (bor (shl (bits $0 48 8) 8) (bits $0 56 8)))))
+test check:(assert (== (@bit_reverse_bytes 0x0102030405060708) 0x0807060504030201))

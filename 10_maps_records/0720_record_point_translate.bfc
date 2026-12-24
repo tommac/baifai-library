@@ -1,0 +1,6 @@
+!bf2 p0720_record_point_translate
+; Translate a 2D point by a delta.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_point_translate((* I I) I I)->(* I I):(tup (sadd (.0 $0) $1) (sadd (.1 $0) $2))
+test check:(assert (== (.1 (@record_point_translate (tup 1 2) 2 5)) 7))

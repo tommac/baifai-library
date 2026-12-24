@@ -1,0 +1,9 @@
+!bf2 p0064_is_divisible
+; Test whether a nonzero divisor evenly divides a value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_divisible(I I)->B:(& (!= $1 0) (== (smod_or $0 $1 1) 0))
+test check:(do
+  (assert (== (@is_divisible 42 7) true))
+  (assert (== (@is_divisible 42 8) false))
+  (assert (== (@is_divisible 42 0) false)))

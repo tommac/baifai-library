@@ -1,0 +1,8 @@
+!bf2 p0461_list_zip_pairs
+; Zip two lists through the shorter length.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] [I] I [(* I I)])->[(* I I)] ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (| (>= $2 (list_len $0)) (>= $2 (list_len $1))) $3 (@loop $0 $1 (+ $2 1) (list_push $3 (tup (get_or $0 $2 0) (get_or $1 $2 0)))))
+fn list_zip_pairs([I] [I])->[(* I I)]:(@loop $0 $1 0 (list (* I I)))
+test check:(assert (== (@list_zip_pairs (list I 1 2 3) (list I 4 5)) (list (* I I) (tup 1 4) (tup 2 5))))

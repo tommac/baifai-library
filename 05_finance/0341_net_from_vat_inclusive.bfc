@@ -1,0 +1,6 @@
+!bf2 p0341_net_from_vat_inclusive
+; Extract the net amount from a VAT-inclusive price.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn net_from_vat_inclusive(I I I)->I:(sdiv_or (smul $0 10000) (sadd 10000 $1) $2)
+test check:(assert (== (@net_from_vat_inclusive 10825 825 0) 10000))

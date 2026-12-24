@@ -1,0 +1,7 @@
+!bf2 p0080_is_perfect_number
+; Test whether a positive integer equals the sum of its proper divisors.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I I)->I:(sadd $0 (if (& (< $1 $2) (== (smod_or $2 $1 1) 0)) $1 0))
+fn is_perfect_number(I)->B:(if (<= $0 0) false (== $0 (fold (range 1 $0) 0 @step $0)))
+test check:(do (assert (@is_perfect_number 6)) (assert (@is_perfect_number 28)) (assert (== (@is_perfect_number 12) false)))

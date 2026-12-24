@@ -1,0 +1,8 @@
+!bf2 p0465_list_intersperse
+; Insert a separator between list items.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I [I])->[I] ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (>= $2 (list_len $0)) $3 (@loop $0 $1 (+ $2 1) (list_push (if (== $2 0) $3 (list_push $3 $1)) (get_or $0 $2 0))))
+fn list_intersperse([I] I)->[I]:(@loop $0 $1 0 (list I))
+test check:(assert (== (@list_intersperse (list I 1 2 3) 0) (list I 1 0 2 0 3)))

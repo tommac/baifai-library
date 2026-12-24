@@ -1,0 +1,6 @@
+!bf2 p0701_map_max_value
+; Replace a value only when the candidate is larger.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_max_value({S I} S I)->{S I}:(if (> $2 (get_or $0 $1 $2)) (map_put $0 $1 $2) $0)
+test check:(assert (== (get_or (@map_max_value (map_put (map_new S I) "x" 4) "x" 9) "x" 0) 9))

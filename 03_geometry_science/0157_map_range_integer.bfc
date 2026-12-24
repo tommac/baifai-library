@@ -1,0 +1,6 @@
+!bf2 p0157_map_range_integer
+; Map an integer from one interval to another with truncation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn map_range_integer(I I I I I)->I:(sadd $3 (sdiv_or (smul (ssub $0 $1) (ssub $4 $3)) (ssub $2 $1) 0))
+test check:(assert (== (@map_range_integer 5 0 10 0 100) 50))

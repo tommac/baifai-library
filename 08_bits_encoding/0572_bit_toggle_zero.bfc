@@ -1,0 +1,6 @@
+!bf2 p0572_bit_toggle_zero
+; Toggle bit zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_toggle_zero(I)->I:(bxor $0 1)
+test check:(assert (== (@bit_toggle_zero 81985529216486895) 81985529216486894))

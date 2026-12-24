@@ -1,0 +1,7 @@
+!bf2 p0644_bit_rgba_pixel
+; Pack an RGBA pixel into four bytes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed Pixel(r u8 g u8 b u8 a u8)
+fn bit_rgba_pixel(I I I I)->Pixel:(txn Pixel 0 true r $0 g $1 b $2 a $3)
+test check:(assert (== (@bit_rgba_pixel 1 2 3 4) 0x04030201))

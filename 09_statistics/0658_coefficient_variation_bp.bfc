@@ -1,0 +1,6 @@
+!bf2 p0658_coefficient_variation_bp
+; Compute coefficient of variation in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn coefficient_variation_bp(I I I)->I:(sdiv_or (smul $0 10000) $1 $2)
+test check:(assert (== (@coefficient_variation_bp 2 10 0) 2000))

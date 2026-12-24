@@ -1,0 +1,5 @@
+!bf2 p0001_hello_world
+; Print the classic Hello, World! message.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main()->S eff(io.out):(do (emit "Hello, World!") "Hello, World!")
+test check eff(io.out):(assert (== (@main) "Hello, World!"))

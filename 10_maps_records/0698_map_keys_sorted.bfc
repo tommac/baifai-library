@@ -1,0 +1,6 @@
+!bf2 p0698_map_keys_sorted
+; Return keys in deterministic structural order.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn map_keys_sorted({S I})->[S]:(map_keys $0)
+test check:(assert (== (@map_keys_sorted (map_put (map_put (map_new S I) "b" 2) "a" 1)) (list S "a" "b")))

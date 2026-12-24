@@ -1,0 +1,5 @@
+!bf2 p0726_record_health_heal
+; Apply healing with health clamped to maximum.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (.0 $0) (clamp (sadd (.1 $0) $1) 0 100))
+test check:(assert (== (.0 (@main (tup 9 95) 3)) 100))

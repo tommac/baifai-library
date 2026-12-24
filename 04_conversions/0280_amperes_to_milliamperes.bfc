@@ -1,0 +1,6 @@
+!bf2 p0280_amperes_to_milliamperes
+; Convert amperes to milliamperes.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn amperes_to_milliamperes(I)->I:(smul $0 1000)
+test check:(assert (== (@amperes_to_milliamperes 3) 3000))

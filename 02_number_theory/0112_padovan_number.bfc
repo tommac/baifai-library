@@ -1,0 +1,7 @@
+!bf2 p0112_padovan_number
+; Compute the nth Padovan number with three rolling values.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->I ~ (clamp $0 0 100000):(if (<= $0 0) $1 (@loop (- $0 1) $2 $3 (sadd $1 $2)))
+fn padovan_number(I)->I:(if (< $0 0) 0 (@loop $0 1 1 1))
+test check:(do (assert (== (@padovan_number 0) 1)) (assert (== (@padovan_number 8) 7)) (assert (== (@padovan_number 10) 12)))

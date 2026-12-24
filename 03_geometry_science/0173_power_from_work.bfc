@@ -1,0 +1,6 @@
+!bf2 p0173_power_from_work
+; Compute average power from work and time.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn power_from_work(I I I)->I:(sdiv_or $0 $1 $2)
+test check:(assert (== (@power_from_work 100 5 0) 20))

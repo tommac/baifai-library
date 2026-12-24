@@ -1,0 +1,6 @@
+!bf2 p0445_list_length
+; Return the number of items in a list.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn list_length([I])->I:(list_len $0)
+test check:(do (assert (== (@list_length (list I)) 0)) (assert (== (@list_length (list I 4 5 6)) 3)))

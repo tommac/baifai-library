@@ -1,0 +1,6 @@
+!bf2 p0892_predator_prey_step
+; Compute one scaled predator-prey population update with nonnegative clamp.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn predator_prey_step(I I I I I I)->(* I I):(let ((p (clamp (sadd $0 (sdiv_or (ssub (smul $2 $0) (smul $3 (smul $0 $1))) 1000 0)) 0 1000000000)) (q (clamp (sadd $1 (sdiv_or (ssub (smul $4 (smul $0 $1)) (smul $5 $1)) 1000 0)) 0 1000000000))) (tup p q))
+test check:(assert (>= (.0 (@predator_prey_step 100 20 10 2 1 5)) 0))

@@ -1,0 +1,6 @@
+!bf2 p0263_mph_to_kph_scaled
+; Convert miles per hour to kilometers per hour, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn mph_to_kph_scaled(I)->I:(sdiv_or (smul $0 1609) 1000 0)
+test check:(assert (== (@mph_to_kph_scaled 60) 96))

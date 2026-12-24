@@ -1,0 +1,6 @@
+!brief area
+# Python source, which BAIFAI no longer compiles; the header rule refuses it.
+def area(w: int, h: int) -> int:
+    return w * h
+
+test area: area(3, 4) == 12

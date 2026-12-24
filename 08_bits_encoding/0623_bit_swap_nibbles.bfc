@@ -1,0 +1,6 @@
+!bf2 p0623_bit_swap_nibbles
+; Swap adjacent four-bit nibbles throughout a word.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn bit_swap_nibbles(I)->I:(bor (shl (band $0 0x0f0f0f0f0f0f0f0f) 4) (ushr (band $0 0xf0f0f0f0f0f0f0f0) 4))
+test check:(assert (== (bits (@bit_swap_nibbles 0x12) 0 8) 0x21))

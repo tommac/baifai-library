@@ -1,0 +1,6 @@
+!bf2 p0562_bit_byte_five
+; Extract byte five.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn bit_byte_five(I)->I:(bits $0 40 8)
+test check:(assert (== (@bit_byte_five 81985529216486895) 69))

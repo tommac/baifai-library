@@ -1,0 +1,6 @@
+!bf2 p0723_record_score_add
+; Add points to a score while preserving player id.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn record_score_add((* I I) I)->(* I I):(tup (.0 $0) (sadd (.1 $0) $1))
+test check:(assert (== (.1 (@record_score_add (tup 9 40) 2)) 42))

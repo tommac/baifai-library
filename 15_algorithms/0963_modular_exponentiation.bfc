@@ -1,0 +1,7 @@
+!bf2 p0963_modular_exponentiation
+; Compute modular exponentiation by squaring.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I I)->I ~ (clamp $1 0 9223372036854775807):(if (<= $1 0) $3 (@loop (smod_or (smul $0 $0) $2 0) (sdiv_or $1 2 0) $2 (if (== (band $1 1) 1) (smod_or (smul $3 $0) $2 0) $3)))
+fn modular_exponentiation(I I I)->I:(if (| (< $1 0) (<= $2 0)) 0 (@loop (smod_or $0 $2 0) $1 $2 1))
+test check:(assert (== (@modular_exponentiation 4 13 497) 445))

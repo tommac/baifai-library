@@ -1,0 +1,7 @@
+!bf2 p0108_fibonacci_fast_pair
+; Compute Fibonacci n using iterative pair advancement.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $0 0 100000):(if (<= $0 0) $1 (@loop (- $0 1) $2 (sadd $1 $2)))
+fn fibonacci_fast_pair(I)->I:(if (< $0 0) 0 (@loop $0 0 1))
+test check:(do (assert (== (@fibonacci_fast_pair 0) 0)) (assert (== (@fibonacci_fast_pair 10) 55)) (assert (== (@fibonacci_fast_pair 20) 6765)))

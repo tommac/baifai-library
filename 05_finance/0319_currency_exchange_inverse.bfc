@@ -1,0 +1,6 @@
+!bf2 p0319_currency_exchange_inverse
+; Convert an amount back with a scaled exchange rate.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn currency_exchange_inverse(I I I I)->I:(sdiv_or (smul $0 $2) $1 $3)
+test check:(assert (== (@currency_exchange_inverse 85 85 100 0) 100))

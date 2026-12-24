@@ -1,0 +1,6 @@
+!bf2 p0301_loan_payment_numerator
+; Compute loan-payment numerator before division by rate annuity factor.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn loan_payment_numerator(I I)->I:(smul $0 $1)
+test check:(assert (== (@loan_payment_numerator 10000 5) 50000))

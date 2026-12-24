@@ -1,0 +1,5 @@
+!bf2 p0716_record_inventory_receive
+; Increase on-hand inventory in a record.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I)->(* I I):(tup (sadd (.0 $0) $1) (.1 $0))
+test check:(assert (== (.0 (@main (tup 10 2) 3)) 20))

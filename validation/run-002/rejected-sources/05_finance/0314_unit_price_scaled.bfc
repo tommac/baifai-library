@@ -1,0 +1,5 @@
+!bf2 p0314_unit_price_scaled
+; Compute unit price scaled by 1000.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I)->I:(sdiv_or (smul $0 1000) $1 $2)
+test check:(assert (== (@main 500 2 0) 250))

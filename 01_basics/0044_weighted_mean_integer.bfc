@@ -1,0 +1,8 @@
+!bf2 p0044_weighted_mean_integer
+; Compute a weighted mean with a zero-weight fallback.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn weighted_mean_integer(I I I I I)->I:(sdiv_or (sadd (smul $0 $1) (smul $2 $3)) $4 0)
+test check:(do
+  (assert (== (@weighted_mean_integer 80 3 90 2 5) 84))
+  (assert (== (@weighted_mean_integer 80 3 90 2 0) 0)))

@@ -1,0 +1,5 @@
+!bf2 p0150_triangle_heron_sixteen_area_squared
+; Compute sixteen times squared triangle area from three sides using Heron’s formula.
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn main(I I I)->I:(let ((a $0) (b $1) (c $2) (s (sadd (sadd a b) c))) (smul (smul s (ssub (sadd a b) c)) (smul (ssub (sadd a c) b) (ssub (sadd b c) a))))
+test check:(assert (== (@main 3 4 5) 2304))

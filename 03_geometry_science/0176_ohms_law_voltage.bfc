@@ -1,0 +1,6 @@
+!bf2 p0176_ohms_law_voltage
+; Compute voltage from current and resistance.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn ohms_law_voltage(I I)->I:(smul $0 $1)
+test check:(assert (== (@ohms_law_voltage 3 4) 12))

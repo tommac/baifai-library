@@ -1,0 +1,6 @@
+!bf2 p0251_liters_to_cubic_meters
+; Convert liters to whole cubic meters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn liters_to_cubic_meters(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@liters_to_cubic_meters 2500) 2))

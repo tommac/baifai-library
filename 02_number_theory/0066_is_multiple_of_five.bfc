@@ -1,0 +1,8 @@
+!bf2 p0066_is_multiple_of_five
+; Test whether an integer is a multiple of five.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn is_multiple_of_five(I)->B:(== (smod_or $0 5 1) 0)
+test check:(do
+  (assert (== (@is_multiple_of_five 45) true))
+  (assert (== (@is_multiple_of_five 42) false)))

@@ -1,0 +1,6 @@
+!bf2 p0670_f1_score_bp
+; Compute F1 score in basis points from precision and recall basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn f1_score_bp(I I I)->I:(sdiv_or (smul 2 (smul $0 $1)) (sadd $0 $1) $2)
+test check:(assert (== (@f1_score_bp 8000 8000 0) 8000))

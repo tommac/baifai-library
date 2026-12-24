@@ -1,0 +1,8 @@
+!bf2 p0455_list_index_of
+; Find the first index of a target or return -1.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop([I] I I)->I ~ (clamp (ssub (list_len $0) $2) 0 100000):
+ (if (>= $2 (list_len $0)) -1 (if (== (get_or $0 $2 0) $1) $2 (@loop $0 $1 (+ $2 1))))
+fn list_index_of([I] I)->I:(@loop $0 $1 0)
+test check:(do (assert (== (@list_index_of (list I 3 5 7 5) 5) 1)) (assert (== (@list_index_of (list I 3 5 7) 4) -1)))

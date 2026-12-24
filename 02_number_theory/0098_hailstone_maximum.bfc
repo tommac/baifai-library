@@ -1,0 +1,8 @@
+!bf2 p0098_hailstone_maximum
+; Track the largest value in a bounded Collatz trajectory.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp $2 0 1024):
+ (let ((m (if (> $0 $1) $0 $1))) (if (| (== $0 1) (== $2 0)) m (@loop (if (== (band $0 1) 0) (sdiv_or $0 2 0) (sadd (smul 3 $0) 1)) m (- $2 1))))
+fn hailstone_maximum(I)->I:(if (< $0 1) 0 (@loop $0 $0 1024))
+test check:(do (assert (== (@hailstone_maximum 6) 16)) (assert (== (@hailstone_maximum 7) 52)))

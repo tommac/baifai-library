@@ -1,0 +1,8 @@
+!bf2 p0628_bit_adler32
+; Compute Adler-32 over a byte buffer in one fold.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step((* I I) I Bytes)->(* I I):(let ((a (smod_or (sadd (.0 $0) (@at $2 $1)) 65521 0))) (tup a (smod_or (sadd (.1 $0) a) 65521 0)))
+fn bit_adler32(Bytes)->I:(let ((r (fold (range 0 (bytes_len $0)) (tup 1 0) @step $0))) (bor (shl (.1 r) 16) (.0 r)))
+test check:(assert (== (@bit_adler32 (str_to_bytes "Wikipedia")) 0x11E60398))

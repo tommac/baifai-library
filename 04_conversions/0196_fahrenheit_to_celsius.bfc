@@ -1,0 +1,6 @@
+!bf2 p0196_fahrenheit_to_celsius
+; Convert Fahrenheit to Celsius with truncation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn fahrenheit_to_celsius(I)->I:(sdiv_or (sadd (smul $0 5) -160) 9 0)
+test check:(assert (== (@fahrenheit_to_celsius 77) 25))

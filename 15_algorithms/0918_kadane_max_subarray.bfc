@@ -1,0 +1,7 @@
+!bf2 p0918_kadane_max_subarray
+; Compute maximum subarray sum using Kadane’s one-pass recurrence.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step((* I I) I)->(* I I):(let ((c (if (> (+ (.0 $0) $1) $1) (+ (.0 $0) $1) $1))) (tup c (if (> c (.1 $0)) c (.1 $0))))
+fn kadane_max_subarray([I])->I:(if (== (list_len $0) 0) 0 (.1 (fold $0 (tup (get_or $0 0 0) (get_or $0 0 0)) @step)))
+test check:(assert (== (@kadane_max_subarray (list I -2 3 4 -1 5 -8)) 11))

@@ -1,0 +1,8 @@
+!bf2 p0935_longest_palindrome_prefix
+; Find the longest palindromic prefix length in ASCII text.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn pal(S I I)->B ~ (clamp (ssub $2 $1) 0 100000):(if (>= $1 $2) true (& (== (str_slice $0 $1 (+ $1 1)) (str_slice $0 $2 (+ $2 1))) (@pal $0 (+ $1 1) (- $2 1))))
+fn loop(S I I)->I ~ (clamp $1 0 100000):(if (<= $1 0) $2 (if (@pal $0 0 (- $1 1)) $1 (@loop $0 (- $1 1) $2)))
+fn longest_palindrome_prefix(S)->I:(@loop $0 (str_len $0) 0)
+test check:(assert (== (@longest_palindrome_prefix "abac") 3))

@@ -1,0 +1,7 @@
+!bf2 p0645_bit_ipv4_words
+; Pack four IPv4 octets in network-order numeric fields.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+packed IPv4(a u8 b u8 c u8 d u8)
+fn bit_ipv4_words(I I I I)->IPv4:(txn IPv4 0 true a $0 b $1 c $2 d $3)
+test check:(assert (== (@bit_ipv4_words 192 168 1 1) 0x0101A8C0))

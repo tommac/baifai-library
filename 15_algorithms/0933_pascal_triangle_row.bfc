@@ -1,0 +1,7 @@
+!bf2 p0933_pascal_triangle_row
+; Compute one Pascal row using multiplicative coefficients.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I [I])->[I] ~ (clamp (ssub (+ $0 1) $1) 0 100000):(if (> $1 $0) $2 (@loop $0 (+ $1 1) (list_push $2 (if (== $1 0) 1 (sdiv_or (smul (get_or $2 (- $1 1) 1) (ssub (+ $0 1) $1)) $1 0)))))
+fn pascal_triangle_row(I)->[I]:(if (< $0 0) (list I) (@loop $0 0 (list I)))
+test check:(assert (== (@pascal_triangle_row 4) (list I 1 4 6 4 1)))

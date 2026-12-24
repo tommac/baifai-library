@@ -1,0 +1,5 @@
+!bf2 p0720_record_point_translate
+; Translate a 2D point by a delta.
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn main((* I I) I I)->(* I I):(tup (sadd (.0 $0) $1) (sadd (.1 $0) $2))
+test check:(assert (== (.0 (@main (tup 1 2) 2 3)) 7))

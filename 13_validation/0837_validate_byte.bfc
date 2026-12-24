@@ -1,0 +1,6 @@
+!bf2 p0837_validate_byte
+; Require an unsigned byte value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_byte(I)->B:(& (>= $0 0) (<= $0 255))
+test check:(assert (== (@validate_byte 255) true))

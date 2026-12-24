@@ -1,0 +1,6 @@
+!bf2 p0054_cube_surface_area
+; Calculate the surface area of a cube.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn cube_surface_area(I)->I:(smul 6 (smul $0 $0))
+test check:(assert (== (@cube_surface_area 5) 150))

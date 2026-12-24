@@ -1,0 +1,6 @@
+!bf2 p0264_knots_to_kph_scaled
+; Convert knots to kilometers per hour, scaled by 1000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn knots_to_kph_scaled(I)->I:(sdiv_or (smul $0 1852) 1000 0)
+test check:(assert (== (@knots_to_kph_scaled 20) 37))

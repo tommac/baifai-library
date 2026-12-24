@@ -1,0 +1,6 @@
+!bf2 p0921_climbing_stairs
+; Count distinct ways to climb n steps using one or two at a time.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use an explicit decreasing measure and saturating arithmetic; share subproblem state where it reduces work.
+fn climbing_stairs(I)->I ~ (clamp $0 0 100000):(if (<= $0 1) 1 (sadd (@climbing_stairs (- $0 1)) (@climbing_stairs (- $0 2))))
+test check:(assert (== (@climbing_stairs 6) 13))

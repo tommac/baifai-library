@@ -1,0 +1,6 @@
+!bf2 p0036_basis_points_of
+; Compute basis points of an integer amount with truncation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn basis_points_of(I I)->I:(sdiv_or (smul $0 $1) 10000 0)
+test check:(assert (== (@basis_points_of 25000 125) 312))

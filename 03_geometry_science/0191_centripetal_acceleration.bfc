@@ -1,0 +1,6 @@
+!bf2 p0191_centripetal_acceleration
+; Compute centripetal acceleration.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn centripetal_acceleration(I I I)->I:(sdiv_or (smul $0 $0) $1 $2)
+test check:(assert (== (@centripetal_acceleration 4 2 0) 8))

@@ -1,0 +1,6 @@
+!bf2 p0095_nth_tetrahedral_number
+; Compute the nth tetrahedral number.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn nth_tetrahedral_number(I)->I:(sdiv_or (smul (smul $0 (+ $0 1)) (+ $0 2)) 6 0)
+test check:(assert (== (@nth_tetrahedral_number 5) 35))

@@ -1,0 +1,9 @@
+!bf2 p0103_next_power_of_two_bit_smear
+; Find the next power of two for values up to 2^62, saturating above that.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn next_power_of_two_bit_smear(I)->I:(let ((x (if (<= $0 1) 0 (w- $0 1))) (a (bor x (ushr x 1))) (b (bor a (ushr a 2))) (c (bor b (ushr b 4))) (d (bor c (ushr c 8))) (e (bor d (ushr d 16))) (f (bor e (ushr e 32)))) (w+ f 1))
+test check:(do
+  (assert (== (@next_power_of_two_bit_smear 42) 64))
+  (assert (== (@next_power_of_two_bit_smear 64) 64))
+  (assert (== (@next_power_of_two_bit_smear 1) 1)))

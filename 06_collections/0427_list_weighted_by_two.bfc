@@ -1,0 +1,7 @@
+!bf2 p0427_list_weighted_by_two
+; Sum each item multiplied by two.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use one strict left fold with a pure step; process the list once and keep constant auxiliary state.
+fn step(I I)->I:(sadd $0 (smul $1 2))
+fn list_weighted_by_two([I])->I:(fold $0 0 @step)
+test check:(assert (== (@list_weighted_by_two (list I 3 2 5 4)) 28))

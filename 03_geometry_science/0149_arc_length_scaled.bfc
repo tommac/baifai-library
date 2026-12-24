@@ -1,0 +1,6 @@
+!bf2 p0149_arc_length_scaled
+; Compute arc length with degrees and pi=355/113.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn arc_length_scaled(I I)->I:(sdiv_or (smul 355 (smul $0 $1)) 20340 0)
+test check:(assert (== (@arc_length_scaled 6 90) 9))

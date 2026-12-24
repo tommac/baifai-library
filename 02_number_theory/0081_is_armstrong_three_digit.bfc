@@ -1,0 +1,8 @@
+!bf2 p0081_is_armstrong_three_digit
+; Test whether a three-digit number equals the sum of its digits cubed.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn cube(I)->I:(smul (smul $0 $0) $0)
+fn step(I I)->I:(sadd $0 (@cube $1))
+fn is_armstrong_three_digit(I)->B:(if (< $0 100) false (let ((a (smod_or $0 10 0)) (b (smod_or (sdiv_or $0 10 0) 10 0)) (c (smod_or (sdiv_or $0 100 0) 10 0))) (== $0 (sadd (@cube a) (sadd (@cube b) (@cube c))))))
+test check:(do (assert (@is_armstrong_three_digit 153)) (assert (@is_armstrong_three_digit 370)) (assert (== (@is_armstrong_three_digit 123) false)))

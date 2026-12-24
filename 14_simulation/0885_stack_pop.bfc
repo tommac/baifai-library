@@ -1,0 +1,7 @@
+!bf2 p0885_stack_pop
+; Pop an immutable stack and return new stack plus value.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn stack_pop([I])->(* [I] I):(if (== (list_len $0) 0) (tup $0 -1) (tup (fold (range 0 (- (list_len $0) 1)) (list I) @head $0) (get_or $0 (- (list_len $0) 1) -1)))
+fn head([I] I [I])->[I]:(list_push $0 (get_or $2 $1 0))
+test check:(assert (== (@stack_pop (list I 1 2 3)) (tup (list I 1 2) 3)))

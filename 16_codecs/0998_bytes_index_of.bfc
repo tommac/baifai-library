@@ -1,0 +1,8 @@
+!bf2 p0998_bytes_index_of
+; Find the first occurrence of a byte or return -1.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn loop(Bytes I I)->I ~ (clamp (ssub (bytes_len $0) $2) 0 100000):(if (>= $2 (bytes_len $0)) -1 (if (== (@at $0 $2) $1) $2 (@loop $0 $1 (+ $2 1))))
+fn bytes_index_of(Bytes I)->I:(@loop $0 $1 0)
+test check:(assert (== (@bytes_index_of b"010203" 3) 2))

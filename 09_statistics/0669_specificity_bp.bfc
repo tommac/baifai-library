@@ -1,0 +1,6 @@
+!bf2 p0669_specificity_bp
+; Compute specificity in basis points.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn specificity_bp(I I I)->I:(sdiv_or (smul $0 10000) (sadd $0 $1) $2)
+test check:(assert (== (@specificity_bp 45 5 0) 9000))

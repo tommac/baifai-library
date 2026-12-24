@@ -1,0 +1,7 @@
+!bf2 p0353_list_third
+; Divide every list item by three with truncation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use the total map combinator and a pure one-argument transform; no indexed loop or mutable temporary list.
+fn transform(I)->I:(sdiv_or $0 3 0)
+fn list_third([I])->[I]:(map $0 @transform)
+test check:(assert (== (@list_third (list I -3 0 2 5)) (list I -1 0 0 1)))

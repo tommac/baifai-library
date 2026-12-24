@@ -1,0 +1,10 @@
+!bf2 p0067_fizzbuzz_code
+; Classify an integer as FizzBuzz=3, Fizz=1, Buzz=2, or neither=0.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn fizzbuzz_code(I)->I:(if (== (smod_or $0 15 1) 0) 3 (if (== (smod_or $0 3 1) 0) 1 (if (== (smod_or $0 5 1) 0) 2 0)))
+test check:(do
+  (assert (== (@fizzbuzz_code 30) 3))
+  (assert (== (@fizzbuzz_code 9) 1))
+  (assert (== (@fizzbuzz_code 10) 2))
+  (assert (== (@fizzbuzz_code 7) 0)))

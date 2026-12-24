@@ -1,0 +1,6 @@
+!bf2 p0843_validate_longitude_scaled
+; Require scaled longitude in +/-180000000.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn validate_longitude_scaled(I)->B:(& (>= $0 -180000000) (<= $0 180000000))
+test check:(assert (== (@validate_longitude_scaled 120000000) true))

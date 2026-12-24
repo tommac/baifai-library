@@ -1,0 +1,8 @@
+!bf2 p0504_ascii_rotate_right_one
+; Rotate each byte right by one bit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (bor (ushr b 1) (shl (band b 1) 7))))
+fn ascii_rotate_right_one(S)->Bytes:(let ((b (str_to_bytes $0))) (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b)))
+test check:(assert (== (@ascii_rotate_right_one "Baifai Code 123!") (u8_list_to_bytes (list I 33 176 180 51 176 180 16 161 183 50 178 16 152 25 153 144))))

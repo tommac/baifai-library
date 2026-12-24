@@ -1,0 +1,8 @@
+!bf2 p0072_product_of_digits
+; Multiply decimal digits, returning zero when any digit is zero.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ (clamp $0 0 9223372036854775807):
+ (if (== $0 0) $1 (@loop (sdiv_or $0 10 0) (smul $1 (smod_or $0 10 0))))
+fn product_of_digits(I)->I:(let ((n (if (< $0 0) (ssub 0 $0) $0))) (if (== n 0) 0 (@loop n 1)))
+test check:(do (assert (== (@product_of_digits 234) 24)) (assert (== (@product_of_digits 907) 0)) (assert (== (@product_of_digits -123) 6)))

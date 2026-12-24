@@ -1,0 +1,7 @@
+!bf2 p0456_list_count_occurrences
+; Count occurrences of a target with a captured fold environment.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn step(I I I)->I:(sadd $0 (if (== $1 $2) 1 0))
+fn list_count_occurrences([I] I)->I:(fold $0 0 @step $1)
+test check:(assert (== (@list_count_occurrences (list I 3 5 3 3) 3) 3))

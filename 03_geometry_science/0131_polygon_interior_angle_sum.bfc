@@ -1,0 +1,6 @@
+!bf2 p0131_polygon_interior_angle_sum
+; Compute the sum of polygon interior angles in degrees.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn polygon_interior_angle_sum(I)->I:(smul (ssub $0 2) 180)
+test check:(assert (== (@polygon_interior_angle_sum 6) 720))

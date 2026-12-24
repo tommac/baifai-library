@@ -1,0 +1,6 @@
+!bf2 p0249_milliliters_to_liters
+; Convert milliliters to whole liters.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn milliliters_to_liters(I)->I:(sdiv_or $0 1000 0)
+test check:(assert (== (@milliliters_to_liters 2500) 2))

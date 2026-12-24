@@ -1,0 +1,8 @@
+!bf2 p0819_validate_printable_ascii
+; Require printable ASCII from space through tilde; empty input is valid.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Validate in one short-circuiting byte fold with no exception path and explicit empty-input semantics.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(B I Bytes)->B:(& $0 (let ((b (@at $2 $1))) (& (>= b 32) (<= b 126))))
+fn validate_printable_ascii(S)->B:(let ((b (str_to_bytes $0))) (& true (fold (range 0 (bytes_len b)) true @step b)))
+test check:(assert (== (@validate_printable_ascii "Hello, world!") true))

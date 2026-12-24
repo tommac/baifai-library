@@ -1,0 +1,6 @@
+!bf2 p0229_hours_to_days
+; Convert hours to whole days.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use saturating arithmetic and branch-light expressions for deterministic total behavior.
+fn hours_to_days(I)->I:(sdiv_or $0 24 0)
+test check:(assert (== (@hours_to_days 72) 3))

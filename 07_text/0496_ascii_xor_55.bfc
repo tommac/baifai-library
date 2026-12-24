@@ -1,0 +1,8 @@
+!bf2 p0496_ascii_xor_55
+; Xor each byte with 55 as a tiny reversible mask.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use a single byte fold and one final buffer pack; ASCII-only semantics are explicit and no intermediate strings are concatenated.
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step([I] I Bytes)->[I]:(let ((b (@at $2 $1))) (list_push $0 (bxor b 55)))
+fn ascii_xor_55(S)->Bytes:(let ((b (str_to_bytes $0))) (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list I) @step b)))
+test check:(assert (== (@ascii_xor_55 "Baifai Code 123!") (u8_list_to_bytes (list I 117 86 94 81 86 94 23 116 88 83 82 23 6 5 4 22))))

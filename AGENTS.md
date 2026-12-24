@@ -6,6 +6,7 @@ This library is where AI models learn BAIFAI. Every program you add will be trai
 
 - Read the language guide before you write: `../baifai/docs/GUIDE.md`, or <https://baifai.dev/docs/guide.txt>. It covers every form and operator of BAIFAI.
 - Check every program before you keep it: `python3 -B tools/verify.py <category>/<name>.bfc` (BAIFAI built in `../baifai`, or `BAIFAI_ROOT`). Keep only files it verifies; fix or remove the rest. Keep failed attempts under `validation/` or `target/`, never in a category folder.
+- Write every program, generator and tool for this library in BAIFAI. Another language is allowed only as a test harness, like `tools/verify.py`, and never writes the programs here. Where BAIFAI cannot yet do something, record a proposal in `../baifai/evolution/ITERATIONS.md` instead of working around it in another language.
 - One idea per program. Name functions for what they do, not `main`.
 - Test more than one case, including the edges: zero, negative numbers, empty lists, the largest values.
 - No arithmetic that does nothing, such as `(smul x 1)` or `(sadd x 0)`. No copies of another program under a new name.

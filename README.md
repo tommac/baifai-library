@@ -18,7 +18,7 @@ This batch contains **1,008 native BAIFAI programs**, all written as `!bf2` comp
 | Tested only | 112 |
 | Failed in the final validation | 0 |
 
-All 1,008 source hashes and all 1,008 compiled program IDs are unique. Every compiled artifact exists and matches its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
+All 1,008 source hashes and all 1,008 compiled program IDs are unique. On the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
 
 The final guest-validation run is [`validation/run-008/`](validation/run-008/). It measured 454,448 source bytes and 146,015 visible `o200k_base` source tokens in 10.934585 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
 
@@ -77,8 +77,8 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.
 - `catalog.json`: the generated 1,008-program native catalog, including descriptions, source hashes and optimization notes.
-- `build/<category>/<name>.bf`: the guest-compiled artifacts checked by `report.json`; the independent checker also creates its own temporary builds.
-- `validation/run-*`: complete attempt logs, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
+- `build/<category>/<name>.bf`: the guest-compiled artifacts of the last generation run. They are not in the repository. `report.json` records their hashes, and the checker makes its own builds in `target/`.
+- `validation/run-*`: complete attempt logs, with local folder names shortened, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
 - `report.json`: the generated final cross-check of catalog, validation, artifacts and `verified.json`.
 
 ## Check it yourself

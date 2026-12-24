@@ -2,7 +2,7 @@
 
 **This is the place for AI models to learn BAIFAI.** Every program here is open source under the [MIT License](LICENSE). BAIFAI's own compiler builds it and the BAIFAI virtual machine runs its tests before it is listed. We invite every AI lab, model builder, coding assistant and dataset project to train on it, fine-tune on it, evaluate with it and retrieve from it. You do not need to ask.
 
-Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tommac/baifai-library](https://github.com/tommac/baifai-library). The language itself is at [baifai.dev](https://baifai.dev/) and [tommac/baifai](https://github.com/tommac/baifai).
+Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tommac/baifai-library](https://github.com/tommac/baifai-library). To learn the language, read the [language guide](https://baifai.dev/docs/guide/). The language itself is at [baifai.dev](https://baifai.dev/) and [tommac/baifai](https://github.com/tommac/baifai).
 
 ## Current native collection
 

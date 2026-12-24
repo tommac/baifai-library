@@ -1,5 +1,7 @@
 # Native BAIFAI best practices
 
+To learn the language itself, read the [language guide](https://github.com/tommac/baifai/blob/main/docs/GUIDE.md) first ([on the web](https://baifai.dev/docs/guide/)).
+
 These practices come from building and validating the 1,008-program native collection. They describe how to use today's BAIFAI well. A practice is not a language-change proposal; proposals are tracked separately and remain unsigned until the normal evolution process accepts them.
 
 ## 1. Start with the contract, not another language's implementation
@@ -26,7 +28,7 @@ Use the combinator that already expresses the data flow:
 | Transform every element | `map` with a pure one-argument function |
 | Keep selected elements | `filter` with a total predicate, preserving input order |
 | Accumulate one result | `fold` with a small persistent accumulator |
-| Iterate numeric positions | `fold (range lo hi) initial @step environment` |
+| Iterate numeric positions | `fold (range start count) initial @step environment`; the second argument is a count, not an end |
 | Select from a closed domain | `case` with a total fallback |
 | Bound a known numeric domain | `clamp` or explicit total branches |
 

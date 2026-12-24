@@ -1,0 +1,8 @@
+!bf2 p0084_integer_square_root
+; Find the floor square root of a nonnegative integer by binary search.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ~ (clamp (ssub $2 $1) 0 1000000):
+ (if (> $1 $2) $2 (let ((m (sadd $1 (sdiv_or (ssub $2 $1) 2 0)))) (if (<= m (sdiv_or $0 m 9223372036854775807)) (@loop $0 (+ m 1) $2) (@loop $0 $1 (- m 1)))))
+fn integer_square_root(I)->I:(if (<= $0 0) 0 (@loop $0 1 $0))
+test check:(do (assert (== (@integer_square_root 0) 0)) (assert (== (@integer_square_root 49) 7)) (assert (== (@integer_square_root 50) 7)) (assert (== (@integer_square_root 2) 1)))

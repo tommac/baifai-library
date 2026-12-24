@@ -32,6 +32,8 @@ Use the combinator that already expresses the data flow:
 | Select from a closed domain | `case` with a total fallback |
 | Bound a known numeric domain | `clamp` or explicit total branches |
 
+Derive a range's count from its interval contract. For half-open bounds `[lo, hi)`, the total length is `hi - lo` when `hi > lo` and zero otherwise. For an inclusive upper bound `n`, the count is normally `n + 1` when the interval is nonempty. Test empty, singleton, adjacent and reversed bounds; a nonempty example alone can hide an off-by-one error.
+
 A fold should process its input once and keep constant auxiliary state when possible. Compute sufficient statistics together rather than traversing a list repeatedly. For example, population variance needs count, sum and sum of squares, not separate mean and deviation passes.
 
 For `Bytes`, fold over `(range 0 (bytes_len b))`, carry the buffer as fold environment, and use checked `byte_at`. The current generic fold does not replace this indexed byte pattern.
@@ -68,17 +70,18 @@ A BAIFAI string is not a safe result container for an arbitrary byte transform. 
 
 - Return `Bytes` when every output byte is permitted.
 - Return a string only when the operation preserves or validates the required text encoding.
+- Use the checked `bytes_to_str` optional result at every explicit Bytes-to-text boundary; never silence an invalid encoding by treating raw Bytes as `S`.
 - Label ASCII-only behavior honestly.
 - Use checked byte access and define empty-input behavior.
 - Construct quote delimiters from byte values when nested source escaping would be ambiguous; keep the surrounding field as native text when that is the contract.
 
-Validate byte input in one short-circuiting fold where possible, with no exception path. Test empty, ASCII, non-ASCII and malformed buffers independently.
+Validate byte input in one short-circuiting fold where possible, with no exception path. Test empty, ASCII and multibyte UTF-8, plus isolated `ff`, overlong, surrogate, above-maximum and truncated sequences independently.
 
 ## 6. Use explicit remaining-work measures
 
 Every recursive branch must make progress under a measure that cannot stall. An increasing iteration counter is not a decrease measure.
 
-For a half-open or inclusive search interval, a measure based on `ssub hi lo` can stop decreasing when `lo` crosses `hi`. Use a form such as `ssub (+ hi 1) lo` when it matches the interval contract, and test empty, singleton, adjacent and crossover intervals.
+For a half-open or inclusive search interval, a measure based on `ssub hi lo` can stop decreasing when `lo` crosses `hi`. Use a form such as `ssub (+ hi 1) lo` when it matches the interval contract, and test empty, singleton, adjacent and crossover intervals. Retain a nondecreasing mutation as a negative fixture and require `E_DEC_NOT_DECREASING`; a correct control passing alone does not prove that the checker can reject a stall.
 
 For nested dynamic-programming loops, encode the lexicographic work ordering in one integer. The optimal-BST implementation combines remaining interval work and remaining root choices so that either recursion or root advancement reduces the measure. A clamp is not a substitute for a correct measure: reaching the clamp must not allow a branch to make no progress.
 
@@ -135,6 +138,8 @@ Include:
 
 Retain wrong expectations and wrong implementations as different failed attempts. A green run does not erase earlier evidence. The library's planted fixtures check that the validator itself rejects broken syntax, wrong answers, duplicate code, missing tests, disallowed effects and other violations.
 
+Normal generation validation also runs `validation/prevention-guards/`: five unchanged controls must pass, and five planted faults across range length, UTF-8, recursion measures and wrong constants must fail with the expected stage or diagnostic. This checks the sensitivity of the harness; it is not exhaustive semantic verification.
+
 ## 11. Treat proof and testing as different evidence
 
 The final collection has three total-gate outcomes:
@@ -172,9 +177,10 @@ The dynamic-bit-field work produced `core.dynamic_bit_fields`: a proposal for ch
 
 - `catalog.json`: all 1,008 descriptions, paths, source hashes and optimization notes.
 - `verified.json`: independent library-checker results and total-gate labels.
-- `validation/run-007/`: final guest compilation and VM test attempts.
-- `validation/run-001/` through `run-004/`: retained historical failures.
-- `report.json`: per-program artifact and identity cross-checks, category counts, timings and historical summaries.
-- `../evolution/code_library_feedback.json`: complete note-to-practice and note-to-proposal routing.
+- `validation/run-008/`: final guest compilation and VM test attempts, with the prevention gate recorded in its summary.
+- `validation/run-001/` through `run-007/`: retained historical attempts and rejected-source evidence.
+- `validation/prevention-guards/`: guest-compiled controls, planted faults, artifacts, sources and diagnostic results for the four recurring failure families.
+- `report.json`: per-program artifact and identity cross-checks, category counts, timings, prevention-guard status and historical summaries.
+- `../baifai/evolution/code_library_feedback.json`: complete note-to-practice and note-to-proposal routing.
 
 Visible `o200k_base` source tokens measure final source text only. Provider token totals are unavailable. Exact source-hash and program-ID uniqueness does not prove semantic novelty.

@@ -1,0 +1,10 @@
+!bf2 prevention_half_open_range
+; Check total half-open range lengths at their boundaries.
+; SPDX-License-Identifier: MIT
+fn half_open_length(I I)->I:(if (> $1 $0) (sadd (ssub $1 $0) 1) 0)
+test check:(do
+  (assert (== (@half_open_length 4 4) 0))
+  (assert (== (@half_open_length 4 5) 1))
+  (assert (== (@half_open_length 4 6) 2))
+  (assert (== (@half_open_length 5 4) 0))
+  (assert (== (@half_open_length -2 2) 4)))

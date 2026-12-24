@@ -20,7 +20,7 @@ This batch contains **1,008 native BAIFAI programs**, all written as `!bf2` comp
 
 All 1,008 source hashes and all 1,008 compiled program IDs are unique. Every compiled artifact exists and matches its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
 
-The final guest-validation run is [`validation/run-007/`](validation/run-007/). It measured 454,448 source bytes and 146,015 visible `o200k_base` source tokens in 12.777574 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
+The final guest-validation run is [`validation/run-008/`](validation/run-008/). It measured 454,448 source bytes and 146,015 visible `o200k_base` source tokens in 10.934585 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
 
 | Category | Programs | Proven | Tested only |
 |---|---:|---:|---:|
@@ -104,27 +104,35 @@ From the BAIFAI repository root, with the benchmark Python environment already p
 ```sh
 python ../baifai-programs/generate_code_library.py
 target/bench-env/bin/python ../baifai-programs/validate_code_library.py
-BAIFAI_ROOT="$PWD" python3 -B codeLibrary/tools/verify.py
+BAIFAI_ROOT="$PWD" python3 -B ../baifai-library/tools/verify.py
 python ../baifai-programs/finalize_code_library.py
 ```
 
-The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-007`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
+The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-008`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
+
+Normal validation first runs 10 guest-compiled prevention cases: five unchanged controls and five planted faults covering range lengths, UTF-8 boundaries, recursion measures and wrong test constants. The controls must pass and every planted fault must be rejected. To run only these guards:
+
+```sh
+python ../baifai-programs/check_code_library_prevention.py
+```
+
+Their sources, artifacts and diagnostics are retained in `validation/prevention-guards/`; catalog sources are not modified. These mutation guards supplement semantic tests and totality proofs rather than replacing them.
 
 To run the standalone library checker and its planted-fault self-tests instead:
 
 ```sh
-make -C codeLibrary check BAIFAI_ROOT="$PWD"
+make -C ../baifai-library check BAIFAI_ROOT="$PWD"
 ```
 
 ## Evolution feedback
 
-Every catalog optimization note is routed through `evolution/code_library_feedback.json` to a current-language practice or a named unsigned proposal in `evolution/ITERATIONS.md`. The registry currently covers 24 distinct note strings through 25 practices and 12 proposals. Check the routing and its negative controls with:
+Every catalog optimization note is routed through `evolution/code_library_feedback.json` to a current-language practice or a named unsigned proposal in `evolution/ITERATIONS.md`. The registry currently covers 24 distinct note strings through 26 practices and 13 proposals. Check the routing and its negative controls with:
 
 ```sh
 python evolution/check_code_library_feedback.py --self-test
 ```
 
-These records are unsigned evolution feedback, not votes, promoted features or changes to the signed population. `core.dynamic_bit_fields` is the new proposal from the final repair iteration; it remains proposed and unsigned.
+These records are unsigned evolution feedback, not votes, promoted features or changes to the signed population. `core.dynamic_bit_fields` and `wire.checked_range` remain proposed and unsigned. The existing checked UTF-8 boundary is marked implemented only because its current behavior and negative controls were guest-verified.
 
 ## Contribute
 

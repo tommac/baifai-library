@@ -1,0 +1,5 @@
+!bf2 prevention_raw_bytes_as_text
+; Planted fault: raw bytes must not type-check as text.
+; SPDX-License-Identifier: MIT
+fn raw_bytes_as_text()->S:(u8_list_to_bytes (list I 255))
+test check:(assert (== (@raw_bytes_as_text) ""))

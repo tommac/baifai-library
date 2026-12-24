@@ -1,0 +1,15 @@
+!bf2 prevention_utf8_boundary
+; Check valid UTF-8 and reject invalid, overlong, surrogate and truncated bytes.
+; SPDX-License-Identifier: MIT
+fn valid(Bytes)->B:(match (bytes_to_str $0) ((_) false) ((s) true))
+fn text_or_empty(Bytes)->S:(match (bytes_to_str $0) ((_) "") ((s) s))
+test check:(do
+  (assert (@valid (u8_list_to_bytes (list I 65))))
+  (assert (== (@text_or_empty (u8_list_to_bytes (list I 65))) "A"))
+  (assert (@valid (u8_list_to_bytes (list I 226 156 147))))
+  (assert (== (@valid (u8_list_to_bytes (list I 255))) false))
+  (assert (== (@valid (u8_list_to_bytes (list I 192 175))) false))
+  (assert (== (@valid (u8_list_to_bytes (list I 237 160 128))) false))
+  (assert (== (@valid (u8_list_to_bytes (list I 244 144 128 128))) false))
+  (assert (== (@valid (u8_list_to_bytes (list I 226 156))) false))
+  (assert (== (@text_or_empty (u8_list_to_bytes (list I 255))) "")))

@@ -1,0 +1,194 @@
+{
+  "case_count": 10,
+  "catalog_programs": 1008,
+  "catalog_sources_modified": false,
+  "controls": 5,
+  "failed": 0,
+  "families": [
+    "range_length",
+    "recursion_measure",
+    "utf8_boundary",
+    "wrong_test_constant"
+  ],
+  "guest_compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
+  "passed": 10,
+  "planted_faults": 5,
+  "records": [
+    {
+      "actual": "passed",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "5eb8638b4adf73ea3860545ffc527dba5f877e52a5c13fdec0b4e37e678a15c7",
+      "control_for": "range_off_by_one",
+      "expect": "pass",
+      "family": "range_length",
+      "name": "range_control",
+      "passed": true,
+      "program_id": "7dea5f99279ac7e4aba69da6cf1bf0e6658e39a0838b426c96be30374c27530a",
+      "run_diagnostic_codes": [],
+      "run_exit": 0,
+      "source_path": "validation/prevention-guards/sources/range_control.bfc",
+      "source_sha256": "4d6108a582bb9bc3cc749b63bc1da50b07721fb384c13bd89173b4d7778e0636"
+    },
+    {
+      "actual": "run_rejected",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "95f27abb0a54284022bcc30876c7defe1e7fe27a082d3b60ab67cde5cde1b6c8",
+      "expect": "run_rejected",
+      "expected_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "family": "range_length",
+      "name": "range_off_by_one",
+      "passed": true,
+      "program_id": "d075e760a6144be6f5b6bdaca9655c40906714e76b0f10393326fe2195dba2ea",
+      "run_diagnostic_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "run_exit": 1,
+      "source_path": "validation/prevention-guards/sources/range_off_by_one.bfc",
+      "source_sha256": "fc7ba5871de1e78fc2eb2cfc63587265a59d2b0a65d4a8b0bb65f6db54121119"
+    },
+    {
+      "actual": "passed",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "e30eae142102293c4f6e3ed64bbf6905232de1e433f8661bca8a0563e89c510d",
+      "control_for": "half_open_range_off_by_one",
+      "expect": "pass",
+      "family": "range_length",
+      "name": "half_open_range_control",
+      "passed": true,
+      "program_id": "7869701a8b9692fb8d513769f521517bffb4e2c147bd16502ead7208c0d3558d",
+      "run_diagnostic_codes": [],
+      "run_exit": 0,
+      "source_path": "validation/prevention-guards/sources/half_open_range_control.bfc",
+      "source_sha256": "60751f214fd36bd45335a79ebeca2aae8305f85d65b03e4720e500de3117aacb"
+    },
+    {
+      "actual": "run_rejected",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "bfce583e7895428f8cfc579c46bd7b07e06a551e1cbebaad46cf643cca98bfa8",
+      "expect": "run_rejected",
+      "expected_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "family": "range_length",
+      "name": "half_open_range_off_by_one",
+      "passed": true,
+      "program_id": "78a975e1949fb0bd067358a76b1c8614028fa3be87c234001ce025cb2d28cd6f",
+      "run_diagnostic_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "run_exit": 1,
+      "source_path": "validation/prevention-guards/sources/half_open_range_off_by_one.bfc",
+      "source_sha256": "ca866201d779ff8d56de6af4a16cbd3b61aa6731507c2b3400167ba2e959bfef"
+    },
+    {
+      "actual": "passed",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "c27f23a2bbaf3c98905ce381a57cc3e50fef4d0615244f1e6d4058a0c62a6ca9",
+      "expect": "pass",
+      "family": "utf8_boundary",
+      "name": "utf8_boundary_control",
+      "passed": true,
+      "program_id": "b0f74a1f22c79e014ca457bf3330e680451e642a94daeb6f8ec39338e42eb1af",
+      "run_diagnostic_codes": [],
+      "run_exit": 0,
+      "source_path": "validation/prevention-guards/sources/utf8_boundary_control.bfc",
+      "source_sha256": "63c6354f132d98f57c2521db75d7b1edda3724bd02f792967ba2bcf5d055d463"
+    },
+    {
+      "actual": "compile_rejected",
+      "compile_diagnostic_codes": [
+        "E_RETURN"
+      ],
+      "compile_exit": 1,
+      "compile_sha256": null,
+      "expect": "compile_rejected",
+      "family": "utf8_boundary",
+      "name": "raw_bytes_as_text_rejected",
+      "passed": true,
+      "program_id": null,
+      "source_path": "validation/prevention-guards/sources/raw_bytes_as_text_rejected.bfc",
+      "source_sha256": "f40d5a53cfe76acb1e9b7b0318186b012d0ae74d6edf2cc3ec6a76a2b49df562"
+    },
+    {
+      "actual": "passed",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "121642beb5ca6f21387a4356227928aea955aa647a005fb61a7591ce05bc750b",
+      "control_for": "recursion_measure_nondecreasing",
+      "expect": "pass",
+      "family": "recursion_measure",
+      "name": "recursion_measure_control",
+      "passed": true,
+      "program_id": "966e2e95e30a6435a0f57f04d45a91f3228645428563975a4218f6500b5cbf44",
+      "run_diagnostic_codes": [],
+      "run_exit": 0,
+      "source_path": "validation/prevention-guards/sources/recursion_measure_control.bfc",
+      "source_sha256": "7d9c30a9064994b188fb2cd6b98dff69c8d458367f326f4e27c7f09d31c49d92"
+    },
+    {
+      "actual": "run_rejected",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "c70c948034200e4ff549e1be4ac2ace26984af7c076cb9847b8d317df58dc2e4",
+      "expect": "run_rejected",
+      "expected_codes": [
+        "E_DEC_NOT_DECREASING"
+      ],
+      "family": "recursion_measure",
+      "name": "recursion_measure_nondecreasing",
+      "passed": true,
+      "program_id": "36ac880e37b5b78aaeb4ea63e537ab1ac4aad11a70b553d4ec118ed8850efb10",
+      "run_diagnostic_codes": [
+        "E_DEC_NOT_DECREASING"
+      ],
+      "run_exit": 1,
+      "source_path": "validation/prevention-guards/sources/recursion_measure_nondecreasing.bfc",
+      "source_sha256": "147a4c201a27e1c86e82b39f2f1a560456de37105cc77cf1054808c1bb8785cb"
+    },
+    {
+      "actual": "passed",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "6f5814c89ed7438bec021f2aa9bc666666b483bcdcfaebcc0e3a31ff2fcad2f4",
+      "control_for": "wrong_test_constant",
+      "expect": "pass",
+      "family": "wrong_test_constant",
+      "name": "witness_control",
+      "passed": true,
+      "program_id": "efc0eb0359a6afc4861139d9f8f01dd9a10e2ec946963b290cf81853ac4ab6de",
+      "run_diagnostic_codes": [],
+      "run_exit": 0,
+      "source_path": "validation/prevention-guards/sources/witness_control.bfc",
+      "source_sha256": "893ebe60d8970caabbb28db77e843455aabbcb1e6f9f7bb5755f64b82b033289"
+    },
+    {
+      "actual": "run_rejected",
+      "compile_diagnostic_codes": [],
+      "compile_exit": 0,
+      "compile_sha256": "07dd24e6f915413130e4035b702174d0f6396d5713937f9077556819f3fa2962",
+      "expect": "run_rejected",
+      "expected_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "family": "wrong_test_constant",
+      "name": "wrong_test_constant",
+      "passed": true,
+      "program_id": "0c91bac2149d87f799862894e5da3fd87dcfe558690ad4802fdc6564fb2d166b",
+      "run_diagnostic_codes": [
+        "E_TEST_ASSERT"
+      ],
+      "run_exit": 1,
+      "source_path": "validation/prevention-guards/sources/wrong_test_constant.bfc",
+      "source_sha256": "2cfea1c36d4067affb740fec0aa98908319b7dab644885d8eaaad800673e59e3"
+    }
+  ],
+  "schema_version": 1,
+  "status": "passed"
+}

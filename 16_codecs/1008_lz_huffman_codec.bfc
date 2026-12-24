@@ -1,0 +1,328 @@
+!bf2 lz_huffman_codec
+; Compress any bytes without loss and get them back: repeats become (literals, length, distance), and Huffman codes of at most 11 bits store both.
+; SPDX-License-Identifier: MIT
+; The packed form, in 64-bit words, the lowest byte first: "BFZ1" and the length | a check value over the contents | blocks for 2^18 bytes each.
+; A block of its own bytes is a word of 0 and the bytes. A coded one: bit 1; 5 bits width w; ten numbers of w bits (literals, sequences, bits of the eight
+; strands); lengths of the codes of 256 literals, 512 pairs of length classes and 108 distances; four strands of literals, two of lengths, two of distances.
+; Several strands, because a reader can follow them at the same time. A distance may reach back over all that came before; code 0 means the last one again.
+; decompress gives an error unless the contents match their check value, which finds damage but is no protection against forgery. A text and its packed
+; form must both be smaller than 256 MiB, the most that a value of BAIFAI holds.
+; "words", "add_words", "count", "pick", "place", "fill", "room" and their helpers look as BAIFAI's native runtime knows them, which has faster ones for these.
+
+; ---- bytes and words ----
+fn slice(Bytes I I)->Bytes:(match (bytes_slice $0 $1 $2) ((_) b"") ((v) v))
+fn join(Bytes Bytes)->Bytes:(bytes_concat $0 $1)
+fn room(I)->Bytes:b""
+fn u32(Bytes I)->I:
+  (let ((a (match (byte_at $0 $1) ((_) 0) ((v) v)))
+        (b (match (byte_at $0 (+ $1 1)) ((_) 0) ((v) v)))
+        (c (match (byte_at $0 (+ $1 2)) ((_) 0) ((v) v)))
+        (d (match (byte_at $0 (+ $1 3)) ((_) 0) ((v) v))))
+    (bor (bor a (shl b 8)) (bor (shl c 16) (shl d 24))))
+fn u64(Bytes I)->I:(bor (@u32 $0 $1) (shl (@u32 $0 (+ $1 4)) 32))
+fn words(Bytes I I [I])->[I] ~ (clamp $2 0 4294967296):(if (<= $2 0) $3 (@words $0 (+ $1 8) (- $2 1) (list_push $3 (@u64 $0 $1))))
+fn all_bytes()->Bytes:b"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+fn byte(I)->Bytes:(let ((v (band $0 255))) (@slice (@all_bytes) v (+ v 1)))
+fn p16(I)->Bytes:(bytes_concat (@byte $0) (@byte (ushr $0 8)))
+fn p32(I)->Bytes:(bytes_concat (@p16 $0) (@p16 (ushr $0 16)))
+fn p64(I)->Bytes:(bytes_concat (@p32 $0) (@p32 (ushr $0 32)))
+fn add_words(Bytes [I] I)->Bytes ~ (clamp (- (list_len $1) $2) 0 4294967296):(match (list_get $1 $2) ((_) $0) ((x) (@add_words (@join $0 (@p64 x)) $1 (+ $2 1))))
+fn replace([I] I I)->[I]:(match (list_set $0 $1 $2) ((_) $0) ((l) l))
+fn fill(I I [I])->[I] ~ (clamp $0 0 4294967296):(if (<= $0 0) $2 (@fill (- $0 1) $1 (list_push $2 $1)))
+fn count([I] I [I])->[I] ~ (clamp (- (list_len $0) $1) 0 4294967296):(match (list_get $0 $1) ((_) $2) ((r) (@count $0 (+ $1 1) (@replace $2 r (+ 1 (get_or $2 r 0))))))
+fn pick([I] [I] I [I])->[I] ~ (clamp (- (list_len $1) $2) 0 4294967296):(match (list_get $1 $2) ((_) $3) ((i) (@pick $0 $1 (+ $2 1) (list_push $3 (get_or $0 i 0)))))
+fn none()->[I]:(list_new I)
+; 64 bits from bit $1 on, the lowest first
+fn bits([I] I)->I:(let ((k (ushr $1 6)) (s (band $1 63))) (bor (ushr (get_or $0 k 0) s) (shl (shl (get_or $0 (w+ k 1) 0) 1) (w- 63 s))))
+fn min(I I)->I:(if (< $0 $1) $0 $1)
+
+; are all of $0 from $1 on from 0 to $2 - 1?
+fn within([I] I I)->B ~ (clamp (ssub (list_len $0) $1) 0 4294967296):(match (list_get $0 $1) ((_) true) ((p) (if (| (< p 0) (>= p $2)) false (@within $0 (w+ $1 1) $2))))
+
+; ---- finding repeats ----
+; Costs in bits * 8 of a repeat beside the logarithm of its distance, and of one at the last distance; how many places on a better one may begin;
+; the length that is not improved; the greatest length
+fn FAR()->I:96
+fn REP()->I:48
+fn LAZY()->I:2
+fn NICE()->I:64
+fn LONG()->I:8191
+; how many low bytes of $0 (not 0) are 0
+fn same(I)->I:
+  (let ((a (== (band $0 0xffffffff) 0)) (x (if a (ushr $0 32) $0)) (b (== (band x 65535) 0)) (y (if b (ushr x 16) x)))
+    (w+ (w+ (if a 4 0) (if b 2 0)) (if (== (band y 255) 0) 1 0)))
+; length of the repeat of $1 at $2, $3 known, at most $4
+fn match_length([I] I I I I)->I ~ (ssub $4 $3):
+  (if (>= $3 $4) $4 (let ((d (bxor (@bits $0 (shl (w+ $1 $3) 3)) (@bits $0 (shl (w+ $2 $3) 3))))) (if (== d 0) (@match_length $0 $1 $2 (@min $4 (w+ $3 8)) $4) (@min $4 (w+ $3 (@same d))))))
+; A repeat found: bits it saves * 8 << 41 | length << 28 | distance, so the better of two is the greater number.
+; Is that of place $1 at $2, with $7 bytes at least and another distance, better than $4? $3 greatest length, $5 last distance, $6 cost of a literal in bits * 8
+fn better([I] I I I I I I I)->I:
+  (let ((d (w- $1 $2)) (l (if (== d (@distance_of $4)) 0 (@match_length $0 $2 $1 0 $3))) (v (w- (w* l $6) (if (== d $5) (@REP) (w+ (@FAR) (shl (@log2 d) 3)))))) (if (| (< l $7) (< v 0)) $4 (@most $4 (bor (shl v 41) (bor (shl l 28) d)))))
+; Places in the table for the bytes $0: 2^(64 - $1) pairs by 8 bytes, behind them single ones by 5 bytes
+fn hash(I I)->I:(shl (ushr (w* $0 -3523014627193167555) $1) 1)
+fn hash2(I I)->I:(w+ (shl 2 (w- 64 $1)) (ushr (w* (shl $0 24) -3523014627193167555) $1))
+fn enter([I] I I I)->[I]:(let ((h (@hash $1 $3))) (@replace (@replace (@replace $0 (w+ h 1) (get_or $0 h 0)) h $2) (@hash2 $1 $3) $2))
+; words, place, table, its shift, last distance, cost of a literal, end, best so far
+fn find([I] I [I] I I I I I)->I:
+  (let ((x (@bits $0 (shl $1 3))) (h (@hash x $3)) (m (@min (w- $6 $1) (@LONG))))
+    (@better $0 $1 (get_or $2 (@hash2 x $3) 0) m (@better $0 $1 (get_or $2 (w+ h 1) 0) m (@better $0 $1 (get_or $2 h 0) m (@better $0 $1 (w- $1 $4) m $7 $4 $5 4) $4 $5 5) $4 $5 5) $4 $5 5))
+; puts the places from $2 on before $3 into the table
+fn enter_all([I] [I] I I I)->[I] ~ (ssub $3 $2):(if (>= $2 $3) $1 (@enter_all $0 (@enter $1 (@bits $0 (shl $2 3)) $2 $4) (w+ $2 1) $3 $4))
+; A sequence: literals | length of the repeat << 18 | distance << 36
+fn sequence(I I I)->I:(bor $0 (bor (shl $1 18) (shl $2 36)))
+fn repeat_of(I)->I:(band (ushr $0 28) 8191)
+fn distance_of(I)->I:(band $0 0xfffffff)
+type Par = (* [I] [I] I)
+; words, end, table, place, first literal, repeat found before, its place, last distance, sequences, shift of the hash, steps left, cost of a literal
+fn step([I] I [I] I I I I I [I] I I I)->Par ~ $10:
+  (let ((e (w- $1 7)) (l (@repeat_of $5)))
+    (if (| (<= $10 0) (& (== $5 0) (>= $3 e))) (tup $2 $8 $4)
+      (if (& (!= $5 0) (| (> (w- $3 $6) (@LAZY)) (| (>= $3 e) (>= l (@NICE)))))
+        (let ((z (w+ $6 l))) (@step $0 $1 (@enter_all $0 $2 $3 (@min z e) $9) z z 0 0 (@distance_of $5) (list_push $8 (@sequence (w- $6 $4) l (@distance_of $5))) $9 (- $10 1) $11))
+        (let ((b (@find $0 $3 $2 $9 $7 $11 $1 $5)) (t (@enter $2 (@bits $0 (shl $3 3)) $3 $9)))
+          (if (> b $5) (@step $0 $1 t (w+ $3 1) $4 b $3 $7 $8 $9 (- $10 1) $11) (@step $0 $1 t (w+ $3 (if (== $5 0) (w+ 1 (ushr (w- $3 $4) 7)) 1)) $4 $5 $6 $7 $8 $9 (- $10 1) $11))))))
+; sequences of each block, and where the literals behind its last repeat begin
+type Parts = (* [[I]] [I])
+; the same for block $1: table and parts so far, block, words, end, cost of a literal for each block, shift. Place 0 has none before it and needs no entry, for 0 stands in every empty one.
+fn part((* [I] Parts) I [I] I [I] I)->(* [I] Parts):
+  (let ((a (shl $1 (@LOG))) (e (@min $3 (w+ a (@BLOCK)))) (r (@step $2 e (.0 $0) (@most a 1) a 0 0 1 (@none) $5 (w- e a) (get_or $4 $1 64))))
+    (tup (.0 r) (tup (list_push (.0 (.1 $0)) (.1 r)) (list_push (.1 (.1 $0)) (.2 r)))))
+; blocks for the first $1 bytes of the words $0; $2 what a literal of each costs, in bits * 8; $3 the shift of the hash
+fn parts([I] I [I] I)->Parts:
+  (let ((z (tup (list [I]) (@none))))
+    (if (| (| (< $1 0) (> $1 (w* 8 (list_len $0)))) (| (| (< $3 40) (> $3 58)) (! (@within $2 0 256)))) z
+      (.1 (fold (range 0 (list_len $2)) (tup (@fill (shl 3 (w- 64 $3)) 0 (@none)) z) @part $0 $1 $2 $3))))
+
+; ---- code lengths: package-merge ----
+type Two = (* [I] [I])
+fn starts([I] I)->[I]:(list_push $0 (w+ (get_or $0 (- (list_len $0) 1) 0) $1))
+fn place([I] I [I] [I])->[I] ~ (clamp (- (list_len $0) $1) 0 4294967296):(match (list_get $0 $1) ((_) $3) ((r) (let ((p (get_or $2 r 0))) (@place $0 (+ $1 1) (@replace $2 r (+ p 1)) (@replace $3 p $1)))))
+; the numbers of the keys $0 below $1, the least key first
+fn sort_by([I] I)->[I]:(@place $0 0 (fold (@count $0 0 (@fill $1 0 (@none))) (list I 0) @starts) (@fill (list_len $0) 0 (@none)))
+fn digit(I I I)->I:(band (ushr $0 $1) (w- $2 1))
+; sorts the numbers $1 by their keys in $0, $2 bits of these at a time from bit $3 on; $4 is the greatest key
+fn order([I] [I] I I I)->[I] ~ (clamp (ssub 64 $3) 0 64):
+  (if (| (>= $3 64) (== (ushr $4 $3) 0)) $1 (@order $0 (@pick $1 (@sort_by (map (@pick $0 $1 0 (@none)) @digit $3 (shl 1 $2)) (shl 1 $2)) 0 (@none)) $2 (w+ $3 (@most $2 1)) $4))
+; the numbers of the elements of $0 from $1 on that are not 0
+fn used([I] I [I])->[I] ~ (clamp (ssub (list_len $0) $1) 0 4294967296):(match (list_get $0 $1) ((_) $2) ((x) (@used $0 (w+ $1 1) (if (== x 0) $2 (list_push $2 $1)))))
+; merges weights $0 from $1 on with pairs of $2 from $3 on; marks where a weight went
+fn merge([I] I [I] I [I] [I] I)->Two ~ $6:
+  (let ((a (get_or $0 $1 -1)) (q (get_or $2 (w+ $3 1) -1)) (b (if (< q 0) -1 (w+ (get_or $2 $3 0) q))))
+    (if (| (<= $6 0) (& (< a 0) (< b 0))) (tup $4 $5)
+      (if (| (< b 0) (& (>= a 0) (<= a b))) (@merge $0 (w+ $1 1) $2 $3 (list_push $4 a) (list_push $5 1) (- $6 1))
+        (@merge $0 $1 $2 (w+ $3 2) (list_push $4 b) (list_push $5 0) (- $6 1)))))
+fn level((* [I] [[I]]) I [I])->(* [I] [[I]]):(let ((m (@merge $2 0 (.0 $0) 0 (@none) (@none) (w+ 2 (w* 2 (list_len $2)))))) (tup (.0 m) (list_push (.1 $0) (.1 m))))
+; how many of the first $2 marks are 1
+fn ones([I] I I I)->I ~ (ssub $2 $1):(if (>= $1 $2) $3 (@ones $0 (w+ $1 1) $2 (w+ $3 (get_or $0 $1 0))))
+; every weight among the first `ones` of a level gets a longer code
+fn deeper([I] I [I] I)->[I] ~ $3:(if (<= $3 0) $0 (let ((s (get_or $2 (- $3 1) 0))) (@deeper (@replace $0 s (w+ 1 (get_or $0 s 0))) $1 $2 (- $3 1))))
+fn walk([I] [[I]] I I [I])->[I] ~ $2:
+  (if (<= $2 0) $0 (let ((l (get_or $1 (- $2 1) (@none))) (a (@ones l 0 $3 0))) (@walk (@deeper $0 0 $4 a) $1 (- $2 1) (w* 2 (w- $3 a)) $4)))
+; lengths up to $1 for symbols that occur $0 times, and which ones occur; one that is alone gets a length too
+fn lengths([I] I)->Two:
+  (let ((z (@fill (list_len $0) 0 (@none))) (u (@used $0 0 (@none))) (m (list_len u)))
+    (if (< m 2) (tup (if (== m 1) (@replace z (get_or u 0 0) 1) z) u)
+      (let ((w (@pick $0 u 0 (@none))) (o (@order w (range 0 m) (if (< m 40) 4 9) 0 (fold w 0 @most))) (r (fold (range 0 $1) (tup (@none) (list [I])) @level (@pick w o 0 (@none)))))
+        (tup (@walk z (.1 r) $1 (w* 2 (w- m 1)) (@pick u o 0 (@none))) u))))
+
+; ---- codes: canonical, the lowest bit first ----
+; 16 bits in the other order
+fn flip(I)->I:
+  (let ((a (bor (shl (band $0 0x5555) 1) (band (ushr $0 1) 0x5555))) (b (bor (shl (band a 0x3333) 2) (band (ushr a 2) 0x3333))) (c (bor (shl (band b 0x0f0f) 4) (band (ushr b 4) 0x0f0f))))
+    (bor (shl (band c 255) 8) (ushr c 8)))
+; symbols $1 by the lengths of their codes, then by number
+fn sorted([I] [I])->[I]:(@pick $1 (@sort_by (@pick $0 $1 0 (@none)) 16) 0 (@none))
+; code | length << 16 for each symbol; $3 is the next free place among 2^$2, the highest bit first
+fn assign([I] I [I] I I [I])->[I] ~ (clamp (ssub (list_len $2) $1) 0 4294967296):      ; sorted, next, lengths, longest, place, codes
+  (match (list_get $0 $1) ((_) $5) ((s) (let ((l (get_or $2 s 0))) (@assign $0 (w+ $1 1) $2 $3 (w+ $4 (shl 1 (w- $3 l))) (@replace $5 s (bor (@turn $4 $3) (shl l 16)))))))
+; the code of $1 bits in the order in which they are read
+fn turn(I I)->I:(ushr (@flip $0) (w- 16 $1))
+fn codes(Two I)->[I]:(@assign (@sorted (.0 $0) (.1 $0)) 0 (.0 $0) $1 0 (@fill (list_len (.0 $0)) 0 (@none)))
+fn repeat([I] I I)->[I] ~ $2:(if (<= $2 0) $0 (@repeat (list_push $0 $1) $1 (- $2 1)))
+; places that codes of the length $1 take among 2^$2
+fn takes(I I I)->I:(w+ $0 (shl 1 (w- $2 $1)))
+; what each symbol stands for, as often as its code needs, the highest bit of a code first
+fn spread([I] I [I] I [I] I)->[I]:      ; result, symbol, lengths, longest, meanings, what every bit of a code adds
+  (let ((l (get_or $2 $1 0))) (@repeat $0 (w+ (get_or $4 $1 0) (w* l $5)) (shl 1 (w- $3 l))))
+; table to read codes of at most $1 bits, whose lengths are $0: meaning + length of the code * $3. Empty if there cannot be such codes
+fn table([I] I [I] I)->[I]:
+  (let ((u (@used $0 0 (@none))) (l (@pick $0 u 0 (@none))))
+    (if (| (| (< $1 0) (> $1 15)) (if (@within l 0 (w+ $1 1)) (> (fold l 0 @takes $1) (shl 1 $1)) true)) (@none)
+      (@pick (fold (@sorted $0 u) (@none) @spread $0 $1 $2 $3) (map (range 0 (shl 1 $1)) @turn $1) 0 (@none))))
+
+; ---- writing bits ----
+type W = (* [I] I I)
+fn put_bits(W I I)->W:
+  (let ((a (bor (.1 $0) (shl $1 (.2 $0)))) (n (w+ (.2 $0) $2)))
+    (if (< n 64) (tup (.0 $0) a n) (tup (list_push (.0 $0) a) (ushr (ushr $1 1) (w- 63 (.2 $0))) (w- n 64))))
+fn length_of(W)->I:(w+ (shl (list_len (.0 $0)) 6) (.2 $0))
+; lengths of codes: 4 bits each; 0 is followed by how many more zeros, 15 for 15 and up to 255 more. Which ones are not 0 is known.
+fn put_lengths(W Two I I)->W ~ (clamp (ssub (list_len (.0 $1)) $3) 0 4294967296):      ; out, lengths and the numbers of those that are not 0, next of these, next length
+  (let ((n (list_len (.0 $1))) (s (get_or (.1 $1) $2 n)) (z (@min (w- s $3) 271)) (a (@put_bits $0 0 4)))
+    (if (>= $3 n) $0
+      (if (> z 0) (@put_lengths (if (< z 16) (@put_bits a (w- z 1) 4) (@put_bits (@put_bits a 15 4) (w- z 16) 8)) $1 $2 (w+ $3 z))
+        (@put_lengths (@put_bits $0 (get_or (.0 $1) s 0) 4) $1 (w+ $2 1) (w+ $3 1)))))
+type R = (* I [I])
+fn get_lengths([I] I I [I] I)->R ~ $4:
+  (let ((x (@bits $0 $1)) (l (band x 15)) (r (band (ushr x 4) 15)) (k (if (== r 15) (w+ 16 (band (ushr x 8) 255)) (w+ r 1))))
+    (if (| (<= $4 0) (>= (list_len $3) $2)) (tup $1 $3)
+      (if (> l 0) (@get_lengths $0 (w+ $1 4) $2 (list_push $3 l) (- $4 1)) (@get_lengths $0 (w+ $1 (if (== r 15) 16 8)) $2 (@repeat $3 0 (@min k (w- $2 (list_len $3)))) (- $4 1)))))
+
+; ---- literals: four strands of codes, 8 literals of each by turns ----
+fn code_of([I] I)->I:(get_or $0 (band $1 255) 0)
+; two codes one behind the other, and how long both are
+fn pair_codes(I I)->I:(bor (band $0 65535) (shl (band $1 65535) (ushr $0 16)))
+fn pair_bits(I I)->I:(w+ (ushr $0 16) (ushr $1 16))
+fn four(W I [I])->W:      ; behind $0 the codes $2 of the literals in the low 4 bytes of $1
+  (let ((a (@code_of $2 $1)) (b (@code_of $2 (ushr $1 8))) (c (@code_of $2 (ushr $1 16))) (d (@code_of $2 (ushr $1 24))) (l (@pair_bits a b))) (@put_bits $0 (bor (@pair_codes a b) (shl (@pair_codes c d) l)) (w+ l (@pair_bits c d))))
+fn strand([I] I [I] W I)->W ~ $4:      ; words, place, codes, out, words left
+  (if (<= $4 0) $3 (let ((x (get_or $0 $1 0))) (@strand $0 (w+ $1 4) $2 (@four (@four $3 x $2) (ushr x 32) $2) (- $4 1))))
+; An entry of a table to read with: length of the code in the lowest 8 bits. Shifts use the low 6 bits of their count, so an entry can be one.
+; A literal stands above bit 32. One after the other they come in at the top of a word and move down.
+fn down(I I)->I:(bor (ushr $0 8) (shl (ushr $1 32) 56))
+fn read_literals([I] I I I I [I] I I [I])->[I] ~ $7:      ; words, places of the four strands, table, its mask, words left, out
+  (if (<= $7 0) $8
+    (let ((x (@bits $0 $1)) (a (get_or $5 (band x $6) 0)) (x1 (ushr x a)) (b (get_or $5 (band x1 $6) 0)) (x2 (ushr x1 b)) (c (get_or $5 (band x2 $6) 0)) (d (get_or $5 (band (ushr x2 c) $6) 0))
+          (p (w+ $1 (band (w+ (w+ a b) (w+ c d)) 255))) (y (@bits $0 p)) (e (get_or $5 (band y $6) 0)) (y1 (ushr y e)) (f (get_or $5 (band y1 $6) 0)) (y2 (ushr y1 f)) (g (get_or $5 (band y2 $6) 0)) (h (get_or $5 (band (ushr y2 g) $6) 0)))
+      (@read_literals $0 $2 $3 $4 (w+ p (band (w+ (w+ e f) (w+ g h)) 255)) $5 $6 (- $7 1) (list_push $8 (@down (@down (@down (@down (@down (@down (@down (@down 0 a) b) c) d) e) f) g) h)))))
+
+; ---- sequences: one code for both lengths, one for the distance ----
+fn LB()->[I]:(list I 0 1 2 3 4 5 6 7 8 10 14 22 38 70 198 1222)
+fn LX()->[I]:(list I 0 0 0 0 0 0 0 0 1 2 3 4 5 7 10 18)
+fn RB()->[I]:(list I 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 24 28 32 40 48 64 80 112 176 304 560 1584 9776 75312)
+fn RX()->[I]:(list I 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 2 2 3 3 4 4 5 6 7 8 10 13 16 18)
+; the last class of $1 that begins at or below $0
+fn class(I [I] I I)->I ~ $3:(if (| (<= $3 0) (< $0 (get_or $1 (w+ $2 1) 9223372036854775807))) $2 (@class $0 $1 (w+ $2 1) (- $3 1)))
+; class $1 for all lengths below the next class and below 256
+fn classes([I] I [I])->[I]:(@repeat $0 $1 (w- (@min 256 (get_or $2 (w+ $1 1) 256)) (list_len $0)))
+; class of a length $0: those below 256 stand in $1
+fn class_of(I [I] [I])->I:(if (< $0 256) (get_or $1 $0 0) (@class $0 $2 0 32))
+fn log2(I)->I:
+  (let ((a (if (>= $0 65536) 16 0)) (x (ushr $0 a)) (b (if (>= x 256) 8 0)) (y (ushr x b)) (c (if (>= y 16) 4 0)) (z (ushr y c)) (d (if (>= z 4) 2 0))) (w+ (w+ (w+ a b) (w+ c d)) (ushr (ushr z d) 1)))
+fn distance_symbol(I)->I:(let ((q (ushr $0 2))) (if (== q 0) $0 (w+ (w* 4 (w+ (@log2 q) 1)) (band $0 3))))
+; What symbols for lengths mean: bits of it all << 8, more bits of the literals << 16 and of the repeat << 22, least values << 28 and << 46.
+; That is a part for the class of the literals, $1, and one for the class of the repeat
+fn row([I] I [I])->[I]:(fold $2 $0 @plus (w+ (shl (get_or (@LB) $1 0) 28) (w* 0x10100 (get_or (@LX) $1 0))))
+fn plus([I] I I)->[I]:(list_push $0 (w+ $1 $2))
+fn column(I)->I:(w+ (shl (get_or (@RB) $0 0) 46) (w* 0x400100 (get_or (@RX) $0 0)))
+; what symbol $1 for distances means: more bits << 8 and << 16, least distance << 22
+fn distance_meaning([I] I)->[I]:(let ((k (ushr $1 2)) (low (band $1 3)) (m (w- k 1))) (list_push $0 (if (== k 0) (shl low 22) (bor (bor (shl m 8) (shl m 16)) (shl (w+ low (shl 4 m)) 22)))))
+type Means = (* [I] [I] [I])
+fn means()->Means:(tup (map (range 0 256) @lit) (fold (range 0 16) (@none) @row (map (range 0 32) @column)) (fold (range 0 108) (@none) @distance_meaning))
+fn lit(I)->I:(shl $0 32)
+type Syms = (* [I] [I])
+fn syms([I] I I [I] [I] [I] [I])->Syms ~ (clamp (ssub (list_len $0) $1) 0 4294967296):      ; sequences, next, last distance, classes of both lengths, results
+  (match (list_get $0 $1) ((_) (tup $5 $6)) ((q) (let ((d (ushr q 36))) (@syms $0 (w+ $1 1) d $3 $4
+    (list_push $5 (bor (shl (@class_of (band q 262143) $3 (@LB)) 5) (@class_of (band (ushr q 18) 262143) $4 (@RB)))) (list_push $6 (if (== d $2) 0 (@distance_symbol d)))))))
+; bits of the lengths of every second sequence: code, then what goes beyond the least values
+fn sizes([I] [I] I [I] [I] W)->W ~ (clamp (ssub (list_len $0) $2) 0 4294967296):      ; sequences, symbols, next, codes, what symbols mean, out
+  (match (list_get $0 $2) ((_) $5) ((q)
+    (let ((s (get_or $1 $2 0)) (c (get_or $3 s 0)) (e (get_or $4 s 0)) (l (ushr c 16)))
+      (@sizes $0 $1 (w+ $2 2) $3 $4 (@put_bits $5 (bor (bor (band c 65535) (shl (w- (band q 262143) (band (ushr e 28) 262143)) l)) (shl (w- (band (ushr q 18) 262143) (ushr e 46)) (w+ l (ushr e 16)))) (w+ l (band (ushr e 8) 255)))))))
+fn dists([I] [I] I [I] [I] W)->W ~ (clamp (ssub (list_len $0) $2) 0 4294967296):
+  (match (list_get $0 $2) ((_) $5) ((q)
+    (let ((s (get_or $1 $2 0)) (c (get_or $3 s 0)) (k (band (ushr (get_or $4 s 0) 16) 63)) (l (ushr c 16)))
+      (@dists $0 $1 (w+ $2 2) $3 $4 (@put_bits $5 (bor (band c 65535) (shl (band (ushr q 38) (w- (shl 1 k) 1)) l)) (w+ l k))))))
+; the low $1 bits of $0
+fn low(I I)->I:(w- $0 (shl (ushr $0 $1) $1))
+; $8 sequences, whose lengths and distances come from two strands each by turns
+fn read_sequences([I] I I I I [I] [I] I I I [I])->[I] ~ $8:      ; words, places of the strands, table of lengths, of distances, their mask, how many, last distance, out
+  (if (<= $8 0) $10
+    (let ((x (@bits $0 $1)) (e (get_or $5 (band x $7) 0)) (x1 (ushr x e)) (i (ushr e 16)) (y (@bits $0 $3)) (f (get_or $6 (band y $7) 0)) (b (w+ (ushr f 22) (shl (@low (ushr y f) (ushr f 16)) 2))) (d (if (== b 0) $9 b)))
+      (@read_sequences $0 $2 (w+ $1 (band (ushr e 8) 255)) $4 (w+ $3 (band (ushr f 8) 255)) $5 $6 $7 (- $8 1) d (list_push $10 (w+ (w+ (ushr e 28) (@low x1 i)) (w+ (shl (@low (ushr x1 i) (ushr e 22)) 18) (shl d 36)))))))
+; $2 more bytes that repeat what stands $1 before the end
+fn again(Bytes I I)->Bytes ~ $2:
+  (if (<= $2 0) $0 (let ((n (bytes_len $0)) (k (if (< $1 $2) $1 $2))) (if (<= k 0) $0 (@again (@join $0 (@slice $0 (w- n $1) (w+ (w- n $1) k))) $1 (- $2 k)))))
+; does what the sequences say, then puts the literals that are left; stops at a sequence that cannot be right
+fn copies([I] I Bytes I Bytes I)->Bytes ~ (clamp (ssub (list_len $0) $1) 0 4294967296):      ; sequences, next, literals, next, out, its greatest length
+  (let ((n (bytes_len $4)) (m (bytes_len $2)))
+    (if (| (| (< $1 0) (> $1 (list_len $0))) (| (| (< $3 0) (> $3 m)) (| (< $5 n) (> $5 268435456)))) $4
+      (match (list_get $0 $1) ((_) (@join $4 (@slice $2 $3 (w+ $3 (@min (w- m $3) (w- $5 n))))))
+        ((q) (let ((l (band q 262143)) (r (band (ushr q 18) 262143)) (d (ushr q 36)) (o (w+ n l)))
+          (if (| (| (> (w+ $3 l) m) (> (w+ o r) $5)) (| (== d 0) (> d o))) $4 (@copies $0 (w+ $1 1) $2 (w+ $3 l) (@again (@join $4 (@slice $2 $3 (w+ $3 l))) d r) $5)))))))
+; all of a block: words, places of its strands, lengths of the codes of literals, lengths, distances, what symbols mean, how many literals, sequences, out, its greatest length
+fn unpack([I] [I] [I] [I] [I] Means I I Bytes I)->Bytes:
+  (let ((ll (@longest $6)) (tl (@longest $7)))
+    (@copies (@read_sequences $0 (get_or $1 4 0) (get_or $1 5 0) (get_or $1 6 0) (get_or $1 7 0) (@table $3 tl (.1 $5) 257) (@table $4 tl (.2 $5) 257) (w- (shl 1 tl) 1) $7 1 (@none)) 0
+      (@slice (@add_words b"" (@read_literals $0 (get_or $1 0 0) (get_or $1 1 0) (get_or $1 2 0) (get_or $1 3 0) (@table $2 ll (.0 $5) 1) (w- (shl 1 ll) 1) (ushr (w+ $6 7) 3) (@none)) 0) 0 $6) 0 $8 $9))
+
+; ---- blocks ----
+fn LOG()->I:18
+fn BLOCK()->I:(shl 1 (@LOG))
+; longest code for $0 symbols: no longer than pays for the table to read it with. 9 bits are enough for every set of symbols
+fn longest(I)->I:(let ((k (@log2 $0))) (@min (w+ k 1) (clamp (w- k 1) 9 11)))
+; the 8 bytes of $1
+fn eight([I] I)->[I]:
+  (let ((a (list_push (list_push $0 (band $1 255)) (band (ushr $1 8) 255))) (b (list_push (list_push a (band (ushr $1 16) 255)) (band (ushr $1 24) 255))) (c (list_push (list_push b (band (ushr $1 32) 255)) (band (ushr $1 40) 255)))) (list_push (list_push c (band (ushr $1 48) 255)) (ushr $1 56)))
+; counts the bytes of $3 words, every $2-th from $1 on
+fn count_bytes([I] I I I [I])->[I] ~ $3:(if (<= $3 0) $4 (@count_bytes $0 (w+ $1 $2) $2 (- $3 1) (@count (@eight (@none) (get_or $0 $1 0)) 0 $4)))
+fn gather(Bytes [I] I I Bytes)->Bytes ~ (clamp (ssub (list_len $1) $2) 0 4294967296):(match (list_get $1 $2) ((_) $4) ((q) (let ((l (band q 262143))) (@gather $0 $1 (w+ $2 1) (w+ $3 (w+ l (band (ushr q 18) 262143))) (if (== l 0) $4 (@join $4 (@slice $0 $3 (w+ $3 l))))))))
+fn strands((* W [I]) I [I] [I] I)->(* W [I]):(let ((w (@strand $2 $1 $3 (.0 $0) (ushr (w+ (w- $4 $1) 3) 2)))) (tup w (list_push (.1 $0) (@length_of w))))
+fn fields(W I I)->W:(@put_bits $0 $1 $2)
+fn most(I I)->I:(if (> $0 $1) $0 $1)
+fn minus([I] I [I])->[I]:(list_push $0 (w- (get_or $2 (w+ $1 1) 0) (get_or $2 $1 0)))
+; a block: 1 bit kind, 5 bits width of the numbers, literals, sequences, bits of the eight strands; lengths of codes; strands
+fn write_block(Bytes [I] I I I Means)->[I]:      ; all input, sequences, first byte, place of the last literals, end
+  (let ((lt (@join (@gather $0 $1 0 $2 b"") (@slice $0 $3 $4))) (nl (bytes_len lt)) (ns (list_len $1)) (kw (ushr (w+ nl 7) 3)) (lw (@words lt 0 kw (@none))) (ll (@longest nl)) (ln (@lengths (@count_bytes lw 0 1 kw (@fill 256 0 (@none))) ll)) (lc (@codes ln ll))
+        (sy (@syms $1 0 1 (fold (range 0 32) (@none) @classes (@LB)) (fold (range 0 32) (@none) @classes (@RB)) (@none) (@none))) (tl (@longest ns)) (tn (@lengths (@count (.0 sy) 0 (@fill 512 0 (@none))) tl)) (dn (@lengths (@count (.1 sy) 0 (@fill 108 0 (@none))) tl))
+        (a (fold (range 0 4) (tup (tup (@none) 0 0) (list I 0)) @strands lw lc kw)) (tc (@codes tn tl)) (dc (@codes dn tl)) (b (@sizes $1 (.0 sy) 0 tc (.1 $5) (.0 a))) (b1 (@sizes $1 (.0 sy) 1 tc (.1 $5) b)) (c1 (@dists $1 (.1 sy) 0 dc (.2 $5) b1)) (c (@dists $1 (.1 sy) 1 dc (.2 $5) c1))
+        (n (fold (range 0 8) (list I nl ns) @minus (list_push (list_push (list_push (list_push (.1 a) (@length_of b)) (@length_of b1)) (@length_of c1)) (@length_of c)))) (w (w+ 1 (@log2 (fold n 1 @most))))
+        (h (@put_lengths (@put_lengths (@put_lengths (fold n (@put_bits (tup (@none) 0 0) (bor 1 (shl w 1)) 6) @fields w) ln 0 0) tn 0 0) dn 0 0)) (e (fold (.0 c) h @fields 64)) (f (if (== (.2 c) 0) e (@put_bits e (.1 c) (.2 c)))))
+    (if (== (.2 f) 0) (.0 f) (list_push (.0 f) (.1 f))))
+; what a literal of the bytes from $1 to $2 costs, in bits * 8: from every eighth word of a long block, from all of a short one; a guess for less than 256 bytes
+fn price([I] I I)->I:
+  (let ((n (w- $2 $1)) (g (if (> n 32768) 8 1)) (k (ushr n (if (> n 32768) 6 3))) (t (w* 8 k))) (if (< n 256) 48 (@most 8 (sdiv_or (fold (@count_bytes $0 (ushr $1 3) g k (@fill 256 0 (@none))) 0 @weigh (@log2_of_8ths t)) t 64))))
+; logarithm of $0 to the base 2, * 8, straight between powers of 2
+fn log2_of_8ths(I)->I:(let ((a (@log2 $0))) (w+ (w* 8 (w- a 1)) (ushr (shl $0 3) a)))
+fn weigh(I I I)->I:(w+ $0 (w* $1 (w- $2 (@log2_of_8ths $1))))
+; what a literal costs in block $1 of the first $3 bytes of the words $2
+fn prices([I] I [I] I)->[I]:(let ((a (shl $1 (@LOG)))) (list_push $0 (@price $2 a (@most a (@min $3 (w+ a (@BLOCK)))))))
+fn write_blocks(Bytes Parts I Bytes I Means)->Bytes ~ $4:      ; input, its sequences, block, out, blocks left
+  (let ((n (bytes_len $0)) (a (shl $2 (@LOG))) (e (@min n (w+ a (@BLOCK)))) (raw (w+ 8 (band (w+ (w- e a) 7) -8))))
+    (if (| (<= $4 0) (>= a n)) $3
+      (let ((c (@write_block $0 (get_or (.0 $1) $2 (@none)) a (get_or (.1 $1) $2 a) e $5)))
+        (@write_blocks $0 $1 (w+ $2 1) (if (< (w* 8 (list_len c)) raw) (@add_words $3 c 0) (@add_words (@join $3 (@p64 0)) (@words $0 a (ushr (w+ (w- e a) 7) 3) (@none)) 0)) (- $4 1) $5))))
+; four lanes over the words of a text, two words for each at a time
+fn mix(I I)->I:(let ((h (w* (bxor $0 $1) -7046029254386353131))) (bxor h (ushr h 29)))
+fn pair([I] I)->I:(w+ (get_or $0 $1 0) (w* (get_or $0 (w+ $1 4) 0) -4417276706812531889))
+fn lanes([I] I I I I I I)->I ~ $2:      ; words, next, rounds, lanes
+  (if (<= $2 0) (@mix (@mix (@mix $3 $4) $5) $6)
+    (@lanes $0 (w+ $1 8) (- $2 1) (@mix $3 (@pair $0 $1)) (@mix $4 (@pair $0 (w+ $1 1))) (@mix $5 (@pair $0 (w+ $1 2))) (@mix $6 (@pair $0 (w+ $1 3)))))
+fn check(Bytes)->I:(let ((n (bytes_len $0)) (k (ushr n 3))) (@mix (@lanes (@words $0 0 k (@none)) 0 (ushr (w+ k 7) 3) n 1 2 3) (@u64 $0 (shl k 3))))
+fn MAGIC()->I:0x315a4642
+fn compress(Bytes)->Bytes:
+  (let ((n (bytes_len $0)) (k (ushr n 3)) (w (@words $0 0 k (@none))) (m (ushr (w+ n (w- (@BLOCK) 1)) (@LOG))) (p (@parts w (shl k 3) (fold (range 0 m) (@none) @prices w (shl k 3)) (w- 64 (clamp (@log2 (w+ n 1)) 6 16)))))
+    (@write_blocks $0 p 0 (@join (@p64 (bor (@MAGIC) (shl n 32))) (@p64 (@check $0))) m (@means)))
+fn ends([I] I [I])->[I]:(list_push $0 (w+ (get_or $0 $1 0) (get_or $2 (w+ $1 2) 0)))
+fn field([I] I [I] I I)->[I]:(list_push $0 (band (@bits $2 (w+ $3 (w* $1 $4))) (w- (shl 1 $4) 1)))
+fn read_block([I] I Bytes I Means)->(* I Bytes):      ; words, place of a coded block, out, its length after the block -> words up to its end, out
+  (let ((p0 (shl $1 6)) (w (band (ushr (@bits $0 p0) 1) 31)) (n (fold (range 0 10) (@none) @field $0 (w+ p0 6) w)) (nl (@min (get_or n 0 0) (@BLOCK))) (ns (@min (get_or n 1 0) (@BLOCK)))
+        (ln (@get_lengths $0 (w+ (w+ p0 6) (w* 10 w)) 256 (@none) 256)) (tn (@get_lengths $0 (.0 ln) 512 (@none) 512)) (dn (@get_lengths $0 (.0 tn) 108 (@none) 108)) (at (fold (range 0 8) (list I (.0 dn)) @ends n)))
+    (tup (ushr (w+ (get_or at 8 0) 63) 6) (@unpack $0 at (.1 ln) (.1 tn) (.1 dn) $4 nl ns $2 $3)))
+fn read_blocks([I] Bytes I Bytes I I Means)->Bytes ~ $5:      ; words, input, place, out, its length in the end, blocks left; stops at a block that gives less than it should
+  (let ((n (bytes_len $3)) (e (@min $4 (w+ n (@BLOCK)))) (l (w- e n)) (b (w* 8 (w+ $2 1))))
+    (if (| (<= $5 0) (<= l 0)) $3
+      (let ((r (if (== (band (get_or $0 $2 0) 1) 1) (@read_block $0 $2 $3 e $6) (tup (w+ $2 (w+ 1 (ushr (w+ l 7) 3))) (@join $3 (@slice $1 b (w+ b l)))))))
+        (if (< (bytes_len (.1 r)) e) (.1 r) (@read_blocks $0 $1 (.0 r) (.1 r) $4 (- $5 1) $6)))))
+fn decompress(Bytes)->(+ S Bytes):
+  (let ((h (@u64 $0 0)) (n (ushr h 32)))
+    (if (| (!= (band h 0xffffffff) (@MAGIC)) (> n 268435456)) (err "E_FORMAT: not made by compress")
+      (let ((o (@read_blocks (@words $0 0 (ushr (w+ (bytes_len $0) 7) 3) (@none)) $0 2 (@room (w+ n 160)) n (w+ 1 (ushr n (@LOG))) (@means))))
+        (if (if (== (bytes_len o) n) (== (@check o) (@u64 $0 8)) false) (ok o) (err "E_DAMAGED: the contents do not match their check value")))))
+
+; ---- tests ----
+fn unpacked(Bytes)->Bytes:(match (@decompress $0) ((_) b"ff") ((v) v))
+fn failure(Bytes)->S:(match (@decompress $0) ((e) e) ((_) "none"))
+fn saying()->Bytes:(str_to_bytes "to be or not to be, to be or not to be, to be or not")
+fn packed_saying()->Bytes:b"42465a3134000000236265c49ba867b6cb14fa5230861802ff20a0055f5210044703410003bf073f14f0bd01ef0c181001ffd4f8c79c9bfa7453000e07000000"
+test packs_a_text:(do (assert (== (@compress (@saying)) (@packed_saying))) (assert (== (bytes_len (@packed_saying)) 64)))
+test unpacks_a_text:(assert (== (@unpacked (@packed_saying)) (@saying)))
+test keeps_nothing:(assert (== (@unpacked (@compress b"")) b""))
+test keeps_bytes_that_do_not_shrink:(assert (== (@unpacked (@compress b"00ff10")) b"00ff10"))
+test finds_a_changed_bit:(assert (== (@failure (@join (@slice (@packed_saying) 0 60) b"01000000")) "E_DAMAGED: the contents do not match their check value"))
+test finds_a_missing_end:(assert (== (@failure (@slice (@packed_saying) 0 40)) "E_DAMAGED: the contents do not match their check value"))
+test refuses_other_data:(do (assert (== (@failure (@saying)) "E_FORMAT: not made by compress")) (assert (== (@failure b"") "E_FORMAT: not made by compress")))
+test codes_of_frequent_symbols_are_short:(do
+  (assert (== (.0 (@lengths (list I 1 1 2 0 4) 3)) (list I 3 3 2 0 1)))
+  (assert (== (.0 (@lengths (list I 1 1 2 0 4) 2)) (list I 2 2 2 0 2)))
+  (assert (== (.0 (@lengths (list I 0 9 0) 3)) (list I 0 1 0))))

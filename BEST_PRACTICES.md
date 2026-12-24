@@ -1,6 +1,6 @@
 # Native BAIFAI best practices
 
-These practices come from building and validating the 1,007-program native collection. They describe how to use today's BAIFAI well. A practice is not a language-change proposal; proposals are tracked separately and remain unsigned until the normal evolution process accepts them.
+These practices come from building and validating the 1,008-program native collection. They describe how to use today's BAIFAI well. A practice is not a language-change proposal; proposals are tracked separately and remain unsigned until the normal evolution process accepts them.
 
 ## 1. Start with the contract, not another language's implementation
 
@@ -140,7 +140,7 @@ The final collection has three total-gate outcomes:
 | Outcome | Meaning | Count |
 |---|---|---:|
 | `passed` | Strict total gate proves the module | 896 |
-| `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 92 |
+| `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 93 |
 | `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 19 |
 
 Aim for `proven`, but never relabel a tested-only program as total. Conversely, a proof of absence of traps is not a proof that the function computes its intended mathematical result; keep semantic tests either way.
@@ -168,9 +168,9 @@ The dynamic-bit-field work produced `core.dynamic_bit_fields`: a proposal for ch
 
 ## Evidence
 
-- `catalog.json`: all 1,007 descriptions, paths, source hashes and optimization notes.
+- `catalog.json`: all 1,008 descriptions, paths, source hashes and optimization notes.
 - `verified.json`: independent library-checker results and total-gate labels.
-- `validation/run-005/`: final guest compilation and VM test attempts.
+- `validation/run-007/`: final guest compilation and VM test attempts.
 - `validation/run-001/` through `run-004/`: retained historical failures.
 - `report.json`: per-program artifact and identity cross-checks, category counts, timings and historical summaries.
 - `../evolution/code_library_feedback.json`: complete note-to-practice and note-to-proposal routing.

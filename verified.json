@@ -2,15 +2,15 @@
  "library": "BAIFAI code library",
  "license": "MIT",
  "compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
- "host_sha256": "d98e8c60e4abf78deb06aa2fa96657fcf6b2a93070c8b8491296b18a94a746ac",
+ "host_sha256": "9fc07af8fe866d68c202e747712e5964860d5a7792dc5aaa3792641d1e541911",
  "toolchain": {
   "repository": "https://github.com/tommac/baifai",
-  "revision": "2ac8c319ec3a4e43ff47dc49bfbb23c70aaccb0e",
+  "revision": "55b85e2a31c462c2ec1fa205446f4d4e48a32363",
   "dirty": true
  },
  "counts": {
-  "checked": 1007,
-  "verified": 1007,
+  "checked": 1008,
+  "verified": 1008,
   "proven": 896,
   "rejected": 0
  },
@@ -22170,6 +22170,41 @@
    "effects": [],
    "tier": "proven",
    "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "16_codecs/1008_lz_huffman_codec.bfc",
+   "category": "16_codecs",
+   "name": "lz_huffman_codec",
+   "format": "bf2",
+   "description": "Compress any bytes without loss and get them back: repeats become (literals, length, distance), and Huffman codes of at most 11 bits store both.",
+   "notes": [
+    "The packed form, in 64-bit words, the lowest byte first: \"BFZ1\" and the length | a check value over the contents | blocks for 2^18 bytes each.",
+    "A block of its own bytes is a word of 0 and the bytes. A coded one: bit 1; 5 bits width w; ten numbers of w bits (literals, sequences, bits of the eight",
+    "strands); lengths of the codes of 256 literals, 512 pairs of length classes and 108 distances; four strands of literals, two of lengths, two of distances.",
+    "Several strands, because a reader can follow them at the same time. A distance may reach back over all that came before; code 0 means the last one again.",
+    "decompress gives an error unless the contents match their check value, which finds damage but is no protection against forgery. A text and its packed",
+    "form must both be smaller than 256 MiB, the most that a value of BAIFAI holds.",
+    "\"words\", \"add_words\", \"count\", \"pick\", \"place\", \"fill\", \"room\" and their helpers look as BAIFAI's native runtime knows them, which has faster ones for these."
+   ],
+   "source_sha256": "eab20aa9181412acae79eadf3d79cedafb7b11408a5ca03c37664bf9eae01ab7",
+   "source_bytes": 31183,
+   "program_id": "c1e0704c85a94d8bf409ff5f2da504b7fd377da498895f38d0993b4007b8fdd6",
+   "bf_bytes": 49876,
+   "functions": 147,
+   "tests": [
+    "codes_of_frequent_symbols_are_short",
+    "finds_a_changed_bit",
+    "finds_a_missing_end",
+    "keeps_bytes_that_do_not_shrink",
+    "keeps_nothing",
+    "packs_a_text",
+    "refuses_other_data",
+    "unpacks_a_text"
+   ],
+   "effects": [],
+   "tier": "tested",
+   "total_gate": "E_COUNTEREXAMPLE",
    "license": "MIT"
   }
  ],

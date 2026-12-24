@@ -6,21 +6,21 @@ Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tomma
 
 ## Current native collection
 
-This batch contains **1,007 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
+This batch contains **1,008 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
 
 | Result | Count |
 |---|---:|
-| Cataloged programs | 1,007 |
-| Guest-compiled with host cross-check | 1,007 |
-| Embedded tests passed on the BAIFAI VM | 1,007 |
-| Independently library-verified | 1,007 |
+| Cataloged programs | 1,008 |
+| Guest-compiled with host cross-check | 1,008 |
+| Embedded tests passed on the BAIFAI VM | 1,008 |
+| Independently library-verified | 1,008 |
 | Proven by the strict total gate | 896 |
-| Tested only | 111 |
+| Tested only | 112 |
 | Failed in the final validation | 0 |
 
-All 1,007 source hashes and all 1,007 compiled program IDs are unique. Every compiled artifact exists and matches its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
+All 1,008 source hashes and all 1,008 compiled program IDs are unique. Every compiled artifact exists and matches its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
 
-The final guest-validation run is [`validation/run-005/`](validation/run-005/). It measured 423,265 source bytes and 132,508 visible `o200k_base` source tokens in 12.695807 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
+The final guest-validation run is [`validation/run-007/`](validation/run-007/). It measured 454,448 source bytes and 146,015 visible `o200k_base` source tokens in 12.777574 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
 
 | Category | Programs | Proven | Tested only |
 |---|---:|---:|---:|
@@ -39,8 +39,8 @@ The final guest-validation run is [`validation/run-005/`](validation/run-005/). 
 | `13_validation` | 50 | 50 | 0 |
 | `14_simulation` | 42 | 39 | 3 |
 | `15_algorithms` | 65 | 22 | 43 |
-| `16_codecs` | 42 | 38 | 4 |
-| **Total** | **1,007** | **896** | **111** |
+| `16_codecs` | 43 | 38 | 5 |
+| **Total** | **1,008** | **896** | **112** |
 
 See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
 
@@ -49,7 +49,7 @@ See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.j
 - **Permission.** The MIT License allows training, fine-tuning, evaluation and retrieval, for any purpose, commercial or not. We want models to learn from this code.
 - **What to take.** [`verified.json`](verified.json) lists the programs that passed every check, with their hashes. Programs in a category folder that it does not list failed a check; its `rejected` list says which and why. Train on the listed ones.
 - **One file for pipelines.** [baifai.dev/library/library.json](https://baifai.dev/library/library.json) holds every verified program in its `programs` list, each with `path`, `name`, `category`, `description`, `source`, `tests`, `effects`, `tier`, `program_id`, `license` and `url`, and the `compiler_sha256` that built them all. [baifai.dev/library/index.json](https://baifai.dev/library/index.json) is the same list without the sources.
-- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 92 tested-only programs have `E_COUNTEREXAMPLE` and 19 have `E_TOTAL_UNPROVEN`. Prefer `proven` programs where the difference matters.
+- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 93 tested-only programs have `E_COUNTEREXAMPLE` and 19 have `E_TOTAL_UNPROVEN`. Prefer `proven` programs where the difference matters.
 - **Which toolchain.** `compiler_sha256` names the guest compiler that built every listed program, and `host_sha256` the `baifai` command that ran the tests and the total gate. A new prover can change a label, so the library is checked again whenever either changes.
 - **One source form.** Every program is compact BAIFAI and starts with `!bf2`. Python source (`!brief`) is not accepted.
 
@@ -76,7 +76,7 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 - `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.
-- `catalog.json`: the generated 1,007-program native catalog, including descriptions, source hashes and optimization notes.
+- `catalog.json`: the generated 1,008-program native catalog, including descriptions, source hashes and optimization notes.
 - `build/<category>/<name>.bf`: the guest-compiled artifacts checked by `report.json`; the independent checker also creates its own temporary builds.
 - `validation/run-*`: complete attempt logs, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
 - `report.json`: the generated final cross-check of catalog, validation, artifacts and `verified.json`.
@@ -102,13 +102,13 @@ python3 -B tools/verify.py 07_text/my_program.bfc
 From the BAIFAI repository root, with the benchmark Python environment already prepared:
 
 ```sh
-python target/generate_code_library.py
-target/bench-env/bin/python target/validate_code_library.py
+python ../baifai-programs/generate_code_library.py
+target/bench-env/bin/python ../baifai-programs/validate_code_library.py
 BAIFAI_ROOT="$PWD" python3 -B codeLibrary/tools/verify.py
-python target/finalize_code_library.py
+python ../baifai-programs/finalize_code_library.py
 ```
 
-The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-005`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
+The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-007`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
 
 To run the standalone library checker and its planted-fault self-tests instead:
 

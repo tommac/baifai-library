@@ -1,7 +1,7 @@
 {
   "language": "BAIFAI",
   "source_format": "!bf2 compact",
-  "program_count": 1007,
+  "program_count": 1008,
   "programs": [
     {
       "id": 1,
@@ -10072,6 +10072,16 @@
       "optimization": "Construct quote delimiters from byte values to avoid ambiguous nested source escaping; preserve the field as native text.",
       "source_sha256": "74e9b84015b38df1a07d2f164d05fbe825be217d2bfa71b7cf0a055195a3a176",
       "source_bytes": 541
+    },
+    {
+      "id": 1008,
+      "name": "lz_huffman_codec",
+      "description": "Compress any bytes without loss and get them back: repeats become (literals, length, distance), and Huffman codes of at most 11 bits store both.",
+      "category": "16_codecs",
+      "path": "16_codecs/1008_lz_huffman_codec.bfc",
+      "optimization": "Keep the implementation pure, total, and explicit about boundary behavior.",
+      "source_sha256": "eab20aa9181412acae79eadf3d79cedafb7b11408a5ca03c37664bf9eae01ab7",
+      "source_bytes": 31183
     }
   ]
 }

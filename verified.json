@@ -2,7 +2,7 @@
  "library": "BAIFAI code library",
  "license": "MIT",
  "compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
- "host_sha256": "0f0717e94ca373dec3b90242ccbc47104c580cf379040ebc0a8bd9408b122603",
+ "host_sha256": "7ff761cb155c17a9a6b624ff146b429f706dd828df6cf9dd625718962b6fe538",
  "toolchain": {
   "repository": "https://github.com/tommac/baifai",
   "revision": "5931c92dfc6277894243a94896b2a0f26cc25b2d",
@@ -22185,11 +22185,11 @@
     "lengths, strands: four of literals, two of lengths, two of distances. The check finds damage, not forgery. Up to 2^28 bytes.",
     "BAIFAI's native runtime has faster equals of functions here (toolchain/native_lz.bfc), matched by content: change both."
    ],
-   "source_sha256": "780cc6b7d75f733932fbcdfaf1e7d2e15c572c2c6994b6a04536b6b26f48b77e",
-   "source_bytes": 32746,
-   "program_id": "3da2435a7e7d1870bf74334b6cfd8906913d192403f681374c06ee762522147e",
-   "bf_bytes": 68429,
-   "functions": 207,
+   "source_sha256": "19c7a9c46c7eef6433923ae4017752e3d3c19721ec91904d65442f37562c44a6",
+   "source_bytes": 32649,
+   "program_id": "5789b483f6dacf9841fe52315eaf800e39e943e3ba625931f72beaaf40f915cb",
+   "bf_bytes": 68536,
+   "functions": 209,
    "tests": [
     "adds_ten_bytes_at_most",
     "finds_a_changed_bit",

@@ -1,0 +1,16 @@
+!bf2 p1020_http_redirect_location
+; Render a Location header only when its value contains no ASCII control bytes.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(B I Bytes)->B:(let ((b (@at $2 $1))) (& $0 (& (>= b 32) (!= b 127))))
+fn http_redirect_location(S)->R<S,S>:
+  (let ((b (str_to_bytes $0)))
+    (if (fold (range 0 (bytes_len b)) true @step b)
+      (ok (str_concat "Location: " $0))
+      (err "invalid redirect location")))
+test locations:(do
+  (assert (== (@http_redirect_location "/next") (ok R<S,S> "Location: /next")))
+  (assert (== (@http_redirect_location "/café") (ok R<S,S> "Location: /café")))
+  (assert (== (@http_redirect_location "") (ok R<S,S> "Location: ")))
+  (assert (== (@http_redirect_location "/bad\r\nX-Evil: 1") (err R<S,S> "invalid redirect location")))
+  (assert (== (@http_redirect_location "/tab\t") (err R<S,S> "invalid redirect location"))))

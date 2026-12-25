@@ -1,0 +1,128 @@
+{
+  "prover_commit": "e9a392d",
+  "guest_compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
+  "candidate_programs": 11,
+  "program_level_verification_attempts": 13,
+  "tested_to_proven": 9,
+  "restored_tested_only": 2,
+  "accepted": [
+    {
+      "path": "02_number_theory/0074_count_digits.bfc",
+      "source_sha256": "7b93ebbfadb735b5deac49c737ad793ee2f5081140a09254e318d13ed5175b90",
+      "source_bytes": 461,
+      "visible_source_tokens": 157,
+      "verification": "proven"
+    },
+    {
+      "path": "02_number_theory/0083_power_fast_exponentiation.bfc",
+      "source_sha256": "9dd36b69df5e76b0e54ac08d608be2cc083697a5a16f57621d696622cb448a8f",
+      "source_bytes": 593,
+      "visible_source_tokens": 205,
+      "verification": "proven"
+    },
+    {
+      "path": "06_collections/0470_list_binary_search.bfc",
+      "source_sha256": "88907b4caf2128a6ac8efb82788de02c3e4ed192de9af413b19c0deaa8fa0a67",
+      "source_bytes": 702,
+      "visible_source_tokens": 279,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0909_binary_search_first.bfc",
+      "source_sha256": "9848b7acd54f97353e04679f03b26db79f4c7978b70e598054c0302a0f514495",
+      "source_bytes": 603,
+      "visible_source_tokens": 236,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0910_binary_search_last.bfc",
+      "source_sha256": "05affcf11998a8d5c3d1deb879827db42530b0b034ae444d3f67d6b22e5ae1ef",
+      "source_bytes": 722,
+      "visible_source_tokens": 287,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0911_lower_bound.bfc",
+      "source_sha256": "901156ab044d3ad0836162d3417b31457d546c5a5fd9f39f5a7c6853ec8b63c5",
+      "source_bytes": 526,
+      "visible_source_tokens": 202,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0912_upper_bound.bfc",
+      "source_sha256": "651d41aebe215f21ddb0673a8e9feb794174a94059e100f422dce0cecbaae079",
+      "source_bytes": 526,
+      "visible_source_tokens": 202,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0939_lis_lower_bound_length.bfc",
+      "source_sha256": "e2da556fe6c90af6093fd433d631239ca513ae9a19d6f7f1cd956e174773cfad",
+      "source_bytes": 741,
+      "visible_source_tokens": 285,
+      "verification": "proven"
+    },
+    {
+      "path": "15_algorithms/0965_newton_cube_root.bfc",
+      "source_sha256": "d34b7c67c8f6a948c4966d4ee0007a4827ebb05b9b5253caf118a5b783441035",
+      "source_bytes": 617,
+      "visible_source_tokens": 243,
+      "verification": "proven"
+    }
+  ],
+  "restored": [
+    {
+      "path": "07_text/0545_string_repeat.bfc",
+      "rejected_attempt": "rejected/0545_string_repeat-uncapped.bfc",
+      "diagnostic": "E_TIMEOUT",
+      "restoration": "byte-identical to original/0545_string_repeat.bfc"
+    },
+    {
+      "path": "15_algorithms/0932_fibonacci_matrix_power.bfc",
+      "rejected_attempt": "rejected/0932_fibonacci_matrix_power-uncapped.bfc",
+      "diagnostic": "E_TOTAL_UNPROVEN",
+      "restoration": "byte-identical to original/0932_fibonacci_matrix_power.bfc"
+    }
+  ],
+  "superseded_rejections": [
+    {
+      "path": "rejected/0074_count_digits-raw-counter.bfc",
+      "diagnostic": "E_COUNTEREXAMPLE",
+      "resolution": "Used sadd for the digit counter; the final source passed the total gate."
+    },
+    {
+      "path": "rejected/0965_newton_cube_root-min-bound.bfc",
+      "diagnostic": "E_COMPACT_SYNTAX at line 6, column 55: unknown operator or expression head 'min'",
+      "resolution": "Used clamp only for the wrapper's mathematically safe search upper bound; the uncapped interval measure and final source passed the total gate."
+    }
+  ],
+  "verification_runs": [
+    "Initial ten-file run: 10 of 10 compiled and passed tests; 7 proven, with E_COUNTEREXAMPLE for count_digits, E_TIMEOUT for string_repeat and E_TOTAL_UNPROVEN for fibonacci_matrix_power.",
+    "count_digits follow-up: 1 of 1 verified and proven.",
+    "newton_cube_root min-bound attempt: rejected during guest compilation with E_COMPACT_SYNTAX.",
+    "newton_cube_root clamp-bound follow-up: 1 of 1 verified and proven."
+  ],
+  "token_measurements": {
+    "file": "token-measurements.json",
+    "tokenizer": "o200k_base",
+    "accepted_original_visible_source_tokens": 2080,
+    "accepted_final_visible_source_tokens": 2096,
+    "accepted_delta_visible_source_tokens": 16,
+    "rejected_visible_source_tokens": 759,
+    "provider_tokens": null,
+    "scope": "Visible source tokens, not complete attempt totals."
+  },
+  "catalog": "Updated only the nine accepted rows' source_sha256 and source_bytes fields.",
+  "unchanged_by_this_task": [
+    "verified.json",
+    "toolchain.json",
+    "baifai main checkout"
+  ],
+  "evolution_feedback": {
+    "proposal_id": "tool.measure_conversion_report",
+    "observation": "A file-level E_COUNTEREXAMPLE did not distinguish the raw digit-counter increment from the newly uncapped division measure; the timeout and unproven results likewise required manual interpretation during conversion.",
+    "proposal": "Extend the verifier's machine-readable result with per-function measure status and the distinct failing arithmetic operation, callee or work limit, without treating a refused function as proven.",
+    "acceptance_test": "The retained raw-counter source must name its increment rather than blame the division measure; the saturating-counter control and all nine accepted sources must pass; string_repeat must retain its timeout and fibonacci_matrix_power its unproven status; no refused function may be promoted.",
+    "implementation_status": "Proposed in library evidence, unsigned; signed population unchanged"
+  }
+}

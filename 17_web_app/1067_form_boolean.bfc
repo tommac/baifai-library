@@ -1,0 +1,21 @@
+!bf2 p1067_form_boolean
+; Parse eight canonical form boolean spellings and reject every other byte-exact input.
+; SPDX-License-Identifier: MIT
+fn form_boolean(S)->R<S,B>:
+  (case $0
+    (("true" "1" "yes" "on") (ok true))
+    (("false" "0" "no" "off") (ok false))
+    (_ (err "form value is not a boolean")))
+test booleans:(do
+  (assert (== (@form_boolean "true") (ok R<S,B> true)))
+  (assert (== (@form_boolean "1") (ok R<S,B> true)))
+  (assert (== (@form_boolean "yes") (ok R<S,B> true)))
+  (assert (== (@form_boolean "on") (ok R<S,B> true)))
+  (assert (== (@form_boolean "false") (ok R<S,B> false)))
+  (assert (== (@form_boolean "0") (ok R<S,B> false)))
+  (assert (== (@form_boolean "no") (ok R<S,B> false)))
+  (assert (== (@form_boolean "off") (ok R<S,B> false)))
+  (assert (== (@form_boolean "TRUE") (err R<S,B> "form value is not a boolean")))
+  (assert (== (@form_boolean " true") (err R<S,B> "form value is not a boolean")))
+  (assert (== (@form_boolean "") (err R<S,B> "form value is not a boolean")))
+  (assert (== (@form_boolean "2") (err R<S,B> "form value is not a boolean"))))

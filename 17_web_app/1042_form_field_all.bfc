@@ -1,0 +1,12 @@
+!bf2 p1042_form_field_all
+; Collect every value for an exact form-field name in submission order, including empty values.
+; SPDX-License-Identifier: MIT
+type Field = (* S S)
+fn step([S] Field S)->[S]:(if (== (.0 $1) $2) (list_push $0 (.1 $1)) $0)
+fn form_field_all([Field] S)->[S]:(fold $0 (list_new S) @step $1)
+test fields:(do
+  (assert (== (@form_field_all (list Field (tup "tag" "a") (tup "name" "Ada") (tup "tag" "b")) "tag")
+    (list S "a" "b")))
+  (assert (== (@form_field_all (list Field (tup "tag" "") (tup "tag" "b")) "tag") (list S "" "b")))
+  (assert (== (@form_field_all (list Field (tup "Tag" "a")) "tag") (list_new S)))
+  (assert (== (@form_field_all (list_new Field) "tag") (list_new S))))

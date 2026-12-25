@@ -1,0 +1,24 @@
+!bf2 p1095_form_slug_ascii
+; Convert arbitrary text to a lowercase ASCII slug with collapsed separators and no edge hyphens.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn lower(I)->I:(if (& (>= $0 65) (<= $0 90)) (sadd $0 32) $0)
+fn alphanumeric(I)->B:(| (& (>= $0 97) (<= $0 122)) (& (>= $0 48) (<= $0 57)))
+fn step((* [I] B) I Bytes)->(* [I] B):
+  (let ((c (@lower (@at $2 $1))) (out (.0 $0)))
+    (if (@alphanumeric c)
+      (tup (list_push (if (& (.1 $0) (> (list_len out) 0)) (list_push out 45) out) c) false)
+      (tup out (> (list_len out) 0))))
+fn form_slug_ascii(S)->S:
+  (let ((b (str_to_bytes $0)) (result (fold (range 0 (bytes_len b)) (tup (list_new I) false) @step b)))
+    (match (bytes_to_str (u8_list_to_bytes (.0 result))) ((_) "") ((s) s)))
+test slugs:(do
+  (assert (== (@form_slug_ascii "Hello, World!") "hello-world"))
+  (assert (== (@form_slug_ascii "  one___two  ") "one-two"))
+  (assert (== (@form_slug_ascii "already-slug") "already-slug"))
+  (assert (== (@form_slug_ascii "A1 B2") "a1-b2"))
+  (assert (== (@form_slug_ascii "") ""))
+  (assert (== (@form_slug_ascii "!!!") ""))
+  (assert (== (@form_slug_ascii "café crème") "caf-cr-me"))
+  (assert (== (@form_slug_ascii "a✓b") "a-b"))
+  (assert (== (@form_slug_ascii "-a-") "a")))

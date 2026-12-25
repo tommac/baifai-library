@@ -1,0 +1,17 @@
+!bf2 p1105_ui_focus_restore
+; Track active, modal, and return-focus identifiers so closing a modal restores its invoking control.
+; SPDX-License-Identifier: MIT
+type FocusState = (* O<I> O<I> O<I>)
+adt FocusAction = Focus(I) | Open(I) | Close
+fn ui_focus_restore(FocusState FocusAction)->FocusState:
+  (match $1
+    ((Focus id) (match (.1 $0) ((_) (tup (some O<I> id) (.1 $0) (.2 $0))) ((modal) $0)))
+    ((Open id) (tup (some O<I> id) (some O<I> id) (.0 $0)))
+    (Close (tup (.2 $0) (none O<I>) (none O<I>))))
+test focus:(do
+  (assert (== (@ui_focus_restore (tup (some O<I> 1) (none O<I>) (none O<I>)) (Open 5)) (tup (some O<I> 5) (some O<I> 5) (some O<I> 1))))
+  (assert (== (@ui_focus_restore (tup (some O<I> 5) (some O<I> 5) (some O<I> 1)) Close) (tup (some O<I> 1) (none O<I>) (none O<I>))))
+  (assert (== (@ui_focus_restore (tup (some O<I> 1) (none O<I>) (none O<I>)) (Focus 2)) (tup (some O<I> 2) (none O<I>) (none O<I>))))
+  (assert (== (@ui_focus_restore (tup (some O<I> 5) (some O<I> 5) (some O<I> 1)) (Focus 9)) (tup (some O<I> 5) (some O<I> 5) (some O<I> 1))))
+  (assert (== (@ui_focus_restore (tup (none O<I>) (none O<I>) (none O<I>)) Close) (tup (none O<I>) (none O<I>) (none O<I>))))
+  (assert (== (@ui_focus_restore (tup (some O<I> 1) (some O<I> 2) (some O<I> 0)) (Open 3)) (tup (some O<I> 3) (some O<I> 3) (some O<I> 1)))))

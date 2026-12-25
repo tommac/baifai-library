@@ -2,7 +2,7 @@
 
 To learn the language itself, read the [language guide](https://github.com/tommac/baifai/blob/main/docs/GUIDE.md) first ([on the web](https://baifai.dev/docs/guide/)).
 
-These practices come from building and validating the 1,008-program native collection. They describe how to use today's BAIFAI well. A practice is not a language-change proposal; proposals are tracked separately and remain unsigned until the normal evolution process accepts them.
+These practices come from building and validating the 1,090-program native collection. They describe how to use today's BAIFAI well. A practice is not a language-change proposal; proposals are tracked separately and remain unsigned until the normal evolution process accepts them.
 
 ## 1. Start with the contract, not another language's implementation
 
@@ -146,9 +146,9 @@ The final collection has three total-gate outcomes:
 
 | Outcome | Meaning | Count |
 |---|---|---:|
-| `passed` | Strict total gate proves the module | 896 |
+| `passed` | Strict total gate proves the module | 989 |
 | `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 93 |
-| `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 19 |
+| `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 23 |
 
 Aim for `proven`, but never relabel a tested-only program as total. Conversely, a proof of absence of traps is not a proof that the function computes its intended mathematical result; keep semantic tests either way.
 
@@ -173,12 +173,37 @@ The checker rejects unmapped notes, duplicate mappings, missing acceptance tests
 
 The dynamic-bit-field work produced `core.dynamic_bit_fields`: a proposal for checked dynamic offsets and widths, or a total dynamic bit-extraction combinator. It remains proposed and unsigned. Final catalog validation is complete, but reusable candidate mining is not yet implemented and must not be claimed as complete.
 
+## 13. Keep web and application boundaries explicit
+
+The `17_web_app` modules keep HTTP, routing, forms, encoding and UI transitions pure so the guest VM can test them without a server or external state.
+
+- Return `R<E,T>` when malformed input and overflow are different outcomes. A decimal parser's pre-multiplication limit for signed 64-bit input is `922337203685477580`, with final digit at most `7`; test both the exact maximum and maximum plus one.
+- Percent-decoding produces arbitrary bytes. Return `Bytes` or a result containing `Bytes`; only convert to text through the checked UTF-8 boundary.
+- Escape for the output context. HTML text and JSON string bodies have different replacement tables, and escaping an existing entity again is correct rather than idempotent.
+- Reject ASCII control bytes before rendering header values. Test CR, LF, DEL and non-ASCII text independently.
+- Model UI actions as named ADT variants and reduce them over immutable state. Invalid indexes should have specified behavior, and unknown actions should not silently become unrelated operations.
+- Derive pagination ceilings with quotient and remainder rather than `total + size - 1`, which can overflow before division.
+- Name combinator steps literally as `@function`; a conditional expression cannot select a fold step. User-defined functions in pipelines also need `@`.
+- Keep request, response and history field order explicit when representing them as tuples. Test duplicate matches, missing matches and the complete state returned by every transition.
+- Split nested parsing and result handling into short total helpers when nesting obscures the remaining work or makes delimiter errors likely.
+- For first-delimiter splitting, distinguish an absent delimiter from a present delimiter with an empty suffix. Preserve the first match, test repeated delimiters and multibyte UTF-8, and isolate optional slices in short helpers.
+- Compare cache elapsed age and remaining lifetime without adding two potentially large ages. Reject backward timestamps and negative ages before evaluating freshness.
+- Clamp a computed scrollable extent to zero before using it as a clamp bound. Signed `ssub` prevents overflow but does not make a negative difference nonnegative.
+- Validate cookie names and values separately, compare origins by effective port, and keep URL path joining distinct from path normalization.
+- Specify reducer behavior for duplicate identifiers, full queues, empty stacks and invalid indexes. A complete next state is preferable to an in-place update mentally carried over from another language.
+- Match combinator helper arity exactly: `filter` supplies the element followed only by explicit environment arguments. For indexed moves and removals, return the complete persistent list and leave invalid indexes unchanged.
+- When mixed saturating arithmetic and nested clamps make the total gate stop, isolate each arithmetic calculation in a short helper and let the caller compose proven functions. Keep the inline failure as evidence rather than calling the tested-only version proven.
+- Annotate `ok` and `err` with their full result type, and `some` and `none` with their option type, when they initialize a fold or appear inside a tuple rather than directly in function-return position. Contextual constructor inference is only an unsigned proposal, not current behavior.
+
+The checked-decimal, byte-flat-map, compact-record, first-match-search, nonnegative-difference, checked-compact-repair, split-once-delimiter, saturating-composition and contextual-sum-constructor proposals are unsigned language feedback, not available operators or commands. Until such a proposal is accepted, use the explicit guest-verified implementations and retain their boundary tests.
+
 ## Evidence
 
-- `catalog.json`: all 1,008 descriptions, paths, source hashes and optimization notes.
+- `catalog.json`: all 1,105 descriptions, paths, source hashes and optimization notes.
 - `verified.json`: independent library-checker results and total-gate labels.
-- `validation/run-008/`: final guest compilation and VM test attempts, with the prevention gate recorded in its summary.
-- `validation/run-001/` through `run-007/`: retained historical attempts and rejected-source evidence.
+- `validation/run-014/`: final guest compilation and VM test attempts, with the prevention gate recorded in its summary.
+- `validation/run-001/` through `run-013/`: retained historical attempts and rejected-source evidence.
+- `validation/web-app-attempts/`: 34 rejected sources retained during six web/application batches, covering decimal overflow, wrong test constants, JSON encoding, combinator and pipeline forms, Bytes access, parser syntax, surplus delimiters, a negative scroll extent, helper arity, arithmetic proof composition and contextual sum-constructor inference.
 - `validation/prevention-guards/`: guest-compiled controls, planted faults, artifacts, sources and diagnostic results for the four recurring failure families.
 - `report.json`: per-program artifact and identity cross-checks, category counts, timings, prevention-guard status and historical summaries.
 - `../baifai/evolution/code_library_feedback.json`: complete note-to-practice and note-to-proposal routing.

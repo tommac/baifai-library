@@ -1,0 +1,15 @@
+!bf2 p1041_form_field_first
+; Select the first value submitted for an exact form-field name, preserving duplicate-field precedence.
+; SPDX-License-Identifier: MIT
+type Field = (* S S)
+fn step(O<S> Field S)->O<S>:
+  (match $0
+    ((_) (if (== (.0 $1) $2) (some (.1 $1)) none))
+    ((value) (some value)))
+fn form_field_first([Field] S)->O<S>:(fold $0 (none O<S>) @step $1)
+test fields:(do
+  (assert (== (@form_field_first (list Field (tup "tag" "a") (tup "tag" "b")) "tag") (some O<S> "a")))
+  (assert (== (@form_field_first (list Field (tup "name" "Ada")) "missing") (none O<S>)))
+  (assert (== (@form_field_first (list Field (tup "Name" "Ada")) "name") (none O<S>)))
+  (assert (== (@form_field_first (list_new Field) "name") (none O<S>)))
+  (assert (== (@form_field_first (list Field (tup "name" "")) "name") (some O<S> ""))))

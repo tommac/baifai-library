@@ -1,0 +1,26 @@
+!bf2 p1043_ui_list_navigate
+; Reduce bounded list-navigation actions, using minus one when no selectable item exists.
+; SPDX-License-Identifier: MIT
+adt ListAction = Next | Previous | First | Last | Select(I)
+fn ui_list_navigate(I I ListAction)->I:
+  (if (<= $0 0)
+    -1
+    (let ((last (ssub $0 1)) (current (clamp $1 0 (ssub $0 1))))
+      (match $2
+        (Next (clamp (sadd current 1) 0 last))
+        (Previous (clamp (ssub current 1) 0 last))
+        (First 0)
+        (Last last)
+        ((Select index) (clamp index 0 last)))))
+test navigation:(do
+  (assert (== (@ui_list_navigate 0 0 Next) -1))
+  (assert (== (@ui_list_navigate -3 0 Next) -1))
+  (assert (== (@ui_list_navigate 3 0 Next) 1))
+  (assert (== (@ui_list_navigate 3 2 Next) 2))
+  (assert (== (@ui_list_navigate 3 0 Previous) 0))
+  (assert (== (@ui_list_navigate 3 99 Previous) 1))
+  (assert (== (@ui_list_navigate 3 -9 Next) 1))
+  (assert (== (@ui_list_navigate 3 1 Last) 2))
+  (assert (== (@ui_list_navigate 3 1 First) 0))
+  (assert (== (@ui_list_navigate 3 1 (Select 99)) 2))
+  (assert (== (@ui_list_navigate 3 1 (Select -2)) 0)))

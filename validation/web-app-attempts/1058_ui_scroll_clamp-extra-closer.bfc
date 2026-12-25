@@ -1,0 +1,15 @@
+!bf2 p1058_ui_scroll_clamp
+; Clamp a requested scroll offset to the nonnegative scrollable extent.
+; SPDX-License-Identifier: MIT
+fn ui_scroll_clamp(I I I)->I:
+  (let ((extent (ssub (clamp $0 0 9223372036854775807) (clamp $1 0 9223372036854775807))))
+    (clamp $2 0 extent)))
+test scrolling:(do
+  (assert (== (@ui_scroll_clamp 1000 200 300) 300))
+  (assert (== (@ui_scroll_clamp 1000 200 900) 800))
+  (assert (== (@ui_scroll_clamp 1000 200 -1) 0))
+  (assert (== (@ui_scroll_clamp 100 200 50) 0))
+  (assert (== (@ui_scroll_clamp 200 200 50) 0))
+  (assert (== (@ui_scroll_clamp -100 200 50) 0))
+  (assert (== (@ui_scroll_clamp 1000 -200 300) 300))
+  (assert (== (@ui_scroll_clamp 9223372036854775807 0 9223372036854775807) 9223372036854775807)))

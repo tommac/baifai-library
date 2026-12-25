@@ -1,0 +1,21 @@
+!bf2 p1099_ui_combobox
+; Reduce combobox open, close, active-index, query, and selection actions over immutable state.
+; SPDX-License-Identifier: MIT
+type Combo = (* B I S)
+adt ComboAction = Open | Close | Move(I) | Query(S) | Choose(S)
+fn ui_combobox(Combo ComboAction)->Combo:
+  (match $1
+    (Open (tup true (.1 $0) (.2 $0)))
+    (Close (tup false (.1 $0) (.2 $0)))
+    ((Move index) (if (.0 $0) (tup true (clamp index -1 9223372036854775807) (.2 $0)) $0))
+    ((Query text) (tup true 0 text))
+    ((Choose text) (tup false -1 text)))
+test combobox:(do
+  (assert (== (@ui_combobox (tup false -1 "") Open) (tup true -1 "")))
+  (assert (== (@ui_combobox (tup false -1 "") (Query "ba")) (tup true 0 "ba")))
+  (assert (== (@ui_combobox (tup true 0 "ba") (Move 3)) (tup true 3 "ba")))
+  (assert (== (@ui_combobox (tup true 0 "ba") (Move -9)) (tup true -1 "ba")))
+  (assert (== (@ui_combobox (tup false 0 "ba") (Move 3)) (tup false 0 "ba")))
+  (assert (== (@ui_combobox (tup true 3 "ba") (Choose "BAIFAI")) (tup false -1 "BAIFAI")))
+  (assert (== (@ui_combobox (tup true 3 "ba") Close) (tup false 3 "ba")))
+  (assert (== (@ui_combobox (tup true 0 "é") (Choose "✓")) (tup false -1 "✓"))))

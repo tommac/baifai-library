@@ -1,0 +1,14 @@
+!bf2 p1073_ui_form_touch
+; Record a touched form field once while preserving first-touch order and exact field names.
+; SPDX-License-Identifier: MIT
+fn step(B S S)->B:(| $0 (== $1 $2))
+fn present([S] S)->B:(fold $0 false @step $1)
+fn ui_form_touch([S] S)->[S]:(if (@present $0 $1) $0 (list_push $0 $1))
+test touched:(do
+  (assert (== (@ui_form_touch (list_new S) "email") (list S "email")))
+  (assert (== (@ui_form_touch (list S "email") "email") (list S "email")))
+  (assert (== (@ui_form_touch (list S "name" "email") "name") (list S "name" "email")))
+  (assert (== (@ui_form_touch (list S "name") "email") (list S "name" "email")))
+  (assert (== (@ui_form_touch (list S "Email") "email") (list S "Email" "email")))
+  (assert (== (@ui_form_touch (list_new S) "") (list S "")))
+  (assert (== (@ui_form_touch (list S "") "") (list S ""))))

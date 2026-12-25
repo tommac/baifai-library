@@ -1,0 +1,15 @@
+!bf2 p1081_form_selected_values
+; Filter submitted multi-select values by an allowlist while preserving submission order and duplicates.
+; SPDX-License-Identifier: MIT
+fn hit(B S S)->B:(| $0 (== $1 $2))
+fn member([S] S)->B:(fold $0 false @hit $1)
+fn allowed(S [S])->B:(@member $1 $0)
+fn form_selected_values([S] [S])->[S]:(filter $1 @allowed $0)
+test selected:(do
+  (assert (== (@form_selected_values (list S "a" "b" "c") (list S "c" "x" "a")) (list S "c" "a")))
+  (assert (== (@form_selected_values (list S "a" "b") (list S "b" "b" "a")) (list S "b" "b" "a")))
+  (assert (== (@form_selected_values (list_new S) (list S "a")) (list_new S)))
+  (assert (== (@form_selected_values (list S "a") (list_new S)) (list_new S)))
+  (assert (== (@form_selected_values (list S "A") (list S "a" "A")) (list S "A")))
+  (assert (== (@form_selected_values (list S "") (list S "" "x")) (list S "")))
+  (assert (== (@form_selected_values (list S "é") (list S "é")) (list S "é"))))

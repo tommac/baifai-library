@@ -1,0 +1,22 @@
+!bf2 p1049_cookie_remove
+; Render a root-path cookie removal with zero lifetime and the Unix epoch expiry.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn symbol(I)->B:(case $0 ((33 35 36 37 38 39 42 43 45 46 94 95 96 124 126) true) (_ false))
+fn token_char(I)->B:(| (@symbol $0) (| (& (>= $0 48) (<= $0 57)) (| (& (>= $0 65) (<= $0 90)) (& (>= $0 97) (<= $0 122)))))
+fn step(B I Bytes)->B:(& $0 (@token_char (@at $2 $1)))
+fn valid_name(S)->B:
+  (let ((b (str_to_bytes $0))) (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @step b)))
+fn cookie_remove(S)->R<S,S>:
+  (if (== $0 "")
+    (err "cookie name is empty")
+    (if (@valid_name $0)
+      (ok (str_concat $0 "=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly"))
+      (err "cookie name is not a token")))
+test removal:(do
+  (assert (== (@cookie_remove "session") (ok R<S,S> "session=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly")))
+  (assert (== (@cookie_remove "a") (ok R<S,S> "a=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly")))
+  (assert (== (@cookie_remove "") (err R<S,S> "cookie name is empty")))
+  (assert (== (@cookie_remove "a;b") (err R<S,S> "cookie name is not a token")))
+  (assert (== (@cookie_remove "a b") (err R<S,S> "cookie name is not a token")))
+  (assert (== (@cookie_remove "é") (err R<S,S> "cookie name is not a token"))))

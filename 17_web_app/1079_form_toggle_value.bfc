@@ -1,0 +1,15 @@
+!bf2 p1079_form_toggle_value
+; Toggle a checkbox-group value, removing every duplicate on off and appending once on on.
+; SPDX-License-Identifier: MIT
+fn same(B S S)->B:(| $0 (== $1 $2))
+fn different(S S)->B:(!= $0 $1)
+fn form_toggle_value([S] S)->[S]:
+  (if (fold $0 false @same $1) (filter $0 @different $1) (list_push $0 $1))
+test toggles:(do
+  (assert (== (@form_toggle_value (list S "red" "blue") "red") (list S "blue")))
+  (assert (== (@form_toggle_value (list S "red") "blue") (list S "red" "blue")))
+  (assert (== (@form_toggle_value (list_new S) "red") (list S "red")))
+  (assert (== (@form_toggle_value (list S "red" "blue" "red") "red") (list S "blue")))
+  (assert (== (@form_toggle_value (list S "Red") "red") (list S "Red" "red")))
+  (assert (== (@form_toggle_value (list S "") "") (list_new S)))
+  (assert (== (@form_toggle_value (list S "é") "é") (list_new S))))

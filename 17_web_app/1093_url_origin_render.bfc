@@ -1,0 +1,21 @@
+!bf2 p1093_url_origin_render
+; Render an HTTP or HTTPS origin with nonempty host and default-port elision.
+; SPDX-License-Identifier: MIT
+fn default_port(S I)->B:(| (& (== $0 "http") (== $1 80)) (& (== $0 "https") (== $1 443)))
+fn with_port(S S I)->S:(if (@default_port $0 $2) (str_concat $0 (str_concat "://" $1)) (str_concat $0 (str_concat "://" (str_concat $1 (str_concat ":" (i64_to_str $2))))))
+fn url_origin_render(S S O<I>)->R<S,S>:
+  (if (| (& (!= $0 "http") (!= $0 "https")) (== $1 ""))
+    (err "origin requires http or https and a nonempty host")
+    (match $2
+      ((_) (ok (str_concat $0 (str_concat "://" $1))))
+      ((port) (if (& (>= port 0) (<= port 65535)) (ok (@with_port $0 $1 port)) (err "origin port must be from 0 to 65535")))))
+test origins:(do
+  (assert (== (@url_origin_render "https" "example.com" (none O<I>)) (ok R<S,S> "https://example.com")))
+  (assert (== (@url_origin_render "https" "example.com" (some O<I> 443)) (ok R<S,S> "https://example.com")))
+  (assert (== (@url_origin_render "http" "localhost" (some O<I> 8080)) (ok R<S,S> "http://localhost:8080")))
+  (assert (== (@url_origin_render "http" "[::1]" (some O<I> 80)) (ok R<S,S> "http://[::1]")))
+  (assert (== (@url_origin_render "http" "a" (some O<I> 0)) (ok R<S,S> "http://a:0")))
+  (assert (== (@url_origin_render "ftp" "a" (none O<I>)) (err R<S,S> "origin requires http or https and a nonempty host")))
+  (assert (== (@url_origin_render "https" "" (none O<I>)) (err R<S,S> "origin requires http or https and a nonempty host")))
+  (assert (== (@url_origin_render "https" "a" (some O<I> 65536)) (err R<S,S> "origin port must be from 0 to 65535")))
+  (assert (== (@url_origin_render "https" "a" (some O<I> -1)) (err R<S,S> "origin port must be from 0 to 65535"))))

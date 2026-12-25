@@ -1,0 +1,14 @@
+!bf2 p1070_css_class_join
+; Join nonempty CSS class tokens in declaration order with exactly one separator.
+; SPDX-License-Identifier: MIT
+fn nonempty(S)->B:(!= $0 "")
+fn step(S S)->S:(if (== $0 "") $1 (str_concat $0 (str_concat " " $1)))
+fn css_class_join([S])->S:(fold (filter $0 @nonempty) "" @step)
+test classes:(do
+  (assert (== (@css_class_join (list S "card" "active")) "card active"))
+  (assert (== (@css_class_join (list S "" "card" "" "active" "")) "card active"))
+  (assert (== (@css_class_join (list_new S)) ""))
+  (assert (== (@css_class_join (list S "" "")) ""))
+  (assert (== (@css_class_join (list S "card" "card")) "card card"))
+  (assert (== (@css_class_join (list S "café" "✓")) "café ✓"))
+  (assert (== (@css_class_join (list S "one")) "one")))

@@ -1,0 +1,16 @@
+!bf2 p1069_html_void_element
+; Render a known HTML void element without a closing tag and reject non-void or unknown names.
+; SPDX-License-Identifier: MIT
+fn valid(S)->B:
+  (case $0 (("area" "base" "br" "col" "embed" "hr" "img" "input" "link" "meta" "source" "track" "wbr") true) (_ false))
+fn render(S)->S:(str_concat "<" (str_concat $0 ">"))
+fn html_void_element(S)->R<S,S>:(if (@valid $0) (ok (@render $0)) (err "not an HTML void element"))
+test void_elements:(do
+  (assert (== (@html_void_element "br") (ok R<S,S> "<br>")))
+  (assert (== (@html_void_element "img") (ok R<S,S> "<img>")))
+  (assert (== (@html_void_element "input") (ok R<S,S> "<input>")))
+  (assert (== (@html_void_element "wbr") (ok R<S,S> "<wbr>")))
+  (assert (== (@html_void_element "div") (err R<S,S> "not an HTML void element")))
+  (assert (== (@html_void_element "BR") (err R<S,S> "not an HTML void element")))
+  (assert (== (@html_void_element "") (err R<S,S> "not an HTML void element")))
+  (assert (== (@html_void_element "br/") (err R<S,S> "not an HTML void element"))))

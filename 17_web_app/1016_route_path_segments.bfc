@@ -1,0 +1,20 @@
+!bf2 p1016_route_path_segments
+; Split a route path at ASCII slashes, omitting empty segments without splitting UTF-8 characters.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn piece(S I I)->S:(match (str_slice $0 $1 $2) ((_) "") ((s) s))
+fn step((* [S] I) I Bytes S)->(* [S] I):
+  (if (== (@at $2 $1) 47)
+    (let ((parts (if (> $1 (.1 $0)) (list_push (.0 $0) (@piece $3 (.1 $0) $1)) (.0 $0))))
+      (tup parts (sadd $1 1)))
+    $0)
+fn route_path_segments(S)->[S]:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b))
+        (r (fold (range 0 n) (tup (list_new S) 0) @step b $0)))
+    (if (> n (.1 r)) (list_push (.0 r) (@piece $0 (.1 r) n)) (.0 r)))
+test segments:(do
+  (assert (== (@route_path_segments "") (list_new S)))
+  (assert (== (@route_path_segments "/") (list_new S)))
+  (assert (== (@route_path_segments "/users/42/") (list S "users" "42")))
+  (assert (== (@route_path_segments "a//b") (list S "a" "b")))
+  (assert (== (@route_path_segments "/café/菜单") (list S "café" "菜单"))))

@@ -1,0 +1,17 @@
+!bf2 p1046_http_cache_fresh
+; Decide cache freshness from timestamps, resident age, and lifetime without addition overflow.
+; SPDX-License-Identifier: MIT
+fn http_cache_fresh(I I I I)->B:
+  (if (| (< $0 0) (| (< $1 0) (| (> $0 $1) (| (< $2 0) (< $3 0)))))
+    false
+    (& (<= $3 $2) (<= (ssub $1 $0) (ssub $2 $3)))))
+test freshness:(do
+  (assert (@http_cache_fresh 100 110 20 5))
+  (assert (@http_cache_fresh 100 115 20 5))
+  (assert (== (@http_cache_fresh 100 116 20 5) false))
+  (assert (== (@http_cache_fresh 100 101 20 21) false))
+  (assert (== (@http_cache_fresh 100 99 20 0) false))
+  (assert (== (@http_cache_fresh -1 10 20 0) false))
+  (assert (== (@http_cache_fresh 0 10 -1 0) false))
+  (assert (== (@http_cache_fresh 0 10 20 -1) false))
+  (assert (== (@http_cache_fresh 0 9223372036854775807 9223372036854775807 1) false)))

@@ -1,0 +1,13 @@
+!bf2 p1017_route_bind_one
+; Match a two-segment route whose second pattern segment may be a wildcard and bind its value.
+; SPDX-License-Identifier: MIT
+fn route_bind_one([S] [S])->O<S>:
+  (if (& (== (list_len $0) 2) (& (== (list_len $1) 2) (== (get_or $0 0 "") (get_or $1 0 ""))))
+    (if (== (get_or $0 1 "") "*") (some (get_or $1 1 "")) none)
+    none)
+test binding:(do
+  (assert (== (@route_bind_one (list S "users" "*") (list S "users" "42")) (some O<S> "42")))
+  (assert (== (@route_bind_one (list S "users" "new") (list S "users" "new")) (none O<S>)))
+  (assert (== (@route_bind_one (list S "users" "*") (list S "teams" "42")) (none O<S>)))
+  (assert (== (@route_bind_one (list S "users" "*") (list S "users" "42" "posts")) (none O<S>)))
+  (assert (== (@route_bind_one (list_new S) (list_new S)) (none O<S>))))

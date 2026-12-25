@@ -1,0 +1,42 @@
+!bf2 p1094_form_price_cents
+; Parse a bounded decimal price into cents, accepting at most two fraction digits and twelve input bytes.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn digit(I)->B:(& (>= $0 48) (<= $0 57))
+fn step(R<S,(* I I I I)> I Bytes)->R<S,(* I I I I)>:
+  (let ((state $0?) (b (@at $2 $1)) (amount (.0 state)) (dot (.1 state)) (fraction (.2 state)) (digits (.3 state)))
+    (if (== b 46)
+      (if (== dot 0) (ok (tup amount 1 fraction digits)) (err "price has more than one decimal point"))
+      (if (! (@digit b))
+        (err "price contains a nondigit")
+        (if (& (== dot 1) (>= fraction 2))
+          (err "price has more than two fraction digits")
+          (ok (tup (sadd (smul amount 10) (ssub b 48)) dot (sadd fraction dot) (sadd digits 1)))))))
+fn form_price_cents(S)->R<S,I>:
+  (let ((negative (& (> (str_len $0) 0) (== (@at (str_to_bytes $0) 0) 45)))
+        (text (if (& (> (str_len $0) 0) (== (@at (str_to_bytes $0) 0) 45)) (match (str_slice $0 1 (str_len $0)) ((_) "") ((s) s)) $0)))
+    (if (| (== text "") (> (str_len text) 12))
+      (err "price must contain one to twelve decimal bytes")
+      (let ((b (str_to_bytes text)) (parsed (fold (range 0 (bytes_len b)) (ok (tup 0 0 0 0)) @step b)))
+        (match parsed
+          ((e) (err e))
+          ((state)
+            (if (== (.3 state) 0)
+              (err "price has no digits")
+              (let ((cents (if (== (.2 state) 0) (smul (.0 state) 100) (if (== (.2 state) 1) (smul (.0 state) 10) (.0 state)))))
+                (ok (if negative (ssub 0 cents) cents)))))))))
+test prices:(do
+  (assert (== (@form_price_cents "0") (ok R<S,I> 0)))
+  (assert (== (@form_price_cents "12") (ok R<S,I> 1200)))
+  (assert (== (@form_price_cents "12.3") (ok R<S,I> 1230)))
+  (assert (== (@form_price_cents "12.34") (ok R<S,I> 1234)))
+  (assert (== (@form_price_cents ".50") (ok R<S,I> 50)))
+  (assert (== (@form_price_cents "-.5") (ok R<S,I> -50)))
+  (assert (== (@form_price_cents "12.") (ok R<S,I> 1200)))
+  (assert (== (@form_price_cents "1.234") (err R<S,I> "price has more than two fraction digits")))
+  (assert (== (@form_price_cents "1.2.3") (err R<S,I> "price has more than one decimal point")))
+  (assert (== (@form_price_cents "x") (err R<S,I> "price contains a nondigit")))
+  (assert (== (@form_price_cents "") (err R<S,I> "price must contain one to twelve decimal bytes")))
+  (assert (== (@form_price_cents "-") (err R<S,I> "price must contain one to twelve decimal bytes")))
+  (assert (== (@form_price_cents ".") (err R<S,I> "price has no digits")))
+  (assert (== (@form_price_cents "1234567890123") (err R<S,I> "price must contain one to twelve decimal bytes"))))

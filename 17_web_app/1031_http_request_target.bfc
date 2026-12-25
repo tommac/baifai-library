@@ -1,0 +1,25 @@
+!bf2 p1031_http_request_target
+; Compose an origin-form request target from an absolute path and an optional undecoded query.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn path_byte(B I Bytes)->B:(let ((b (@at $2 $1))) (& $0 (& (> b 32) (& (!= b 63) (!= b 127)))))
+fn query_byte(B I Bytes)->B:(let ((b (@at $2 $1))) (& $0 (& (> b 32) (!= b 127))))
+fn clean_path(Bytes)->B:(fold (range 0 (bytes_len $0)) true @path_byte $0)
+fn clean_query(Bytes)->B:(fold (range 0 (bytes_len $0)) true @query_byte $0)
+fn http_request_target(S S)->R<S,S>:
+  (let ((path (if (== $0 "") "/" $0)) (pb (str_to_bytes path)) (qb (str_to_bytes $1)))
+    (if (== (@at pb 0) 47)
+      (if (@clean_path pb)
+        (if (@clean_query qb)
+          (ok (if (== $1 "") path (str_concat path (str_concat "?" $1))))
+          (err "request query contains invalid bytes"))
+        (err "request path contains invalid bytes"))
+      (err "request path must be absolute")))
+test targets:(do
+  (assert (== (@http_request_target "/search" "q=baifai") (ok R<S,S> "/search?q=baifai")))
+  (assert (== (@http_request_target "/search" "") (ok R<S,S> "/search")))
+  (assert (== (@http_request_target "" "") (ok R<S,S> "/")))
+  (assert (== (@http_request_target "search" "") (err R<S,S> "request path must be absolute")))
+  (assert (== (@http_request_target "/a?b" "c") (err R<S,S> "request path contains invalid bytes")))
+  (assert (== (@http_request_target "/a b" "") (err R<S,S> "request path contains invalid bytes")))
+  (assert (== (@http_request_target "/a" "x\r\ny") (err R<S,S> "request query contains invalid bytes"))))

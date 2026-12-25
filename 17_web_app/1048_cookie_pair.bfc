@@ -1,0 +1,32 @@
+!bf2 p1048_cookie_pair
+; Serialize a cookie name-value pair only after validating both RFC cookie components.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn symbol(I)->B:(case $0 ((33 35 36 37 38 39 42 43 45 46 94 95 96 124 126) true) (_ false))
+fn token_char(I)->B:(| (@symbol $0) (| (& (>= $0 48) (<= $0 57)) (| (& (>= $0 65) (<= $0 90)) (& (>= $0 97) (<= $0 122)))))
+fn name_step(B I Bytes)->B:(& $0 (@token_char (@at $2 $1)))
+fn valid_name(S)->B:
+  (let ((b (str_to_bytes $0))) (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @name_step b)))
+fn cookie_octet(I)->B:
+  (| (== $0 33) (| (& (>= $0 35) (<= $0 43)) (| (& (>= $0 45) (<= $0 58)) (| (& (>= $0 60) (<= $0 91)) (& (>= $0 93) (<= $0 126))))))
+fn value_step(B I Bytes)->B:(& $0 (@cookie_octet (@at $2 $1)))
+fn valid_value(S)->B:
+  (let ((b (str_to_bytes $0))) (fold (range 0 (bytes_len b)) true @value_step b))
+fn cookie_pair(S S)->R<S,S>:
+  (if (== $0 "")
+    (err "cookie name is empty")
+    (if (! (@valid_name $0))
+      (err "cookie name is not a token")
+      (if (! (@valid_value $1))
+        (err "cookie value contains an invalid octet")
+        (ok (str_concat $0 (str_concat "=" $1))))))
+test pairs:(do
+  (assert (== (@cookie_pair "session" "abc123") (ok R<S,S> "session=abc123")))
+  (assert (== (@cookie_pair "empty" "") (ok R<S,S> "empty=")))
+  (assert (== (@cookie_pair "x-token" "A_z-09") (ok R<S,S> "x-token=A_z-09")))
+  (assert (== (@cookie_pair "" "x") (err R<S,S> "cookie name is empty")))
+  (assert (== (@cookie_pair "two words" "x") (err R<S,S> "cookie name is not a token")))
+  (assert (== (@cookie_pair "a=b" "x") (err R<S,S> "cookie name is not a token")))
+  (assert (== (@cookie_pair "a" "x;y") (err R<S,S> "cookie value contains an invalid octet")))
+  (assert (== (@cookie_pair "a" "two words") (err R<S,S> "cookie value contains an invalid octet")))
+  (assert (== (@cookie_pair "a" "é") (err R<S,S> "cookie value contains an invalid octet"))))

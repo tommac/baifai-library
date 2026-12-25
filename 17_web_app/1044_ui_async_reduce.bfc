@@ -1,0 +1,33 @@
+!bf2 p1044_ui_async_reduce
+; Reduce request lifecycle actions while ignoring completions from stale or absent request identifiers.
+; SPDX-License-Identifier: MIT
+adt AsyncState = Idle | Loading(I) | Ready(I S) | Failed(I S)
+adt AsyncAction = Start(I) | Succeed(I S) | Fail(I S) | Reset
+fn loading_id(AsyncState)->O<I>:
+  (match $0
+    (Idle none)
+    ((Loading id) (some id))
+    ((Ready id text) none)
+    ((Failed id text) none))
+fn ui_async_reduce(AsyncState AsyncAction)->AsyncState:
+  (match $1
+    ((Start id) (Loading id))
+    (Reset Idle)
+    ((Succeed id text)
+      (match (@loading_id $0)
+        ((_) $0)
+        ((current) (if (== current id) (Ready id text) $0))))
+    ((Fail id message)
+      (match (@loading_id $0)
+        ((_) $0)
+        ((current) (if (== current id) (Failed id message) $0)))))
+test lifecycle:(do
+  (assert (== (@ui_async_reduce Idle (Start 7)) (Loading 7)))
+  (assert (== (@ui_async_reduce (Loading 7) (Succeed 7 "done")) (Ready 7 "done")))
+  (assert (== (@ui_async_reduce (Loading 7) (Succeed 6 "stale")) (Loading 7)))
+  (assert (== (@ui_async_reduce (Loading 7) (Fail 8 "stale")) (Loading 7)))
+  (assert (== (@ui_async_reduce (Loading 7) (Fail 7 "offline")) (Failed 7 "offline")))
+  (assert (== (@ui_async_reduce Idle (Succeed 7 "stale")) Idle))
+  (assert (== (@ui_async_reduce (Ready 7 "done") (Succeed 7 "again")) (Ready 7 "done")))
+  (assert (== (@ui_async_reduce (Failed 7 "offline") Reset) Idle))
+  (assert (== (@ui_async_reduce (Loading 7) (Start 8)) (Loading 8))))

@@ -1,0 +1,16 @@
+!bf2 p1098_responsive_breakpoint
+; Select a closed responsive breakpoint domain at 640, 1024, and 1440 pixel thresholds.
+; SPDX-License-Identifier: MIT
+adt Breakpoint = Small | Medium | Large | Wide
+fn responsive_breakpoint(I)->Breakpoint:
+  (if (< $0 640) Small (if (< $0 1024) Medium (if (< $0 1440) Large Wide)))
+test breakpoints:(do
+  (assert (== (@responsive_breakpoint -1) Small))
+  (assert (== (@responsive_breakpoint 0) Small))
+  (assert (== (@responsive_breakpoint 639) Small))
+  (assert (== (@responsive_breakpoint 640) Medium))
+  (assert (== (@responsive_breakpoint 1023) Medium))
+  (assert (== (@responsive_breakpoint 1024) Large))
+  (assert (== (@responsive_breakpoint 1439) Large))
+  (assert (== (@responsive_breakpoint 1440) Wide))
+  (assert (== (@responsive_breakpoint 9223372036854775807) Wide)))

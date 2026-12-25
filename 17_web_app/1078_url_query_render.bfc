@@ -1,0 +1,25 @@
+!bf2 p1078_url_query_render
+; Render ordered raw query fields, rejecting empty names and unescaped query delimiters.
+; SPDX-License-Identifier: MIT
+type Field = (* S S)
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn delimiter(I)->B:(case $0 ((35 38 61) true) (_ false))
+fn step(B I Bytes)->B:(& $0 (! (@delimiter (@at $2 $1))))
+fn clean(S)->B:(let ((b (str_to_bytes $0))) (fold (range 0 (bytes_len b)) true @step b))
+fn add(R<S,S> Field)->R<S,S>:
+  (let ((out $0?) (k (.0 $1)) (v (.1 $1)))
+    (if (| (== k "") (| (! (@clean k)) (! (@clean v))))
+      (err "invalid raw query field")
+      (ok (if (== out "")
+        (str_concat k (str_concat "=" v))
+        (str_concat out (str_concat "&" (str_concat k (str_concat "=" v))))))))
+fn url_query_render([Field])->R<S,S>:(fold $0 (ok "") @add)
+test queries:(do
+  (assert (== (@url_query_render (list Field (tup "q" "baifai") (tup "page" "2"))) (ok R<S,S> "q=baifai&page=2")))
+  (assert (== (@url_query_render (list_new Field)) (ok R<S,S> "")))
+  (assert (== (@url_query_render (list Field (tup "x" "") (tup "x" "1"))) (ok R<S,S> "x=&x=1")))
+  (assert (== (@url_query_render (list Field (tup "é" "✓"))) (ok R<S,S> "é=✓")))
+  (assert (== (@url_query_render (list Field (tup "" "1"))) (err R<S,S> "invalid raw query field")))
+  (assert (== (@url_query_render (list Field (tup "a&b" "1"))) (err R<S,S> "invalid raw query field")))
+  (assert (== (@url_query_render (list Field (tup "a" "x=y"))) (err R<S,S> "invalid raw query field")))
+  (assert (== (@url_query_render (list Field (tup "a" "x#y"))) (err R<S,S> "invalid raw query field"))))

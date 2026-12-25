@@ -1,0 +1,22 @@
+!bf2 p1064_url_fragment_split
+; Split a URL at its first fragment delimiter, preserving empty and additional fragment text.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn step(O<I> I Bytes)->O<I>:(match $0 ((_) (if (== (@at $2 $1) 35) (some $1) none)) ((i) (some i)))
+fn before(S I)->S:(match (str_slice $0 0 $1) ((_) "") ((s) s))
+fn after(S I)->O<S>:
+  (match (str_slice $0 (sadd $1 1) (str_len $0)) ((_) none) ((s) (some s)))
+fn url_fragment_split(S)->(* S O<S>):
+  (let ((b (str_to_bytes $0)) (found (fold (range 0 (bytes_len b)) (none O<I>) @step b)))
+    (match found
+      ((_) (tup $0 (none O<S>)))
+      ((i) (tup (@before $0 i) (@after $0 i)))))
+test fragments:(do
+  (assert (== (@url_fragment_split "/a/b") (tup "/a/b" (none O<S>))))
+  (assert (== (@url_fragment_split "/a#top") (tup "/a" (some O<S> "top"))))
+  (assert (== (@url_fragment_split "#top") (tup "" (some O<S> "top"))))
+  (assert (== (@url_fragment_split "/a#") (tup "/a" (some O<S> ""))))
+  (assert (== (@url_fragment_split "#") (tup "" (some O<S> ""))))
+  (assert (== (@url_fragment_split "/a#x#y") (tup "/a" (some O<S> "x#y"))))
+  (assert (== (@url_fragment_split "") (tup "" (none O<S>))))
+  (assert (== (@url_fragment_split "/é#✓") (tup "/é" (some O<S> "✓")))))

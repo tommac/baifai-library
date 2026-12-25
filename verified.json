@@ -9,9 +9,9 @@
   "dirty": false
  },
  "counts": {
-  "checked": 1008,
-  "verified": 1008,
-  "proven": 896,
+  "checked": 1105,
+  "verified": 1105,
+  "proven": 989,
   "rejected": 0
  },
  "rules": "CONTRIBUTING.md",
@@ -1633,17 +1633,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "98616cd2f6cc2b190bb43ac4c276909502c3de43ad13a284333d2c4c7250bd89",
-   "source_bytes": 496,
-   "program_id": "ea84f8ef814851c1b0395e9a1acb48ecb2918ccef79ba39c3bb47511ff86ab83",
-   "bf_bytes": 996,
+   "source_sha256": "7b93ebbfadb735b5deac49c737ad793ee2f5081140a09254e318d13ed5175b90",
+   "source_bytes": 461,
+   "program_id": "b126e4098c26d3bed4f1de991bd4ecd48ac1c121ad872e2f14bd9c888f35a526",
+   "bf_bytes": 983,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -1831,10 +1831,10 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "960dde37054f7f113bca61ec3d41f94274a926f7728b37fde7a826e9d60319c8",
-   "source_bytes": 631,
-   "program_id": "3ce6400fdf2a67ef97a19ea1a723dbfd5c1c416c7727bdfb9bb6ee54ec9d43b5",
-   "bf_bytes": 1745,
+   "source_sha256": "9dd36b69df5e76b0e54ac08d608be2cc083697a5a16f57621d696622cb448a8f",
+   "source_bytes": 593,
+   "program_id": "05cc4075b3861e44f6926523d1290c1eba169c80d78b6797e94b042854321ff6",
+   "bf_bytes": 1569,
    "functions": 2,
    "tests": [
     "check"
@@ -10345,17 +10345,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "42810e7d27fda76f0eed46122a341d1ef5d68242ec54f22945bf2029e63b8de9",
-   "source_bytes": 655,
-   "program_id": "b22a570c03936a9736477b8c75e68a0479fb1cdcfe22281039bba1c02121b4ad",
-   "bf_bytes": 1424,
+   "source_sha256": "88907b4caf2128a6ac8efb82788de02c3e4ed192de9af413b19c0deaa8fa0a67",
+   "source_bytes": 702,
+   "program_id": "1ba744b7ad8e44576265aaa0c9236e0f791af83276842a6cdb986788dc1df2f7",
+   "bf_bytes": 993,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -20003,17 +20003,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "610b4b845b9acb2da747b872f89aa09894731f55265db927045413563c8543d4",
-   "source_bytes": 596,
-   "program_id": "f2340af441d534b75ff5a45b2e448a5e5940404c604de5638b7b7de0beb99097",
-   "bf_bytes": 1395,
+   "source_sha256": "9848b7acd54f97353e04679f03b26db79f4c7978b70e598054c0302a0f514495",
+   "source_bytes": 603,
+   "program_id": "84f73934da3d52f10d6621cf07f0b6161dbede0ba0b5498e2930ce3a880ccfcf",
+   "bf_bytes": 936,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -20025,17 +20025,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "6869b0d9839daba16c34b9a7e69e0cf743457b7baeb777f3d7cacee2825221a4",
-   "source_bytes": 715,
-   "program_id": "d40fc0aa77c46f33b71c0c2b71d909e6c35bfbf04ef18893f05383f23a21ba2f",
-   "bf_bytes": 1515,
+   "source_sha256": "05affcf11998a8d5c3d1deb879827db42530b0b034ae444d3f67d6b22e5ae1ef",
+   "source_bytes": 722,
+   "program_id": "399ae1dcd4b87993b546b5572e9dbf9d6f6e80a8fb26ef50148e4960ec001a39",
+   "bf_bytes": 1056,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -20047,17 +20047,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "976c5b3d5e420cefe8a33e773ab85703d1276fd991a584c630677149691b91fc",
-   "source_bytes": 519,
-   "program_id": "cd787df710a20619cfb2e27abc4803f5fbf3f4ccd44a20626f899e7eb1a1debc",
-   "bf_bytes": 1293,
+   "source_sha256": "901156ab044d3ad0836162d3417b31457d546c5a5fd9f39f5a7c6853ec8b63c5",
+   "source_bytes": 526,
+   "program_id": "8a6922217cc61eb81960e1ce364dca464f5a0e53a5199d0b130b8f5a49a4a27c",
+   "bf_bytes": 834,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -20069,17 +20069,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "b86cf728b11164515490f52c7df623e7c7e4f1166640a30807a5faaea4c3d2ec",
-   "source_bytes": 519,
-   "program_id": "becc94d8ad1057391fec50f7a28f45cf30574a119c17ebf907198099962ad114",
-   "bf_bytes": 1293,
+   "source_sha256": "651d41aebe215f21ddb0673a8e9feb794174a94059e100f422dce0cecbaae079",
+   "source_bytes": 526,
+   "program_id": "ccaa9c413a73bb89937178311c6f7487963882ca7e7381a66ed82d611d63afb1",
+   "bf_bytes": 834,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -20663,17 +20663,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "5e603d01dbbf9dc14d16d70d45fb204714551eddb9c1f6c85213432f2cc5ce7f",
-   "source_bytes": 734,
-   "program_id": "eb5efbe8fb70b901f2ed897fbfa4797d2a92af3596d43426294c4ca08932c27b",
-   "bf_bytes": 1936,
+   "source_sha256": "e2da556fe6c90af6093fd433d631239ca513ae9a19d6f7f1cd956e174773cfad",
+   "source_bytes": 741,
+   "program_id": "58e336859bdd3670b064ff8f7fde7569e3a304d9010f6a7375c123d872c0eac3",
+   "bf_bytes": 1477,
    "functions": 5,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -21235,17 +21235,17 @@
    "notes": [
     "Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior."
    ],
-   "source_sha256": "a9b4844d6544d7878cf020350df524b112bbfa5bb5ef0e62d6dcc0c03ee62614",
-   "source_bytes": 565,
-   "program_id": "490fde2daffb20b5ff49bc3c946aad98f7b5155ee615e227c53689ed2ad6e640",
-   "bf_bytes": 1899,
+   "source_sha256": "d34b7c67c8f6a948c4966d4ee0007a4827ebb05b9b5253caf118a5b783441035",
+   "source_bytes": 617,
+   "program_id": "3dbcfcd183ef3536f79a1a52fda63118e1516d992033e035f05e30f3ad37afd7",
+   "bf_bytes": 1500,
    "functions": 2,
    "tests": [
     "check"
    ],
    "effects": [],
    "tier": "tested",
-   "total_gate": "E_COUNTEREXAMPLE",
+   "total_gate": "E_TOTAL_UNPROVEN",
    "license": "MIT"
   },
   {
@@ -22205,6 +22205,1946 @@
    "effects": [],
    "tier": "tested",
    "total_gate": "E_COUNTEREXAMPLE",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1009_http_method_idempotent.bfc",
+   "category": "17_web_app",
+   "name": "http_method_idempotent",
+   "format": "bf2",
+   "description": "Classify HTTP methods whose repeated requests are intended to have the same effect.",
+   "notes": [],
+   "source_sha256": "fd57d512268812498246c7b823b58d2e43c402a72356d60651ffd5cdc01a6c51",
+   "source_bytes": 536,
+   "program_id": "935229fd1d4be477eea146e98d2b847456b482a7ecd5223dc515d365adfac139",
+   "bf_bytes": 745,
+   "functions": 1,
+   "tests": [
+    "methods"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1010_http_status_class.bfc",
+   "category": "17_web_app",
+   "name": "http_status_class",
+   "format": "bf2",
+   "description": "Return the HTTP status class from one through five, or zero outside 100 through 599.",
+   "notes": [],
+   "source_sha256": "e1016aa8684b19b8a0d56557a4cfcaf423baea4893ad31258faa9dac856b8e39",
+   "source_bytes": 747,
+   "program_id": "f47861f0a6aca632a50eb4c57d017b58e955394ba4714694cd0f5bc0359f261d",
+   "bf_bytes": 932,
+   "functions": 1,
+   "tests": [
+    "boundaries"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1011_http_header_name_valid.bfc",
+   "category": "17_web_app",
+   "name": "http_header_name_valid",
+   "format": "bf2",
+   "description": "Require a nonempty HTTP field name made only from ASCII token bytes.",
+   "notes": [],
+   "source_sha256": "fa8130c055d525bf882827c81ba312adb8c0d97d6a9bc69aae6cc0b540a0638a",
+   "source_bytes": 944,
+   "program_id": "b278c9fc08fe8f588f5c8101f86b0129aad2dda17558ba30d73ac41fa8a21af6",
+   "bf_bytes": 2040,
+   "functions": 6,
+   "tests": [
+    "names"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1012_http_content_length.bfc",
+   "category": "17_web_app",
+   "name": "http_content_length",
+   "format": "bf2",
+   "description": "Parse an unsigned HTTP Content-Length while distinguishing malformed and overflowing values.",
+   "notes": [],
+   "source_sha256": "b6fb3e91bbaad1c93d7d797bb7ab84a89d94d811fc9825048c318496592b939a",
+   "source_bytes": 1338,
+   "program_id": "548f96d661f4b08b5161f3787c5c0af169379bb81dcde9b22c7d73f687593571",
+   "bf_bytes": 2657,
+   "functions": 5,
+   "tests": [
+    "lengths"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1013_url_query_encode.bfc",
+   "category": "17_web_app",
+   "name": "url_query_encode",
+   "format": "bf2",
+   "description": "Percent-encode every query byte except ASCII unreserved characters, returning ASCII text.",
+   "notes": [],
+   "source_sha256": "418d8540fbaf486d0ec08c6c91dd70d57a108f29bdec412f4fc4ef73cbfaccdc",
+   "source_bytes": 1043,
+   "program_id": "f24f310aebbd013545e32f52f75efb9fb2850f6d21cff82b54a8796396b44753",
+   "bf_bytes": 3228,
+   "functions": 10,
+   "tests": [
+    "encoding"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1014_url_query_decode.bfc",
+   "category": "17_web_app",
+   "name": "url_query_decode",
+   "format": "bf2",
+   "description": "Decode form query escapes into bytes, rejecting malformed escapes without assuming UTF-8.",
+   "notes": [],
+   "source_sha256": "ba726e51bb9cc89cb24c140dbbb6e26c293fb07bd5f881233afcee180c827002",
+   "source_bytes": 1586,
+   "program_id": "4f09c3d4055851de8b35ad2a55027a5345fcc31c34ba9c950c721c772b67b6b8",
+   "bf_bytes": 5268,
+   "functions": 7,
+   "tests": [
+    "decoding"
+   ],
+   "effects": [],
+   "tier": "tested",
+   "total_gate": "E_TOTAL_UNPROVEN",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1015_html_escape_text.bfc",
+   "category": "17_web_app",
+   "name": "html_escape_text",
+   "format": "bf2",
+   "description": "Escape HTML text delimiters in one byte fold while preserving valid non-ASCII UTF-8.",
+   "notes": [],
+   "source_sha256": "3b52b37fef4b2c21c9d1ebae0ecbeb08106a4a9d32c9a6169f9954711541f243",
+   "source_bytes": 1107,
+   "program_id": "107d6ce60cec7d314c5971c87467cfb0a528a11813e1acde367e1c7ae7a839c4",
+   "bf_bytes": 3303,
+   "functions": 11,
+   "tests": [
+    "escaping"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1016_route_path_segments.bfc",
+   "category": "17_web_app",
+   "name": "route_path_segments",
+   "format": "bf2",
+   "description": "Split a route path at ASCII slashes, omitting empty segments without splitting UTF-8 characters.",
+   "notes": [],
+   "source_sha256": "65a7067f1e47952ceff74b9000029b8fd07e61a8abea0b1767d6325942b6bae1",
+   "source_bytes": 1043,
+   "program_id": "d597fea9ca7a0cac429725cf04cadb53b5193890b03dd3037436de4c53203dad",
+   "bf_bytes": 2062,
+   "functions": 6,
+   "tests": [
+    "segments"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1017_route_bind_one.bfc",
+   "category": "17_web_app",
+   "name": "route_bind_one",
+   "format": "bf2",
+   "description": "Match a two-segment route whose second pattern segment may be a wildcard and bind its value.",
+   "notes": [],
+   "source_sha256": "5454bde781bbf040984c751e5f36b1af57d1e10c948f5e5c2a31688b81bbfbcb",
+   "source_bytes": 817,
+   "program_id": "f0f9e4d8a3cd723ad3c8c37933c7ef2b080589445674c5e0531482b627f61673",
+   "bf_bytes": 974,
+   "functions": 1,
+   "tests": [
+    "binding"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1018_route_query_split.bfc",
+   "category": "17_web_app",
+   "name": "route_query_split",
+   "format": "bf2",
+   "description": "Split a request target at its first question mark into path and undecoded query text.",
+   "notes": [],
+   "source_sha256": "dcdbcf0b753a0a2fad694165635dbdefce1fdffaf558ec5b7981789d88fc026f",
+   "source_bytes": 899,
+   "program_id": "e0cd8299f888f942b864a404dce5c53b4965e31db08c999c539317f338869582",
+   "bf_bytes": 1991,
+   "functions": 6,
+   "tests": [
+    "targets"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1019_http_response_line.bfc",
+   "category": "17_web_app",
+   "name": "http_response_line",
+   "format": "bf2",
+   "description": "Render an HTTP/1.1 status line with a deterministic reason phrase and an unknown-status fallback.",
+   "notes": [],
+   "source_sha256": "e57a096b93c7b459c52e1598909e963753c6b023f21ac53499c763eb7247c8b3",
+   "source_bytes": 1013,
+   "program_id": "288f193e4a3814227de487ad69514c5a09e2d8d39d83becb769a3d76506bf996",
+   "bf_bytes": 2805,
+   "functions": 6,
+   "tests": [
+    "lines"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1020_http_redirect_location.bfc",
+   "category": "17_web_app",
+   "name": "http_redirect_location",
+   "format": "bf2",
+   "description": "Render a Location header only when its value contains no ASCII control bytes.",
+   "notes": [],
+   "source_sha256": "7587321a95139832826ce0e22f41aa64bd9b707cacbfa3de5f7510f552ae7467",
+   "source_bytes": 931,
+   "program_id": "c05edc4fdefe0f9db1a2df30522300523c2cd4663fe438befd60fa381bdaa8ee",
+   "bf_bytes": 1593,
+   "functions": 5,
+   "tests": [
+    "locations"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1021_cookie_value_valid.bfc",
+   "category": "17_web_app",
+   "name": "cookie_value_valid",
+   "format": "bf2",
+   "description": "Accept only RFC cookie octets in a cookie value, with the empty value allowed.",
+   "notes": [],
+   "source_sha256": "3e9af21210cba12933225eb80088addb1eb926fb7ba203a2b45f6d8a3f720c8b",
+   "source_bytes": 942,
+   "program_id": "ef22bda8dba9309f54a1a24bf980e03d38999e7bac7204ef0681acf50b228b8b",
+   "bf_bytes": 1771,
+   "functions": 6,
+   "tests": [
+    "values"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1022_session_token_equal.bfc",
+   "category": "17_web_app",
+   "name": "session_token_equal",
+   "format": "bf2",
+   "description": "Compare complete session-token byte strings with one fold and no content-dependent early exit.",
+   "notes": [],
+   "source_sha256": "14df426c62ab093ba7d38451d4e198c0c29aeee708044a4cbbb56bae7b7e70c5",
+   "source_bytes": 893,
+   "program_id": "2bc99ade2d5a6088314b98724c4b93c404a37835d8eeb9a27ffa1b9c1efc5087",
+   "bf_bytes": 1604,
+   "functions": 5,
+   "tests": [
+    "tokens"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1023_form_required_error.bfc",
+   "category": "17_web_app",
+   "name": "form_required_error",
+   "format": "bf2",
+   "description": "Return a field-specific error when a required form value is empty or ASCII-whitespace-only.",
+   "notes": [],
+   "source_sha256": "39eff9c04d9393f975b697fde3dd120c3d8ddd72a2c6d9ed5e45ba520bb047f2",
+   "source_bytes": 761,
+   "program_id": "4bd96b122ae0af9eb4bd7619e6ac6ea2fae52eec27ece76a69ae4cab5988f7d1",
+   "bf_bytes": 1474,
+   "functions": 5,
+   "tests": [
+    "required"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1024_form_checkbox_enabled.bfc",
+   "category": "17_web_app",
+   "name": "form_checkbox_enabled",
+   "format": "bf2",
+   "description": "Interpret common submitted checkbox values as enabled and every other value as disabled.",
+   "notes": [],
+   "source_sha256": "357c69a4669adaaf5c10af50ce57fd1b3371102360d329188ea66dbe4a5a1995",
+   "source_bytes": 585,
+   "program_id": "541fe49ca68001ad556f2a742a376a132f829b03d89be5a0c153600de51719db",
+   "bf_bytes": 768,
+   "functions": 1,
+   "tests": [
+    "checkboxes"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1025_form_collect_errors.bfc",
+   "category": "17_web_app",
+   "name": "form_collect_errors",
+   "format": "bf2",
+   "description": "Collect validation messages in declaration order without stopping after the first invalid field.",
+   "notes": [],
+   "source_sha256": "ef802f29df15b2580928a8fc499efa64d7e810d66996db450ccea918acdc7078",
+   "source_bytes": 738,
+   "program_id": "4576e43439f65298ca624993c213020df37337e1344e4195f9bd684dbe0bdbb7",
+   "bf_bytes": 1028,
+   "functions": 3,
+   "tests": [
+    "errors"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1026_json_escape_string.bfc",
+   "category": "17_web_app",
+   "name": "json_escape_string",
+   "format": "bf2",
+   "description": "Escape a JSON string body, including control bytes, while preserving non-ASCII UTF-8.",
+   "notes": [],
+   "source_sha256": "f114527773315539bd26ce548073d81c6bba29cbe6187e16f9e100475281b30b",
+   "source_bytes": 1584,
+   "program_id": "afd348d1a24e900dccc4314085b73f1118c3ba3467e39b7bbe39cf80e00d6ef8",
+   "bf_bytes": 4614,
+   "functions": 15,
+   "tests": [
+    "strings"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1027_ui_counter_reduce.bfc",
+   "category": "17_web_app",
+   "name": "ui_counter_reduce",
+   "format": "bf2",
+   "description": "Reduce counter actions with saturating transitions and an explicit unknown-action identity.",
+   "notes": [],
+   "source_sha256": "44e4b918c6fdfc710cdd6b9ee0b6a35cf4ce9b8f1c389e29402fc9506b9079da",
+   "source_bytes": 693,
+   "program_id": "8302abe88af701e5de029f0cc78907f88952b5cc8efbc89d3775a524092b2d9b",
+   "bf_bytes": 1104,
+   "functions": 1,
+   "tests": [
+    "counter"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1028_ui_todo_reduce.bfc",
+   "category": "17_web_app",
+   "name": "ui_todo_reduce",
+   "format": "bf2",
+   "description": "Reduce add, toggle, remove, and clear-completed actions over an immutable to-do list.",
+   "notes": [],
+   "source_sha256": "119959cb9922144a0376d2203f7752a7bbfa3184fec91349e11ed5b0a5219158",
+   "source_bytes": 1484,
+   "program_id": "e1a6730fbe584d4eb1d81030eb34f265d46f5deedf205a40a41d88a5ad3a1c29",
+   "bf_bytes": 2400,
+   "functions": 8,
+   "tests": [
+    "todos"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1029_ui_pagination.bfc",
+   "category": "17_web_app",
+   "name": "ui_pagination",
+   "format": "bf2",
+   "description": "Return page count, clamped zero-based page, and item offset without overflow-prone ceiling arithmetic.",
+   "notes": [],
+   "source_sha256": "357f71ab19c4ed72c331306287fd93d759c1f06d9a16b026583d0348e3aa5c06",
+   "source_bytes": 1025,
+   "program_id": "301c34cedf4a1654bf46bce9f45f1ece27daeffe1c77722e128803b7adeeaa16",
+   "bf_bytes": 1994,
+   "functions": 1,
+   "tests": [
+    "pages"
+   ],
+   "effects": [],
+   "tier": "tested",
+   "total_gate": "E_TOTAL_UNPROVEN",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1030_ui_debounce_due.bfc",
+   "category": "17_web_app",
+   "name": "ui_debounce_due",
+   "format": "bf2",
+   "description": "Decide whether a debounce delay elapsed, rejecting backward clocks and treating negative delays as zero.",
+   "notes": [],
+   "source_sha256": "73cac0fa47c1eadc36bae6572c15d0c88cc808332401caa9e2063d0e927ece8b",
+   "source_bytes": 598,
+   "program_id": "789dfc9901bfd61fef2c1afbf01152cb7269acfbf8241daaebd0e8e294d62abe",
+   "bf_bytes": 838,
+   "functions": 1,
+   "tests": [
+    "debounce"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1031_http_request_target.bfc",
+   "category": "17_web_app",
+   "name": "http_request_target",
+   "format": "bf2",
+   "description": "Compose an origin-form request target from an absolute path and an optional undecoded query.",
+   "notes": [],
+   "source_sha256": "eed9022292576d7cd4cada731764f66296bdc5f60c04af8b1148ded7469bdb32",
+   "source_bytes": 1629,
+   "program_id": "3917d25d1e88656cc235b418e995489df8b542f92118eda3778e43b49d27b109",
+   "bf_bytes": 2827,
+   "functions": 9,
+   "tests": [
+    "targets"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1032_http_response_add_header.bfc",
+   "category": "17_web_app",
+   "name": "http_response_add_header",
+   "format": "bf2",
+   "description": "Append a response header without changing status, body, or the order of existing headers.",
+   "notes": [],
+   "source_sha256": "fed082db963b9b0103e63c92f387e8b8c01df195b230bf5caca7c6c597decc69",
+   "source_bytes": 711,
+   "program_id": "623b036e05ce4c09821556655eab29f55c165d70732ee152a206abf125ae1d20",
+   "bf_bytes": 646,
+   "functions": 1,
+   "tests": [
+    "headers"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1033_http_response_header_first.bfc",
+   "category": "17_web_app",
+   "name": "http_response_header_first",
+   "format": "bf2",
+   "description": "Find the first response header value using ASCII case-insensitive field-name comparison.",
+   "notes": [],
+   "source_sha256": "90149f6336c420cae16c49bf0af4ea73d931f046c4ad757d080579bed0a14173",
+   "source_bytes": 1251,
+   "program_id": "94b7c68ae3099330d7b327b8077b647044fa9fa7d69141a25972db3ddcda2de7",
+   "bf_bytes": 2633,
+   "functions": 9,
+   "tests": [
+    "lookup"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1034_middleware_cors_origin.bfc",
+   "category": "17_web_app",
+   "name": "middleware_cors_origin",
+   "format": "bf2",
+   "description": "Render a CORS origin header only for an exact allowlist match or an explicit wildcard policy.",
+   "notes": [],
+   "source_sha256": "412b8c099a4ff98f1fd8bd8ba0219dbc9300ca07800826bf016f42fc069f79cd",
+   "source_bytes": 1062,
+   "program_id": "72d4bf7f9212300717b66b601e34472d8bba4997c02e52c8b84e889578bb0080",
+   "bf_bytes": 1529,
+   "functions": 4,
+   "tests": [
+    "origins"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1035_middleware_request_id.bfc",
+   "category": "17_web_app",
+   "name": "middleware_request_id",
+   "format": "bf2",
+   "description": "Add a request identifier only when no ASCII case-insensitive X-Request-ID field already exists.",
+   "notes": [],
+   "source_sha256": "c0c01a072c73a84a765c6f8fa4d8ab0688639f75caaa84b799178de0f8d07381",
+   "source_bytes": 1416,
+   "program_id": "4376f65ed1110403dcd38377be322f9f750589236065c90b6cc82118038a8a7f",
+   "bf_bytes": 2807,
+   "functions": 10,
+   "tests": [
+    "identifiers"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1036_middleware_security_headers.bfc",
+   "category": "17_web_app",
+   "name": "middleware_security_headers",
+   "format": "bf2",
+   "description": "Add three baseline security headers without replacing values already supplied by the application.",
+   "notes": [],
+   "source_sha256": "8be47c33c09f2b1e09c21616a9b4d32c4bcb178e381bf22d9748995ac7876fe2",
+   "source_bytes": 1630,
+   "program_id": "2ae9b5ff9b988d8bc649b35e8229ee96c0b66a5af5ecc117ac56eee61dd2479c",
+   "bf_bytes": 2997,
+   "functions": 11,
+   "tests": [
+    "security"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1037_template_replace_all.bfc",
+   "category": "17_web_app",
+   "name": "template_replace_all",
+   "format": "bf2",
+   "description": "Replace every nonoverlapping byte-exact template placeholder, rejecting an empty placeholder.",
+   "notes": [],
+   "source_sha256": "4da4825a4fd261aff136058b5bd1f831add9f039e54849d83e502100f8ca1989",
+   "source_bytes": 1882,
+   "program_id": "4f2a31ddd0c647e4aa54bf0db35e0a7466aec5a6db30f0b337ff67203721126c",
+   "bf_bytes": 4850,
+   "functions": 13,
+   "tests": [
+    "replacements"
+   ],
+   "effects": [],
+   "tier": "tested",
+   "total_gate": "E_TOTAL_UNPROVEN",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1038_html_element.bfc",
+   "category": "17_web_app",
+   "name": "html_element",
+   "format": "bf2",
+   "description": "Render an HTML element after validating its ASCII tag name and escaping its text content.",
+   "notes": [],
+   "source_sha256": "9e24ea9ddc87f7a603e5e375c4c05d503f46f15c253814d2b39be796a71ac23c",
+   "source_bytes": 1934,
+   "program_id": "8c4f3d21d992a85294d0d5fe0d838a4518ac9437d4835b067de8ed986cfde8ce",
+   "bf_bytes": 5031,
+   "functions": 17,
+   "tests": [
+    "elements"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1039_template_wrap_each.bfc",
+   "category": "17_web_app",
+   "name": "template_wrap_each",
+   "format": "bf2",
+   "description": "Concatenate pre-rendered template items in order and surround their joined output with wrapper text.",
+   "notes": [],
+   "source_sha256": "156a51f74aba92fcf3236ab608e6f99f025f3e9a628b70ed007490fc25ad8548",
+   "source_bytes": 657,
+   "program_id": "e54bd11338fbdd20fdf73faa7cc7ee32f94f27e27e0284e3f52af9060399f9e8",
+   "bf_bytes": 1086,
+   "functions": 3,
+   "tests": [
+    "wrappers"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1040_form_integer_in_range.bfc",
+   "category": "17_web_app",
+   "name": "form_integer_in_range",
+   "format": "bf2",
+   "description": "Parse a signed form integer in an inclusive range with distinct syntax, overflow, and bounds errors.",
+   "notes": [],
+   "source_sha256": "266a27e845f3c99a2eaa1dc55020d5afc39338e1954a53908aaedc8e07a3a28c",
+   "source_bytes": 2589,
+   "program_id": "3de281f2afc73b885140f072a8f2cea26b13a964236bbf36e35ddccd7a5d69a3",
+   "bf_bytes": 4214,
+   "functions": 7,
+   "tests": [
+    "integers"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1041_form_field_first.bfc",
+   "category": "17_web_app",
+   "name": "form_field_first",
+   "format": "bf2",
+   "description": "Select the first value submitted for an exact form-field name, preserving duplicate-field precedence.",
+   "notes": [],
+   "source_sha256": "658287e9d26c6c32c642180a5cc3b63041992ba012c1e7b05836c0c5fa0c2041",
+   "source_bytes": 828,
+   "program_id": "7287946567946151964113ff092c28d2f712e26280f1590f3955008525df8687",
+   "bf_bytes": 1226,
+   "functions": 3,
+   "tests": [
+    "fields"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1042_form_field_all.bfc",
+   "category": "17_web_app",
+   "name": "form_field_all",
+   "format": "bf2",
+   "description": "Collect every value for an exact form-field name in submission order, including empty values.",
+   "notes": [],
+   "source_sha256": "de9336a0640ae0987a1e31ca3e0d381f5498db07aeb0aa5c09f34505df8c0c12",
+   "source_bytes": 707,
+   "program_id": "9667a4a1098dbb004522e0a4db1074d98d74f4de5ee8db0527a79dcd09cf5337",
+   "bf_bytes": 1112,
+   "functions": 3,
+   "tests": [
+    "fields"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1043_ui_list_navigate.bfc",
+   "category": "17_web_app",
+   "name": "ui_list_navigate",
+   "format": "bf2",
+   "description": "Reduce bounded list-navigation actions, using minus one when no selectable item exists.",
+   "notes": [],
+   "source_sha256": "7169357a556d7d98d813196d89322a837afec0fe73f2f95ee256545e1ed80885",
+   "source_bytes": 1104,
+   "program_id": "9bfd3af4ecae450a46a99e2f6234afc49ef547049f89b796b55d53abeb806a24",
+   "bf_bytes": 1835,
+   "functions": 1,
+   "tests": [
+    "navigation"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1044_ui_async_reduce.bfc",
+   "category": "17_web_app",
+   "name": "ui_async_reduce",
+   "format": "bf2",
+   "description": "Reduce request lifecycle actions while ignoring completions from stale or absent request identifiers.",
+   "notes": [],
+   "source_sha256": "cc5ae7572ae30fa0c0642801a64e9c6ead574aff7fc528c697db990d836fd702",
+   "source_bytes": 1513,
+   "program_id": "a6d0ed64362a95e7897b20ca8206cb90f3efcdea4992011833c5d761f8b75eaf",
+   "bf_bytes": 1618,
+   "functions": 2,
+   "tests": [
+    "lifecycle"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1045_ui_undo_redo.bfc",
+   "category": "17_web_app",
+   "name": "ui_undo_redo",
+   "format": "bf2",
+   "description": "Reduce integer document changes with bounded undo/redo stacks and redo invalidation after a new change.",
+   "notes": [],
+   "source_sha256": "1116701c44790173465ca8a686fd0f674cb65fe15864f38481e9f87d09ed4719",
+   "source_bytes": 1762,
+   "program_id": "5bb80b93a04f7a91774958ccf1f6a4e60b1d122cf48afa90012a9616e95f5f1b",
+   "bf_bytes": 2616,
+   "functions": 6,
+   "tests": [
+    "history"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1046_http_cache_fresh.bfc",
+   "category": "17_web_app",
+   "name": "http_cache_fresh",
+   "format": "bf2",
+   "description": "Decide cache freshness from timestamps, resident age, and lifetime without addition overflow.",
+   "notes": [],
+   "source_sha256": "128375016d6966643051995218cacccb4cbc8b49020195486697ae2a84b688fc",
+   "source_bytes": 834,
+   "program_id": "29d6de1b29367d9487e3d06eefb27cfa111d3d46af4b2f726e765a97dcd714ae",
+   "bf_bytes": 1221,
+   "functions": 1,
+   "tests": [
+    "freshness"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1047_http_etag_match.bfc",
+   "category": "17_web_app",
+   "name": "http_etag_match",
+   "format": "bf2",
+   "description": "Compare valid entity tags under weak or strong semantics, including W/ prefixes.",
+   "notes": [],
+   "source_sha256": "f9579da83e3abbbe4be4100ab98ab58c9dc47d4c61b0832a0ce1199dab24156d",
+   "source_bytes": 1658,
+   "program_id": "7cd13eec1625f894f6e1544df1c3013856c63abbe233e678a8182265c735e818",
+   "bf_bytes": 3712,
+   "functions": 9,
+   "tests": [
+    "tags"
+   ],
+   "effects": [],
+   "tier": "tested",
+   "total_gate": "E_TOTAL_UNPROVEN",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1048_cookie_pair.bfc",
+   "category": "17_web_app",
+   "name": "cookie_pair",
+   "format": "bf2",
+   "description": "Serialize a cookie name-value pair only after validating both RFC cookie components.",
+   "notes": [],
+   "source_sha256": "23403c38f5d8c528582d9ce776a7b62dbec04a632353ccae7e73429a5c77a2dc",
+   "source_bytes": 1986,
+   "program_id": "d7bd2445cf1393698e31be4d56fc6bf27a5d769318f35d6575431983cfbfd054",
+   "bf_bytes": 3761,
+   "functions": 12,
+   "tests": [
+    "pairs"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1049_cookie_remove.bfc",
+   "category": "17_web_app",
+   "name": "cookie_remove",
+   "format": "bf2",
+   "description": "Render a root-path cookie removal with zero lifetime and the Unix epoch expiry.",
+   "notes": [],
+   "source_sha256": "553e5e78e3093bc24ad4afcd6f7282611e94a015a89ab132509bca51062ff855",
+   "source_bytes": 1422,
+   "program_id": "5dc8c23ee1f8d828b9fdc9934a700bb5e212ebe4fee141ff755dad08a1944489",
+   "bf_bytes": 2703,
+   "functions": 8,
+   "tests": [
+    "removal"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1050_url_origin_equal.bfc",
+   "category": "17_web_app",
+   "name": "url_origin_equal",
+   "format": "bf2",
+   "description": "Compare scheme, host, and effective port, with zero selecting standard scheme defaults.",
+   "notes": [],
+   "source_sha256": "fa1aea3e379a3887150d706f8894b651daaa7eba4638757e4e85eb54729beb69",
+   "source_bytes": 1853,
+   "program_id": "a1cc4ff108a757a554db3da884c59c4d4a9e67732f81261d0dbeea98209f5315",
+   "bf_bytes": 3356,
+   "functions": 9,
+   "tests": [
+    "origins"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1051_http_media_type_equal.bfc",
+   "category": "17_web_app",
+   "name": "http_media_type_equal",
+   "format": "bf2",
+   "description": "Compare media-type tokens before parameters, trimming ASCII whitespace and ignoring case.",
+   "notes": [],
+   "source_sha256": "cefe07e65f36c53a20a86a4e05c1b880442b67259811aa0e628fad8892a20832",
+   "source_bytes": 1862,
+   "program_id": "212c210968dfee423245fcd80ece7f93106b25b722e264bf1f8ea1e862fd812e",
+   "bf_bytes": 4683,
+   "functions": 15,
+   "tests": [
+    "media_types"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1052_url_path_join.bfc",
+   "category": "17_web_app",
+   "name": "url_path_join",
+   "format": "bf2",
+   "description": "Join URL path pieces with one slash at their boundary without normalizing interior segments.",
+   "notes": [],
+   "source_sha256": "23c1ed311c6883335cd72cf9444d0bca1dd66ecd9b4502644c08ba3b8cd5d0d8",
+   "source_bytes": 1404,
+   "program_id": "3338fc070b6ba762c38b4866efa1191d73b88bb33d2b805002360a5dd30515af",
+   "bf_bytes": 2300,
+   "functions": 5,
+   "tests": [
+    "paths"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1053_ui_tab_select.bfc",
+   "category": "17_web_app",
+   "name": "ui_tab_select",
+   "format": "bf2",
+   "description": "Select an enabled tab while preserving the normalized current tab on invalid requests.",
+   "notes": [],
+   "source_sha256": "faa098bf4644310e6ae8d279ae35794c8426e74abd1f5db5bee1770bcef837b3",
+   "source_bytes": 923,
+   "program_id": "9c4f44710ebfa952d5298419c93a2b05d350be5f8c6a71858840121e85d3bbed",
+   "bf_bytes": 1648,
+   "functions": 4,
+   "tests": [
+    "tabs"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1054_ui_focus_trap.bfc",
+   "category": "17_web_app",
+   "name": "ui_focus_trap",
+   "format": "bf2",
+   "description": "Move focus forward or backward with wraparound inside a nonempty focus ring.",
+   "notes": [],
+   "source_sha256": "278e0a6fc0226d10be837764ff7da44670acd64d89e416324703fc51b350859e",
+   "source_bytes": 833,
+   "program_id": "cd9c91ed7320f55db1f6f1be3c54be8dfa911943e1079712a8a081eecdf08190",
+   "bf_bytes": 1632,
+   "functions": 1,
+   "tests": [
+    "focus"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1055_ui_selection_range.bfc",
+   "category": "17_web_app",
+   "name": "ui_selection_range",
+   "format": "bf2",
+   "description": "Clamp anchor and focus to document length while preserving selection direction.",
+   "notes": [],
+   "source_sha256": "513334ba91ec3c4116ea8f043f3257d5e73b0ca532f61e0ffbbf4e8dcb0b1344",
+   "source_bytes": 717,
+   "program_id": "9eda3974e908159fd251bb3a59c38bb00b9850f6b5bc9a579d5ee60830479462",
+   "bf_bytes": 841,
+   "functions": 1,
+   "tests": [
+    "selections"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1056_ui_modal_stack.bfc",
+   "category": "17_web_app",
+   "name": "ui_modal_stack",
+   "format": "bf2",
+   "description": "Reduce unique modal opens, identifier closes, top closes, and clears over an immutable stack.",
+   "notes": [],
+   "source_sha256": "7695057e34cef4c5c14588de25daefc9340a19555b66679d711c1abd571cc866",
+   "source_bytes": 1264,
+   "program_id": "5e2dad86c659b705039d9e984eeadddbd45ae228928d73d346ab5b12146f3377",
+   "bf_bytes": 2887,
+   "functions": 10,
+   "tests": [
+    "modals"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1057_ui_toast_queue.bfc",
+   "category": "17_web_app",
+   "name": "ui_toast_queue",
+   "format": "bf2",
+   "description": "Reduce a bounded unique toast queue, evicting the oldest toast and refreshing duplicate identifiers.",
+   "notes": [],
+   "source_sha256": "02a8add699e81e1197632ea569b9ebbf280bcdb5effa1b10f70fd5f35f6f99c1",
+   "source_bytes": 1541,
+   "program_id": "01524ee20e255be5a40060d2c9b0b343dde76904bca9fa16d33b8b594a221fca",
+   "bf_bytes": 2683,
+   "functions": 8,
+   "tests": [
+    "toasts"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1058_ui_scroll_clamp.bfc",
+   "category": "17_web_app",
+   "name": "ui_scroll_clamp",
+   "format": "bf2",
+   "description": "Clamp a requested scroll offset to the nonnegative scrollable extent.",
+   "notes": [],
+   "source_sha256": "536ad6cf53d69bd80463a322c29e5d16753aa5be26c7b5022802e989d8fb94f1",
+   "source_bytes": 774,
+   "program_id": "0841dc5f470ae3ae9140a2ba39f70b0257b7efa10e54f175add4e6d0ba94297a",
+   "bf_bytes": 1080,
+   "functions": 1,
+   "tests": [
+    "scrolling"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1059_ui_wizard.bfc",
+   "category": "17_web_app",
+   "name": "ui_wizard",
+   "format": "bf2",
+   "description": "Reduce wizard navigation while preventing jumps beyond the furthest reached step.",
+   "notes": [],
+   "source_sha256": "c8f41df84716d0e26c4f756b5d5c3f85fc14835ea4ef159918afef774e49b8bc",
+   "source_bytes": 1456,
+   "program_id": "12320fd1c849d1a186cdf8aaf51c5671479bb902b84eaac8207e3fcfc42ba202",
+   "bf_bytes": 2495,
+   "functions": 2,
+   "tests": [
+    "wizard"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1060_ui_breadcrumb.bfc",
+   "category": "17_web_app",
+   "name": "ui_breadcrumb",
+   "format": "bf2",
+   "description": "Reduce breadcrumb pushes, pops, indexed jumps, and clears while preserving path order.",
+   "notes": [],
+   "source_sha256": "25acb429b3cba2ab210d3c4f89ec52f9bc8a47459d6f0774833a981a58c1b636",
+   "source_bytes": 1269,
+   "program_id": "fa55a2d7c28a7d1963602175a21f0bc6981939f99c676904567aa7580e3015b4",
+   "bf_bytes": 2387,
+   "functions": 6,
+   "tests": [
+    "breadcrumbs"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1061_http_retry_delay.bfc",
+   "category": "17_web_app",
+   "name": "http_retry_delay",
+   "format": "bf2",
+   "description": "Compute capped exponential retry delay with nonnegative inputs and saturating multiplication.",
+   "notes": [],
+   "source_sha256": "2640c60badd99ca9abc2e14f4d49c356b825005e52fa5fa6dd9d5408b1cb8965",
+   "source_bytes": 1026,
+   "program_id": "cc495eaaf9f87486da4a4b4cfaca2cb06c5f0be2fca17cabc35814f04ed7c731",
+   "bf_bytes": 2233,
+   "functions": 5,
+   "tests": [
+    "delays"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1062_http_retry_decision.bfc",
+   "category": "17_web_app",
+   "name": "http_retry_decision",
+   "format": "bf2",
+   "description": "Allow retries only for idempotent methods, transient statuses, and remaining attempts.",
+   "notes": [],
+   "source_sha256": "12a067401fc14bdc5a346a68ff6b78a78326801aa6e24b475e110c7bec7720c1",
+   "source_bytes": 1047,
+   "program_id": "cd6e9c0e86cac2a3036da1842e60450ce3dbdeaac2102fc8c7974e23fc204c75",
+   "bf_bytes": 1560,
+   "functions": 3,
+   "tests": [
+    "decisions"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1063_url_query_append.bfc",
+   "category": "17_web_app",
+   "name": "url_query_append",
+   "format": "bf2",
+   "description": "Append an undecoded query before any fragment, choosing an empty, question-mark, or ampersand boundary.",
+   "notes": [],
+   "source_sha256": "3f2b5f08c121ca1f4d951f4a0fb03508f62ced42bc83f38c9939cc35ea2fd1e7",
+   "source_bytes": 1792,
+   "program_id": "4376979d2a0d431af80b3dcc9fdd151f504ab038c36cc243d5de200a9837e716",
+   "bf_bytes": 3461,
+   "functions": 9,
+   "tests": [
+    "queries"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1064_url_fragment_split.bfc",
+   "category": "17_web_app",
+   "name": "url_fragment_split",
+   "format": "bf2",
+   "description": "Split a URL at its first fragment delimiter, preserving empty and additional fragment text.",
+   "notes": [],
+   "source_sha256": "cf444ab6d7e01a46970536216dc04375f522bc7d2753d1b386713b7dd0195136",
+   "source_bytes": 1291,
+   "program_id": "eb660e9628e1fc6b84d763e801825895b64184e4239aa84866107358c91339a4",
+   "bf_bytes": 2441,
+   "functions": 7,
+   "tests": [
+    "fragments"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1065_form_trim_ascii.bfc",
+   "category": "17_web_app",
+   "name": "form_trim_ascii",
+   "format": "bf2",
+   "description": "Trim ASCII space, tab, carriage return, and newline from both ends of form text.",
+   "notes": [],
+   "source_sha256": "caf68f4407c21ee5b16509a3d944940e740510c755050368f91c2bde78e86c23",
+   "source_bytes": 1082,
+   "program_id": "8d2f2efb9e000404877eba3b19342c7a783d04e486bf78280e9da03d65987d17",
+   "bf_bytes": 2728,
+   "functions": 8,
+   "tests": [
+    "trimming"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1066_form_one_of.bfc",
+   "category": "17_web_app",
+   "name": "form_one_of",
+   "format": "bf2",
+   "description": "Validate a form value against an exact ordered allowlist without case folding.",
+   "notes": [],
+   "source_sha256": "5f52ea7cd9463a8b9d524ddf44422e9c2b38b29eaa556b678076fffd2f7e43f7",
+   "source_bytes": 986,
+   "program_id": "07021f7aca63c7468620d4341f5f97fce36ab0e8e1352324d39f630ec028147f",
+   "bf_bytes": 1387,
+   "functions": 3,
+   "tests": [
+    "choices"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1067_form_boolean.bfc",
+   "category": "17_web_app",
+   "name": "form_boolean",
+   "format": "bf2",
+   "description": "Parse eight canonical form boolean spellings and reject every other byte-exact input.",
+   "notes": [],
+   "source_sha256": "3f81940ec40bdfa011a62182a76ffbdcc1f4475bd1e07e7c151e271741a82982",
+   "source_bytes": 1091,
+   "program_id": "11e9544f6f26439f5db2aff0e1d6961b06a04f030480b6c20654209a4f38225a",
+   "bf_bytes": 1213,
+   "functions": 1,
+   "tests": [
+    "booleans"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1068_html_attribute_value.bfc",
+   "category": "17_web_app",
+   "name": "html_attribute_value",
+   "format": "bf2",
+   "description": "Render a double-quoted HTML attribute value, escaping ampersands, angle brackets, and double quotes.",
+   "notes": [],
+   "source_sha256": "ba9c2ef5e9ec0e587d36abe585e5d20b30fabc5ad70099f322bc8c4fa7c0ddfb",
+   "source_bytes": 1385,
+   "program_id": "11a42099931374be3d740dd713d1d284900c1228f3dfdd7098c71d722712e2ab",
+   "bf_bytes": 3636,
+   "functions": 12,
+   "tests": [
+    "attributes"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1069_html_void_element.bfc",
+   "category": "17_web_app",
+   "name": "html_void_element",
+   "format": "bf2",
+   "description": "Render a known HTML void element without a closing tag and reject non-void or unknown names.",
+   "notes": [],
+   "source_sha256": "ddd5d62b118511d0ff1081db28143416d04d22694a54962c776ab0f772b44d6f",
+   "source_bytes": 1050,
+   "program_id": "ed9e41279dc758516e310df6d0ef6f821c7aec3adfbe0fd2b8f59ef2d891bc1a",
+   "bf_bytes": 1579,
+   "functions": 3,
+   "tests": [
+    "void_elements"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1070_css_class_join.bfc",
+   "category": "17_web_app",
+   "name": "css_class_join",
+   "format": "bf2",
+   "description": "Join nonempty CSS class tokens in declaration order with exactly one separator.",
+   "notes": [],
+   "source_sha256": "9c69571f2a9c9a8a19c66b0df5dfeea647cfe29090df2b5c675c083e948b9473",
+   "source_bytes": 771,
+   "program_id": "ffaa43844d26bbd7e7383182a10a932e87e7813785207b587a07bc43790791ab",
+   "bf_bytes": 1647,
+   "functions": 5,
+   "tests": [
+    "classes"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1071_html_document.bfc",
+   "category": "17_web_app",
+   "name": "html_document",
+   "format": "bf2",
+   "description": "Render a minimal HTML document with escaped title text and a pre-rendered body.",
+   "notes": [],
+   "source_sha256": "2bb3bf5b103556f8021e2af082271f5a1ae654903100e8efda47a4abf36c41b1",
+   "source_bytes": 1694,
+   "program_id": "966a62711802c58003b421190284831393cd2df1161fa373f0af3416e9527e49",
+   "bf_bytes": 3989,
+   "functions": 12,
+   "tests": [
+    "documents"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1072_ui_form_dirty.bfc",
+   "category": "17_web_app",
+   "name": "ui_form_dirty",
+   "format": "bf2",
+   "description": "Detect form edits through structural comparison of ordered baseline and current fields.",
+   "notes": [],
+   "source_sha256": "4de82ae05de69faf16828f3e07a797cc1741e293b96d39fe641e09908f5ae210",
+   "source_bytes": 870,
+   "program_id": "7b3e10ded0a311d28347851a1dcc914ffdf8b4360ba4b482f797a2d4ec2ef945",
+   "bf_bytes": 896,
+   "functions": 1,
+   "tests": [
+    "dirty"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1073_ui_form_touch.bfc",
+   "category": "17_web_app",
+   "name": "ui_form_touch",
+   "format": "bf2",
+   "description": "Record a touched form field once while preserving first-touch order and exact field names.",
+   "notes": [],
+   "source_sha256": "afa7d398bf87f04f11b27ee10a99398c0eb1bf3b3a720617798ae16bec9a4ee4",
+   "source_bytes": 840,
+   "program_id": "442eb96096fae6b3ff2606e2fa82e0b4f96a3a3eb4ddfe0078c9c4065cd2f95a",
+   "bf_bytes": 1375,
+   "functions": 4,
+   "tests": [
+    "touched"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1074_ui_form_error_first.bfc",
+   "category": "17_web_app",
+   "name": "ui_form_error_first",
+   "format": "bf2",
+   "description": "Return the first validation message in declaration order while ignoring valid fields.",
+   "notes": [],
+   "source_sha256": "225b60bd044690a2523e7c16c3d1e854a928ec95dd6254d817437b6bd29ebdf3",
+   "source_bytes": 964,
+   "program_id": "5c810278ae2d9250491193fb52c3c7288bd4c4b6073c796a16c9f637de92b41a",
+   "bf_bytes": 1261,
+   "functions": 3,
+   "tests": [
+    "first_error"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1075_ui_inline_edit.bfc",
+   "category": "17_web_app",
+   "name": "ui_inline_edit",
+   "format": "bf2",
+   "description": "Reduce begin, change, cancel, and save actions for one inline value with inactive-change protection.",
+   "notes": [],
+   "source_sha256": "df45acf473f5453b6fc331c5572825ea7962267715405c45a96b8e5aa3fb0978",
+   "source_bytes": 1254,
+   "program_id": "6a3c41ee7bcf657192e16ca3360a1420600f8f4d45b77c7d69bd792f00ea4a24",
+   "bf_bytes": 1154,
+   "functions": 1,
+   "tests": [
+    "editing"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1076_http_media_match.bfc",
+   "category": "17_web_app",
+   "name": "http_media_match",
+   "format": "bf2",
+   "description": "Score an Accept media range against a concrete type: none, global, subtype wildcard, or exact.",
+   "notes": [],
+   "source_sha256": "9c6a1d9e2d990bec10439693c434afcfaa2f50312dc1e68fd66850d6c99f66c5",
+   "source_bytes": 980,
+   "program_id": "e88abda9b14b187fc17afec4e8c3031a34df45f10da3d81259cee85a5ddab7f0",
+   "bf_bytes": 1101,
+   "functions": 1,
+   "tests": [
+    "media"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1077_http_vary_has.bfc",
+   "category": "17_web_app",
+   "name": "http_vary_has",
+   "format": "bf2",
+   "description": "Find a Vary field name in parsed tokens using ASCII case-insensitive comparison.",
+   "notes": [],
+   "source_sha256": "76b4300699f4a8777f584571ae6539736706016d3fcd8febc33cc103a5ab67f2",
+   "source_bytes": 1071,
+   "program_id": "0dcec180902347592ac85406e4802364d2bbf3e2dd649c4036fd47378739c20b",
+   "bf_bytes": 2571,
+   "functions": 9,
+   "tests": [
+    "vary"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1078_url_query_render.bfc",
+   "category": "17_web_app",
+   "name": "url_query_render",
+   "format": "bf2",
+   "description": "Render ordered raw query fields, rejecting empty names and unescaped query delimiters.",
+   "notes": [],
+   "source_sha256": "acb5b06ca2fa41316cd4b77ddc885d30a6388922e7f7ab337b5ced97977aff81",
+   "source_bytes": 1605,
+   "program_id": "fb473df911e9b694ec26a77f34ade863dcc79a7b8c1bfefc46b12ff1f976f302",
+   "bf_bytes": 2816,
+   "functions": 9,
+   "tests": [
+    "queries"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1079_form_toggle_value.bfc",
+   "category": "17_web_app",
+   "name": "form_toggle_value",
+   "format": "bf2",
+   "description": "Toggle a checkbox-group value, removing every duplicate on off and appending once on on.",
+   "notes": [],
+   "source_sha256": "c577e04e1a549dae512d53436c31f7a3ffa2192a8575562481d374dcf6d984e6",
+   "source_bytes": 880,
+   "program_id": "d355db877b0d9687460d019fe5fc4482c9e77cfc120386e95a18e7e1e92fdd39",
+   "bf_bytes": 1663,
+   "functions": 5,
+   "tests": [
+    "toggles"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1080_form_select_single.bfc",
+   "category": "17_web_app",
+   "name": "form_select_single",
+   "format": "bf2",
+   "description": "Accept a single-select value only when it occurs in the exact ordered option list.",
+   "notes": [],
+   "source_sha256": "49fa8a286997173cfe2a81984745d06c872a228010cd971c48c549ac7e0df92c",
+   "source_bytes": 826,
+   "program_id": "23136cac84cb10aa5e7eb3300c4191ef1073326535838c7cefa33972ce4949ad",
+   "bf_bytes": 1272,
+   "functions": 3,
+   "tests": [
+    "selections"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1081_form_selected_values.bfc",
+   "category": "17_web_app",
+   "name": "form_selected_values",
+   "format": "bf2",
+   "description": "Filter submitted multi-select values by an allowlist while preserving submission order and duplicates.",
+   "notes": [],
+   "source_sha256": "ae55c84ba5be3cc9f91cc5457dba22c0020d33072c7fddcad6d8202e83e5ff46",
+   "source_bytes": 966,
+   "program_id": "1ea11f47703f0062cb7dc3fd95d4baac6a5d757032956108069ed67929ec53fd",
+   "bf_bytes": 1827,
+   "functions": 6,
+   "tests": [
+    "selected"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1082_html_data_name_valid.bfc",
+   "category": "17_web_app",
+   "name": "html_data_name_valid",
+   "format": "bf2",
+   "description": "Validate the suffix of a custom data attribute as lowercase ASCII letters, digits, or hyphens.",
+   "notes": [],
+   "source_sha256": "df4b9b9c31ea444293e85d9fd059745f28b4ccc9c2170a7f3c9c548fd4007658",
+   "source_bytes": 1047,
+   "program_id": "1019acdeacb9a29f34ca7d3124728f77a1fe5ba9f465956347d08c0256169343",
+   "bf_bytes": 2214,
+   "functions": 7,
+   "tests": [
+    "names"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1083_css_pixel_value.bfc",
+   "category": "17_web_app",
+   "name": "css_pixel_value",
+   "format": "bf2",
+   "description": "Format any signed 64-bit integer as an explicit CSS pixel length without arithmetic conversion.",
+   "notes": [],
+   "source_sha256": "6139e0bf901fca4e273b044c79643b49305033c5423560e3883ceb6c6e043806",
+   "source_bytes": 525,
+   "program_id": "c6c227e82b1cd9ca733e49888c835d7c1953cd209abbd5218b4823de4d13116e",
+   "bf_bytes": 1938,
+   "functions": 5,
+   "tests": [
+    "pixels"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1084_css_grid_tracks.bfc",
+   "category": "17_web_app",
+   "name": "css_grid_tracks",
+   "format": "bf2",
+   "description": "Render one to twelve equal flexible grid tracks with a bounded repeat count.",
+   "notes": [],
+   "source_sha256": "92b55ace3b927f71045bfbe5b2694dc0c244ebb50a71c01d9e506cd1762939b3",
+   "source_bytes": 883,
+   "program_id": "1b7095de000d15fd3f025133b5e506c42b1ae4fe40409ed819dd3ed0584d2fd2",
+   "bf_bytes": 2147,
+   "functions": 5,
+   "tests": [
+    "grids"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1085_ui_list_move.bfc",
+   "category": "17_web_app",
+   "name": "ui_list_move",
+   "format": "bf2",
+   "description": "Move one string item to a final zero-based index while preserving all other relative positions.",
+   "notes": [],
+   "source_sha256": "05b70b4b01da64f19d50f1b6783ffd2d416a5d28a3809f748addf97f6e1e7a8f",
+   "source_bytes": 1289,
+   "program_id": "be9dd583a7f38d6e346a486a7df048a3c4edd5785ec3fa419d49930558169e58",
+   "bf_bytes": 1929,
+   "functions": 4,
+   "tests": [
+    "moves"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1086_ui_list_remove.bfc",
+   "category": "17_web_app",
+   "name": "ui_list_remove",
+   "format": "bf2",
+   "description": "Remove one string item by zero-based index and leave the list unchanged for an invalid index.",
+   "notes": [],
+   "source_sha256": "75f40211d84dd679ae7d19008f869a3c918416b07eb9e246f4b1609763ae0aba",
+   "source_bytes": 927,
+   "program_id": "96901397515be3d77c2804f3ce88dbc0a1cca8938855ce61acd559bcfd4dc3fd",
+   "bf_bytes": 1637,
+   "functions": 4,
+   "tests": [
+    "removals"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1087_ui_sort_toggle.bfc",
+   "category": "17_web_app",
+   "name": "ui_sort_toggle",
+   "format": "bf2",
+   "description": "Toggle a table sort between ascending and descending, or select a new field ascending.",
+   "notes": [],
+   "source_sha256": "05bff6ff9fad6c91ca46f4ab3d9132109fabc21c74d0178e3414354a0c4e22d6",
+   "source_bytes": 696,
+   "program_id": "020e900e7fed87b1317dd9b14b6fda0b5e7eaa0a9deda029a392ae0a1b165b95",
+   "bf_bytes": 831,
+   "functions": 1,
+   "tests": [
+    "sorting"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1088_ui_filter_exact.bfc",
+   "category": "17_web_app",
+   "name": "ui_filter_exact",
+   "format": "bf2",
+   "description": "Filter UI choices by byte-exact query equality while preserving order and duplicate values.",
+   "notes": [],
+   "source_sha256": "c1923f82c3ee337cb4277d92474c423db58d92a1f7ee14c369f535ef8b940d66",
+   "source_bytes": 781,
+   "program_id": "f1d4c88b6263553821968c79047e87a8436f09a6e3c3b0111c34901f5ff4d839",
+   "bf_bytes": 1246,
+   "functions": 3,
+   "tests": [
+    "filters"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1089_ui_disclosure.bfc",
+   "category": "17_web_app",
+   "name": "ui_disclosure",
+   "format": "bf2",
+   "description": "Toggle one exclusive disclosure by nonnegative identifier, closing the open item on a repeated action.",
+   "notes": [],
+   "source_sha256": "61e0705073c38098a7339bd2130c5a1796b065fa796908919d048f0256d8c9a1",
+   "source_bytes": 796,
+   "program_id": "4008a887d940088fb1b502eddc0cc530fef9d21491390b69dfec1e34382de153",
+   "bf_bytes": 862,
+   "functions": 1,
+   "tests": [
+    "disclosures"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1090_ui_page_window.bfc",
+   "category": "17_web_app",
+   "name": "ui_page_window",
+   "format": "bf2",
+   "description": "Build a bounded centered window of zero-based page indices without exceeding the page count.",
+   "notes": [],
+   "source_sha256": "1eae74c8417d8560ed59e3f5aadc1fbc17be430ce8e33d4c9c6cec76caa07f1b",
+   "source_bytes": 1169,
+   "program_id": "bf3f20f1ae00e744342bf273dc6f5acd1dce5845a5d44c7d2d23b3bb62496514",
+   "bf_bytes": 2224,
+   "functions": 5,
+   "tests": [
+    "windows"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1091_http_language_match.bfc",
+   "category": "17_web_app",
+   "name": "http_language_match",
+   "format": "bf2",
+   "description": "Score an Accept-Language range against a target using ASCII-insensitive exact, prefix, or wildcard matching.",
+   "notes": [],
+   "source_sha256": "697cac8ffb99e03b6de5db876095c014084eef6af3bfb8ec26e91018bde262b8",
+   "source_bytes": 1205,
+   "program_id": "db9a84628af5c9d99e88953ad85d9d7fe0abfd6eadeb96951e1d71efad07bdb8",
+   "bf_bytes": 2465,
+   "functions": 7,
+   "tests": [
+    "languages"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1092_http_cache_vary_key.bfc",
+   "category": "17_web_app",
+   "name": "http_cache_vary_key",
+   "format": "bf2",
+   "description": "Build an unambiguous ordered cache key from named header fields, distinguishing missing and empty values.",
+   "notes": [],
+   "source_sha256": "01fadb8a04129ebd419c695bbc59ca26843c39bf5e72af00cbce3879022b046f",
+   "source_bytes": 1355,
+   "program_id": "21370d662cad05802cebf6e638fa2057d8c0cebf1c8d74c0bc77a58b40943ce9",
+   "bf_bytes": 3353,
+   "functions": 9,
+   "tests": [
+    "keys"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1093_url_origin_render.bfc",
+   "category": "17_web_app",
+   "name": "url_origin_render",
+   "format": "bf2",
+   "description": "Render an HTTP or HTTPS origin with nonempty host and default-port elision.",
+   "notes": [],
+   "source_sha256": "dcde79ee471a11a52496e823afd8a75bd07151773b0d4ac2b5166c8254acaa0f",
+   "source_bytes": 1758,
+   "program_id": "27ff569782339557325d94d9ca118cca72fbd8053f42eb9038875edb54b03776",
+   "bf_bytes": 3088,
+   "functions": 7,
+   "tests": [
+    "origins"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1094_form_price_cents.bfc",
+   "category": "17_web_app",
+   "name": "form_price_cents",
+   "format": "bf2",
+   "description": "Parse a bounded decimal price into cents, accepting at most two fraction digits and twelve input bytes.",
+   "notes": [],
+   "source_sha256": "2cba3b1afca9a63a873d4e937ca589f8af4eab0b784b78462693ce2223721097",
+   "source_bytes": 2846,
+   "program_id": "2c6a1a5d2abe759b2fae81d03f315e8024110ab9d80935b15880a8603a51d1cf",
+   "bf_bytes": 5651,
+   "functions": 10,
+   "tests": [
+    "prices"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1095_form_slug_ascii.bfc",
+   "category": "17_web_app",
+   "name": "form_slug_ascii",
+   "format": "bf2",
+   "description": "Convert arbitrary text to a lowercase ASCII slug with collapsed separators and no edge hyphens.",
+   "notes": [],
+   "source_sha256": "ce4a66c5c35c38052041b09e76a38295c03cfa8f51853045383413c5b7e1887f",
+   "source_bytes": 1306,
+   "program_id": "30146d8a5c0dc9c7807f58036e58cde69cabefd2a5b2ccd1f12c190bba09cc5b",
+   "bf_bytes": 3306,
+   "functions": 10,
+   "tests": [
+    "slugs"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1096_html_blank_link_rel.bfc",
+   "category": "17_web_app",
+   "name": "html_blank_link_rel",
+   "format": "bf2",
+   "description": "Ensure parsed blank-target link relation tokens contain noopener and noreferrer without reordering existing tokens.",
+   "notes": [],
+   "source_sha256": "e2b3727ba3bf2bb72a76d342a93ad2f01e4560c33fd312c8d4f8b8c53d4c2867",
+   "source_bytes": 1024,
+   "program_id": "39e21d87dc4997a70a7165487f0ff6003471e66bdc71fb525e55cabd88fee00d",
+   "bf_bytes": 1406,
+   "functions": 4,
+   "tests": [
+    "relations"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1097_css_rgb_color.bfc",
+   "category": "17_web_app",
+   "name": "css_rgb_color",
+   "format": "bf2",
+   "description": "Render an RGB color after clamping each signed integer channel to the inclusive byte domain.",
+   "notes": [],
+   "source_sha256": "692aab23d8262088545b28f376d8bb3f3122b1081579888da199123fb833b96e",
+   "source_bytes": 722,
+   "program_id": "3beca31a73d2bbf8111233996563e88fe271b88ce7f58007645821a49859cf0b",
+   "bf_bytes": 2268,
+   "functions": 6,
+   "tests": [
+    "colors"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1098_responsive_breakpoint.bfc",
+   "category": "17_web_app",
+   "name": "responsive_breakpoint",
+   "format": "bf2",
+   "description": "Select a closed responsive breakpoint domain at 640, 1024, and 1440 pixel thresholds.",
+   "notes": [],
+   "source_sha256": "1c5e148a736661c231509e52fcd1e921c829e1e1314d68f315028dddb85b827b",
+   "source_bytes": 814,
+   "program_id": "cbbc747236e9eb82b4be04ed433e89ceae13f65de3eb4a60cb37324ae1e1a2a8",
+   "bf_bytes": 926,
+   "functions": 1,
+   "tests": [
+    "breakpoints"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1099_ui_combobox.bfc",
+   "category": "17_web_app",
+   "name": "ui_combobox",
+   "format": "bf2",
+   "description": "Reduce combobox open, close, active-index, query, and selection actions over immutable state.",
+   "notes": [],
+   "source_sha256": "37f71664b2509aa682dd3dd95f8eb534edb90eb49259a276d28d025c764e6ea3",
+   "source_bytes": 1190,
+   "program_id": "a14afc7239e2c9ae4ac5e9741e46988ec646e06231afc2661689ece32854c13c",
+   "bf_bytes": 1169,
+   "functions": 1,
+   "tests": [
+    "combobox"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1100_ui_number_stepper.bfc",
+   "category": "17_web_app",
+   "name": "ui_number_stepper",
+   "format": "bf2",
+   "description": "Apply a saturating stepper delta and clamp the result to ordered inclusive bounds.",
+   "notes": [],
+   "source_sha256": "915b8efb3a8f32a581953bb9707d2d7ffc060983048cfaaada4c17562bbfde43",
+   "source_bytes": 861,
+   "program_id": "ee736f232c708cddbb1cf3c0c70cdb2ebf6233a4e61ac8352aa1bab8e7b9c3fa",
+   "bf_bytes": 1049,
+   "functions": 1,
+   "tests": [
+    "steppers"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1101_ui_rating.bfc",
+   "category": "17_web_app",
+   "name": "ui_rating",
+   "format": "bf2",
+   "description": "Clamp a rating between zero and an inclusive maximum from one to ten.",
+   "notes": [],
+   "source_sha256": "6559c226fb855465f8876c3ba46421875ffb2303ea629d69517b87d1f0a3a344",
+   "source_bytes": 739,
+   "program_id": "659c7fcd38bd22ba25476357471e03f0c9a73d346272a11594df446f487a239b",
+   "bf_bytes": 863,
+   "functions": 1,
+   "tests": [
+    "ratings"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1102_ui_progress_bp.bfc",
+   "category": "17_web_app",
+   "name": "ui_progress_bp",
+   "format": "bf2",
+   "description": "Compute clamped progress in basis points with multiplication bounded to signed 64-bit precision.",
+   "notes": [],
+   "source_sha256": "0c42a185a11ef5c15b9e1eaffc4606471708116dd431f28383567fbcaad4d78d",
+   "source_bytes": 1080,
+   "program_id": "2323232c17463696519056e2a75aeae9f36239cf2df0a732374ae6f950f963b1",
+   "bf_bytes": 1600,
+   "functions": 1,
+   "tests": [
+    "progress"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1103_ui_load_more.bfc",
+   "category": "17_web_app",
+   "name": "ui_load_more",
+   "format": "bf2",
+   "description": "Advance a visible-item count by a positive page size without exceeding the total.",
+   "notes": [],
+   "source_sha256": "0f2c9670457d2b926efb8afbdec1290d4c43e91b38f54a4fc2901a190ef3bb64",
+   "source_bytes": 781,
+   "program_id": "1498bc5cb74ffd71e6565edc2c572c4991c31f87ccb114cde7b60129b590785b",
+   "bf_bytes": 1087,
+   "functions": 1,
+   "tests": [
+    "loading"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1104_ui_empty_state.bfc",
+   "category": "17_web_app",
+   "name": "ui_empty_state",
+   "format": "bf2",
+   "description": "Choose loading, error, empty, or populated display state with explicit priority and item count.",
+   "notes": [],
+   "source_sha256": "f3c32cb529dabdf5408ab90e3937f2709190cb1b1ef3b43e93b273af23574c3d",
+   "source_bytes": 885,
+   "program_id": "fdca5cbd293069ae612a922939ca659fcd25578837b34eedbf92dfeac3536f26",
+   "bf_bytes": 897,
+   "functions": 1,
+   "tests": [
+    "states"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "17_web_app/1105_ui_focus_restore.bfc",
+   "category": "17_web_app",
+   "name": "ui_focus_restore",
+   "format": "bf2",
+   "description": "Track active, modal, and return-focus identifiers so closing a modal restores its invoking control.",
+   "notes": [],
+   "source_sha256": "20db9892d28c0d0a937e6e9f4c8e526da5450b7348870d2e423b39624079b381",
+   "source_bytes": 1342,
+   "program_id": "5f1bbd3eac44e1f230b0c5adca68f5d00a083ec97911080fb76780a010c440ae",
+   "bf_bytes": 1116,
+   "functions": 1,
+   "tests": [
+    "focus"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
    "license": "MIT"
   }
  ],

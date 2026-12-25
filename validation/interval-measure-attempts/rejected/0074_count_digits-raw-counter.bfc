@@ -1,0 +1,8 @@
+!bf2 p0074_count_digits
+; Count decimal digits, treating zero as one digit.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I)->I ~ $0:
+ (if (< $0 10) $1 (@loop (/ $0 10) (+ $1 1)))
+fn count_digits(I)->I:(@loop (if (< $0 0) (ssub 0 $0) $0) 1)
+test check:(do (assert (== (@count_digits 0) 1)) (assert (== (@count_digits 12345) 5)) (assert (== (@count_digits -99) 2)))

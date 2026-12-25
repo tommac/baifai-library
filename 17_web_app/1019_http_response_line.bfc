@@ -1,0 +1,19 @@
+!bf2 p1019_http_response_line
+; Render an HTTP/1.1 status line with a deterministic reason phrase and an unknown-status fallback.
+; SPDX-License-Identifier: MIT
+fn reason(I)->S:
+  (case $0
+    (200 "OK") (201 "Created") (202 "Accepted") (204 "No Content")
+    (301 "Moved Permanently") (302 "Found")
+    (400 "Bad Request") (401 "Unauthorized") (403 "Forbidden") (404 "Not Found")
+    (409 "Conflict") (418 "I'm a teapot") (429 "Too Many Requests")
+    (500 "Internal Server Error") (502 "Bad Gateway") (503 "Service Unavailable")
+    (_ "Unknown"))
+fn http_response_line(I)->S:
+  (str_concat "HTTP/1.1 " (str_concat (i64_to_str $0) (str_concat " " (@reason $0))))
+test lines:(do
+  (assert (== (@http_response_line 200) "HTTP/1.1 200 OK"))
+  (assert (== (@http_response_line 404) "HTTP/1.1 404 Not Found"))
+  (assert (== (@http_response_line 503) "HTTP/1.1 503 Service Unavailable"))
+  (assert (== (@http_response_line 799) "HTTP/1.1 799 Unknown"))
+  (assert (== (@http_response_line -1) "HTTP/1.1 -1 Unknown")))

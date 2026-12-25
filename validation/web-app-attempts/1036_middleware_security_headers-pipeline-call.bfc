@@ -1,0 +1,33 @@
+!bf2 p1036_middleware_security_headers
+; Add three baseline security headers without replacing values already supplied by the application.
+; SPDX-License-Identifier: MIT
+type Header = (* S S)
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn lower(I)->I:(if (& (>= $0 65) (<= $0 90)) (sadd $0 32) $0)
+fn same_step(B I Bytes Bytes)->B:(& $0 (== (@lower (@at $2 $1)) (@lower (@at $3 $1))))
+fn same_name(S S)->B:
+  (let ((a (str_to_bytes $0)) (b (str_to_bytes $1)))
+    (& (== (bytes_len a) (bytes_len b)) (fold (range 0 (bytes_len a)) true @same_step a b)))
+fn present(B Header S)->B:(| $0 (@same_name (.0 $1) $2))
+fn has([Header] S)->B:(fold $0 false @present $1)
+fn ensure([Header] S S)->[Header]:(if (@has $0 $1) $0 (list_push $0 (tup $1 $2)))
+fn middleware_security_headers([Header])->[Header]:
+  (|> $0
+    (ensure "X-Content-Type-Options" "nosniff")
+    (ensure "Referrer-Policy" "no-referrer")
+    (ensure "X-Frame-Options" "DENY"))
+test security:(do
+  (assert (== (@middleware_security_headers (list_new Header))
+    (list Header
+      (tup "X-Content-Type-Options" "nosniff")
+      (tup "Referrer-Policy" "no-referrer")
+      (tup "X-Frame-Options" "DENY"))))
+  (assert (== (@middleware_security_headers (list Header (tup "x-frame-options" "SAMEORIGIN")))
+    (list Header
+      (tup "x-frame-options" "SAMEORIGIN")
+      (tup "X-Content-Type-Options" "nosniff")
+      (tup "Referrer-Policy" "no-referrer"))))
+  (assert (== (list_len (@middleware_security_headers (list Header
+      (tup "X-Content-Type-Options" "nosniff")
+      (tup "Referrer-Policy" "origin")
+      (tup "X-Frame-Options" "DENY")))) 3)))

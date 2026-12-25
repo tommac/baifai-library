@@ -1,0 +1,12 @@
+!bf2 p1097_css_rgb_color
+; Render an RGB color after clamping each signed integer channel to the inclusive byte domain.
+; SPDX-License-Identifier: MIT
+fn channel(I)->S:(i64_to_str (clamp $0 0 255))
+fn css_rgb_color(I I I)->S:
+  (str_concat "rgb(" (str_concat (@channel $0) (str_concat ", " (str_concat (@channel $1) (str_concat ", " (str_concat (@channel $2) ")"))))))
+test colors:(do
+  (assert (== (@css_rgb_color 255 128 0) "rgb(255, 128, 0)"))
+  (assert (== (@css_rgb_color -1 256 12) "rgb(0, 255, 12)"))
+  (assert (== (@css_rgb_color 0 0 0) "rgb(0, 0, 0)"))
+  (assert (== (@css_rgb_color 255 255 255) "rgb(255, 255, 255)"))
+  (assert (== (@css_rgb_color -9223372036854775808 9223372036854775807 1) "rgb(0, 255, 1)")))

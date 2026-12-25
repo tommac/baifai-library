@@ -1,0 +1,15 @@
+!bf2 p1066_form_one_of
+; Validate a form value against an exact ordered allowlist without case folding.
+; SPDX-License-Identifier: MIT
+fn step(B S S)->B:(| $0 (== $1 $2))
+fn form_one_of(S [S])->R<S,S>:
+  (if (fold $1 false @step $0) (ok $0) (err "form value is not allowed"))
+test choices:(do
+  (assert (== (@form_one_of "red" (list S "red" "green" "blue")) (ok R<S,S> "red")))
+  (assert (== (@form_one_of "blue" (list S "red" "green" "blue")) (ok R<S,S> "blue")))
+  (assert (== (@form_one_of "Red" (list S "red" "green")) (err R<S,S> "form value is not allowed")))
+  (assert (== (@form_one_of "red " (list S "red" "green")) (err R<S,S> "form value is not allowed")))
+  (assert (== (@form_one_of "" (list S "" "x")) (ok R<S,S> "")))
+  (assert (== (@form_one_of "" (list S "x")) (err R<S,S> "form value is not allowed")))
+  (assert (== (@form_one_of "red" (list_new S)) (err R<S,S> "form value is not allowed")))
+  (assert (== (@form_one_of "é" (list S "é" "✓")) (ok R<S,S> "é"))))

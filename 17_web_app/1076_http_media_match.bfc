@@ -1,0 +1,19 @@
+!bf2 p1076_http_media_match
+; Score an Accept media range against a concrete type: none, global, subtype wildcard, or exact.
+; SPDX-License-Identifier: MIT
+type Media = (* S S)
+fn http_media_match(Media Media)->I:
+  (if (== $0 $1)
+    3
+    (if (& (== (.0 $0) (.0 $1)) (== (.1 $0) "*"))
+      2
+      (if (& (== (.0 $0) "*") (== (.1 $0) "*")) 1 0)))
+test media:(do
+  (assert (== (@http_media_match (tup "text" "html") (tup "text" "html")) 3))
+  (assert (== (@http_media_match (tup "text" "*") (tup "text" "html")) 2))
+  (assert (== (@http_media_match (tup "*" "*") (tup "text" "html")) 1))
+  (assert (== (@http_media_match (tup "application" "json") (tup "text" "html")) 0))
+  (assert (== (@http_media_match (tup "*" "json") (tup "application" "json")) 0))
+  (assert (== (@http_media_match (tup "text" "*") (tup "application" "json")) 0))
+  (assert (== (@http_media_match (tup "" "") (tup "" "")) 3))
+  (assert (== (@http_media_match (tup "TEXT" "HTML") (tup "text" "html")) 0)))

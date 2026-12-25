@@ -1,0 +1,14 @@
+!bf2 p1104_ui_empty_state
+; Choose loading, error, empty, or populated display state with explicit priority and item count.
+; SPDX-License-Identifier: MIT
+adt EmptyState = Loading | Error(S) | Empty | Populated(I)
+fn ui_empty_state(B O<S> I)->EmptyState:
+  (if $0 Loading (match $1 ((_) (if (<= $2 0) Empty (Populated $2))) ((message) (Error message))))
+test states:(do
+  (assert (== (@ui_empty_state true (some O<S> "offline") 3) Loading))
+  (assert (== (@ui_empty_state false (some O<S> "offline") 3) (Error "offline")))
+  (assert (== (@ui_empty_state false (some O<S> "") 0) (Error "")))
+  (assert (== (@ui_empty_state false (none O<S>) 0) Empty))
+  (assert (== (@ui_empty_state false (none O<S>) -1) Empty))
+  (assert (== (@ui_empty_state false (none O<S>) 1) (Populated 1)))
+  (assert (== (@ui_empty_state false (none O<S>) 9223372036854775807) (Populated 9223372036854775807))))

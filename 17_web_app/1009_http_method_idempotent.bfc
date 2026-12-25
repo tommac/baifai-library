@@ -1,0 +1,13 @@
+!bf2 p1009_http_method_idempotent
+; Classify HTTP methods whose repeated requests are intended to have the same effect.
+; SPDX-License-Identifier: MIT
+fn http_method_idempotent(S)->B:
+  (case $0
+    (("GET" "HEAD" "OPTIONS" "PUT" "TRACE" "DELETE") true)
+    (_ false))
+test methods:(do
+  (assert (@http_method_idempotent "GET"))
+  (assert (@http_method_idempotent "DELETE"))
+  (assert (== (@http_method_idempotent "POST") false))
+  (assert (== (@http_method_idempotent "get") false))
+  (assert (== (@http_method_idempotent "") false)))

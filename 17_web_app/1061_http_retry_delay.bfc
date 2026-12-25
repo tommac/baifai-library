@@ -1,0 +1,19 @@
+!bf2 p1061_http_retry_delay
+; Compute capped exponential retry delay with nonnegative inputs and saturating multiplication.
+; SPDX-License-Identifier: MIT
+fn nonnegative(I)->I:(clamp $0 0 9223372036854775807)
+fn step(I I I)->I:(smul $0 $2)
+fn http_retry_delay(I I I I)->I:
+  (let ((base (@nonnegative $0)) (attempt (@nonnegative $1)) (factor (@nonnegative $2)) (cap (@nonnegative $3)))
+    (clamp (fold (range 0 attempt) base @step factor) 0 cap))
+test delays:(do
+  (assert (== (@http_retry_delay 100 0 2 1000) 100))
+  (assert (== (@http_retry_delay 100 1 2 1000) 200))
+  (assert (== (@http_retry_delay 100 3 2 1000) 800))
+  (assert (== (@http_retry_delay 100 3 2 500) 500))
+  (assert (== (@http_retry_delay 100 3 1 1000) 100))
+  (assert (== (@http_retry_delay 100 3 0 1000) 0))
+  (assert (== (@http_retry_delay -100 3 2 1000) 0))
+  (assert (== (@http_retry_delay 100 -3 2 1000) 100))
+  (assert (== (@http_retry_delay 100 3 2 -1000) 0))
+  (assert (== (@http_retry_delay 9223372036854775807 2 9223372036854775807 1000) 1000)))

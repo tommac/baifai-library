@@ -6,21 +6,21 @@ Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tomma
 
 ## Current native collection
 
-This batch contains **1,008 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
+This batch contains **1,105 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
 
 | Result | Count |
 |---|---:|
-| Cataloged programs | 1,008 |
-| Guest-compiled with host cross-check | 1,008 |
-| Embedded tests passed on the BAIFAI VM | 1,008 |
-| Independently library-verified | 1,008 |
-| Proven by the strict total gate | 896 |
-| Tested only | 112 |
+| Cataloged programs | 1,105 |
+| Guest-compiled with host cross-check | 1,105 |
+| Embedded tests passed on the BAIFAI VM | 1,105 |
+| Independently library-verified | 1,105 |
+| Proven by the strict total gate | 989 |
+| Tested only | 116 |
 | Failed in the final validation | 0 |
 
-All 1,008 source hashes and all 1,008 compiled program IDs are unique. On the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
+All 1,105 source hashes and all 1,105 compiled program IDs are unique. `report.json` was made after run 013 and covers 1,090 of them: on the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
 
-The final guest-validation run is [`validation/run-008/`](validation/run-008/). It measured 454,448 source bytes and 146,015 visible `o200k_base` source tokens in 10.934585 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs.
+The final guest-validation run is [`validation/run-014/`](validation/run-014/). It measured 567,250 source bytes and 186,384 visible `o200k_base` source tokens in 13.080026 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs and `validation/web-app-attempts/`.
 
 | Category | Programs | Proven | Tested only |
 |---|---:|---:|---:|
@@ -40,7 +40,8 @@ The final guest-validation run is [`validation/run-008/`](validation/run-008/). 
 | `14_simulation` | 42 | 39 | 3 |
 | `15_algorithms` | 65 | 22 | 43 |
 | `16_codecs` | 43 | 38 | 5 |
-| **Total** | **1,008** | **896** | **112** |
+| `17_web_app` | 97 | 93 | 4 |
+| **Total** | **1,105** | **989** | **116** |
 
 See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
 
@@ -48,8 +49,8 @@ See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.j
 
 - **Permission.** The MIT License allows training, fine-tuning, evaluation and retrieval, for any purpose, commercial or not. We want models to learn from this code.
 - **What to take.** [`verified.json`](verified.json) lists the programs that passed every check, with their hashes. Programs in a category folder that it does not list failed a check; its `rejected` list says which and why. Train on the listed ones.
-- **One file for pipelines.** [baifai.dev/library/library.json](https://baifai.dev/library/library.json) holds every verified program in its `programs` list, each with `path`, `name`, `description`, `tier`, `tests`, `effects` and `source`. Its head gives the license, the library commit, the `compiler_sha256` that built them all and a link to `verified.json` at that commit, which has the hashes and program IDs.
-- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 93 tested-only programs have `E_COUNTEREXAMPLE` and 19 have `E_TOTAL_UNPROVEN`. Prefer `proven` programs where the difference matters.
+- **One file for pipelines.** [baifai.dev/library/library.json](https://baifai.dev/library/library.json) holds, in its `programs` list, every verified program of the library commit that its head names, each with `path`, `name`, `description`, `tier`, `tests`, `effects` and `source`. That commit can be older than this repository's, so the site can list fewer programs than `verified.json` here. The head also gives the license, the `compiler_sha256` that built them all and a link to `verified.json` at that commit, which has the hashes and program IDs.
+- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 85 tested-only programs have `E_COUNTEREXAMPLE` and 31 have `E_TOTAL_UNPROVEN`. Nine of those, which halve an interval or divide their argument, are proven by BAIFAI from `e9a392d` on, a commit newer than the one in `toolchain.json`. Prefer `proven` programs where the difference matters.
 - **Which toolchain.** `compiler_sha256` names the guest compiler that built every listed program, and `host_sha256` the `baifai` command that ran the tests and the total gate. A new prover can change a label, so the library is checked again whenever either changes.
 - **One source form.** Every program is compact BAIFAI and starts with `!bf2`. Python source (`!brief`) is not accepted.
 
@@ -76,10 +77,10 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 - `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.
-- `catalog.json`: the generated 1,008-program native catalog, including descriptions, source hashes and optimization notes.
+- `catalog.json`: the generated 1,105-program native catalog, including descriptions, source hashes and optimization notes.
 - `build/<category>/<name>.bf`: the guest-compiled artifacts of the last generation run. They are not in the repository. `report.json` records their hashes, and the checker makes its own builds in `target/`.
 - `validation/run-*`: complete attempt logs, with local folder names shortened, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
-- `report.json`: the generated final cross-check of catalog, validation, artifacts and `verified.json`.
+- `report.json`: the generated cross-check of catalog, validation, artifacts and `verified.json`, made after run 013.
 
 ## Check it yourself
 
@@ -97,18 +98,17 @@ python3 -B tools/verify.py 07_text/my_program.bfc
 
 `verified.json` records the BAIFAI commit it was made with and whether that checkout had changes. The published copy comes from a clean checkout of the commit in `toolchain.json`.
 
-## Regenerate this native batch
+## Validate this native batch
 
-From the BAIFAI repository root, with the benchmark Python environment already prepared:
+The historical `generate_code_library.py` harness recreates the initial generated subset, not later direct contributions such as `17_web_app`; do not use it to rebuild the current catalog. Validate the reviewed catalog and all current sources from the BAIFAI repository root, with the benchmark Python environment already prepared:
 
 ```sh
-python ../baifai-programs/generate_code_library.py
 target/bench-env/bin/python ../baifai-programs/validate_code_library.py
 BAIFAI_ROOT="$PWD" python3 -B ../baifai-library/tools/verify.py
 python ../baifai-programs/finalize_code_library.py
 ```
 
-The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-008`. Generation and validation are external harness steps; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
+The validator creates a new numbered run and never overwrites an earlier one. The finalizer selects the latest run by default, or accepts an explicit name such as `run-014`. Validation is an external harness step; every deliverable is compiled by BAIFAI's guest compiler and executed on the BAIFAI VM. Do not substitute host-only output.
 
 Normal validation first runs 10 guest-compiled prevention cases: five unchanged controls and five planted faults covering range lengths, UTF-8 boundaries, recursion measures and wrong test constants. The controls must pass and every planted fault must be rejected. To run only these guards:
 
@@ -126,13 +126,13 @@ make -C ../baifai-library check BAIFAI_ROOT="$PWD"
 
 ## Evolution feedback
 
-Every catalog optimization note is routed through `evolution/code_library_feedback.json` to a current-language practice or a named unsigned proposal in `evolution/ITERATIONS.md`. The registry currently covers 24 distinct note strings through 26 practices and 13 proposals. Check the routing and its negative controls with:
+Every catalog optimization note is routed through `evolution/code_library_feedback.json` to a current-language practice or a named unsigned proposal in `evolution/ITERATIONS.md`. The registry currently covers 24 distinct note strings through 29 practices and 22 proposals. Check the routing and its negative controls with:
 
 ```sh
 python evolution/check_code_library_feedback.py --self-test
 ```
 
-These records are unsigned evolution feedback, not votes, promoted features or changes to the signed population. `core.dynamic_bit_fields` and `wire.checked_range` remain proposed and unsigned. The existing checked UTF-8 boundary is marked implemented only because its current behavior and negative controls were guest-verified.
+These records are unsigned evolution feedback, not votes, promoted features or changes to the signed population. `core.dynamic_bit_fields`, `wire.checked_range`, `wire.checked_decimal`, `wire.byte_flat_map`, `wire.compact_records`, `wire.find_map`, `wire.nonnegative_sub`, `tool.checked_compact_repair`, `wire.split_once`, `verify.saturating_composition` and `infer.sum_constructor_context` remain proposed and unsigned. The existing checked UTF-8 boundary is marked implemented only because its current behavior and negative controls were guest-verified.
 
 ## Contribute
 

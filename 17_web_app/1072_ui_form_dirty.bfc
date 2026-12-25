@@ -1,0 +1,13 @@
+!bf2 p1072_ui_form_dirty
+; Detect form edits through structural comparison of ordered baseline and current fields.
+; SPDX-License-Identifier: MIT
+type Field = (* S S)
+fn ui_form_dirty([Field] [Field])->B:(!= $0 $1)
+test dirty:(do
+  (assert (== (@ui_form_dirty (list Field (tup "name" "Ada")) (list Field (tup "name" "Ada"))) false))
+  (assert (@ui_form_dirty (list Field (tup "name" "Ada")) (list Field (tup "name" "Grace"))))
+  (assert (@ui_form_dirty (list_new Field) (list Field (tup "name" ""))))
+  (assert (== (@ui_form_dirty (list_new Field) (list_new Field)) false))
+  (assert (@ui_form_dirty (list Field (tup "a" "1") (tup "b" "2")) (list Field (tup "b" "2") (tup "a" "1"))))
+  (assert (@ui_form_dirty (list Field (tup "a" "1")) (list Field (tup "a" "1") (tup "a" "1"))))
+  (assert (@ui_form_dirty (list Field (tup "name" "é")) (list Field (tup "name" "e")))))

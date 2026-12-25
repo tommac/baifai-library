@@ -1,0 +1,21 @@
+!bf2 p1054_ui_focus_trap
+; Move focus forward or backward with wraparound inside a nonempty focus ring.
+; SPDX-License-Identifier: MIT
+fn ui_focus_trap(I I B)->I:
+  (if (<= $0 0)
+    -1
+    (let ((last (ssub $0 1)) (current (clamp $1 0 (ssub $0 1))))
+      (if $2
+        (if (== current last) 0 (sadd current 1))
+        (if (== current 0) last (ssub current 1))))))
+test focus:(do
+  (assert (== (@ui_focus_trap 3 0 true) 1))
+  (assert (== (@ui_focus_trap 3 2 true) 0))
+  (assert (== (@ui_focus_trap 3 0 false) 2))
+  (assert (== (@ui_focus_trap 3 2 false) 1))
+  (assert (== (@ui_focus_trap 1 0 true) 0))
+  (assert (== (@ui_focus_trap 1 0 false) 0))
+  (assert (== (@ui_focus_trap 3 99 true) 0))
+  (assert (== (@ui_focus_trap 3 -2 false) 2))
+  (assert (== (@ui_focus_trap 0 0 true) -1))
+  (assert (== (@ui_focus_trap -3 0 false) -1)))

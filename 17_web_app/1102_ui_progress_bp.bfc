@@ -1,0 +1,19 @@
+!bf2 p1102_ui_progress_bp
+; Compute clamped progress in basis points with multiplication bounded to signed 64-bit precision.
+; SPDX-License-Identifier: MIT
+fn ui_progress_bp(I I)->R<S,I>:
+  (if (<= $0 0)
+    (ok 0)
+    (if (& (>= $1 1) (<= $1 922337203685477))
+      (ok (sdiv_or (smul (clamp $0 0 $1) 10000) $1 0))
+      (err "progress total must be from 1 to 922337203685477")))
+test progress:(do
+  (assert (== (@ui_progress_bp 1 2) (ok R<S,I> 5000)))
+  (assert (== (@ui_progress_bp 1 3) (ok R<S,I> 3333)))
+  (assert (== (@ui_progress_bp 0 10) (ok R<S,I> 0)))
+  (assert (== (@ui_progress_bp -1 10) (ok R<S,I> 0)))
+  (assert (== (@ui_progress_bp 11 10) (ok R<S,I> 10000)))
+  (assert (== (@ui_progress_bp 1 0) (err R<S,I> "progress total must be from 1 to 922337203685477")))
+  (assert (== (@ui_progress_bp 1 922337203685478) (err R<S,I> "progress total must be from 1 to 922337203685477")))
+  (assert (== (@ui_progress_bp 922337203685477 922337203685477) (ok R<S,I> 10000)))
+  (assert (== (@ui_progress_bp 1 -1) (err R<S,I> "progress total must be from 1 to 922337203685477"))))

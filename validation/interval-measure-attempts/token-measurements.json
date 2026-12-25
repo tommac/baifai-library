@@ -1,0 +1,175 @@
+{
+  "tokenizer": "o200k_base",
+  "provider_tokens": null,
+  "scope": "Visible source tokens for original, accepted and retained rejected snapshots; not complete attempt totals.",
+  "records": [
+    {
+      "attempt": "original",
+      "path": "original/0074_count_digits.bfc",
+      "source_sha256": "98616cd2f6cc2b190bb43ac4c276909502c3de43ad13a284333d2c4c7250bd89",
+      "source_bytes": 496,
+      "visible_source_tokens": 173
+    },
+    {
+      "attempt": "original",
+      "path": "original/0083_power_fast_exponentiation.bfc",
+      "source_sha256": "960dde37054f7f113bca61ec3d41f94274a926f7728b37fde7a826e9d60319c8",
+      "source_bytes": 631,
+      "visible_source_tokens": 223
+    },
+    {
+      "attempt": "original",
+      "path": "original/0470_list_binary_search.bfc",
+      "source_sha256": "42810e7d27fda76f0eed46122a341d1ef5d68242ec54f22945bf2029e63b8de9",
+      "source_bytes": 655,
+      "visible_source_tokens": 260
+    },
+    {
+      "attempt": "original",
+      "path": "original/0545_string_repeat.bfc",
+      "source_sha256": "4cf926a8ad1525c595863990686325c012e64978574f3a76ace530f0e0721334",
+      "source_bytes": 491,
+      "visible_source_tokens": 168
+    },
+    {
+      "attempt": "original",
+      "path": "original/0909_binary_search_first.bfc",
+      "source_sha256": "610b4b845b9acb2da747b872f89aa09894731f55265db927045413563c8543d4",
+      "source_bytes": 596,
+      "visible_source_tokens": 235
+    },
+    {
+      "attempt": "original",
+      "path": "original/0910_binary_search_last.bfc",
+      "source_sha256": "6869b0d9839daba16c34b9a7e69e0cf743457b7baeb777f3d7cacee2825221a4",
+      "source_bytes": 715,
+      "visible_source_tokens": 286
+    },
+    {
+      "attempt": "original",
+      "path": "original/0911_lower_bound.bfc",
+      "source_sha256": "976c5b3d5e420cefe8a33e773ab85703d1276fd991a584c630677149691b91fc",
+      "source_bytes": 519,
+      "visible_source_tokens": 201
+    },
+    {
+      "attempt": "original",
+      "path": "original/0912_upper_bound.bfc",
+      "source_sha256": "b86cf728b11164515490f52c7df623e7c7e4f1166640a30807a5faaea4c3d2ec",
+      "source_bytes": 519,
+      "visible_source_tokens": 201
+    },
+    {
+      "attempt": "original",
+      "path": "original/0932_fibonacci_matrix_power.bfc",
+      "source_sha256": "841eb14a3597edd9d0689e61cad372bcc27985c7daf95cba0c41254bdae313ac",
+      "source_bytes": 566,
+      "visible_source_tokens": 214
+    },
+    {
+      "attempt": "original",
+      "path": "original/0939_lis_lower_bound_length.bfc",
+      "source_sha256": "5e603d01dbbf9dc14d16d70d45fb204714551eddb9c1f6c85213432f2cc5ce7f",
+      "source_bytes": 734,
+      "visible_source_tokens": 284
+    },
+    {
+      "attempt": "original",
+      "path": "original/0965_newton_cube_root.bfc",
+      "source_sha256": "a9b4844d6544d7878cf020350df524b112bbfa5bb5ef0e62d6dcc0c03ee62614",
+      "source_bytes": 565,
+      "visible_source_tokens": 217
+    },
+    {
+      "attempt": "accepted",
+      "path": "02_number_theory/0074_count_digits.bfc",
+      "source_sha256": "7b93ebbfadb735b5deac49c737ad793ee2f5081140a09254e318d13ed5175b90",
+      "source_bytes": 461,
+      "visible_source_tokens": 157
+    },
+    {
+      "attempt": "accepted",
+      "path": "02_number_theory/0083_power_fast_exponentiation.bfc",
+      "source_sha256": "9dd36b69df5e76b0e54ac08d608be2cc083697a5a16f57621d696622cb448a8f",
+      "source_bytes": 593,
+      "visible_source_tokens": 205
+    },
+    {
+      "attempt": "accepted",
+      "path": "06_collections/0470_list_binary_search.bfc",
+      "source_sha256": "88907b4caf2128a6ac8efb82788de02c3e4ed192de9af413b19c0deaa8fa0a67",
+      "source_bytes": 702,
+      "visible_source_tokens": 279
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0909_binary_search_first.bfc",
+      "source_sha256": "9848b7acd54f97353e04679f03b26db79f4c7978b70e598054c0302a0f514495",
+      "source_bytes": 603,
+      "visible_source_tokens": 236
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0910_binary_search_last.bfc",
+      "source_sha256": "05affcf11998a8d5c3d1deb879827db42530b0b034ae444d3f67d6b22e5ae1ef",
+      "source_bytes": 722,
+      "visible_source_tokens": 287
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0911_lower_bound.bfc",
+      "source_sha256": "901156ab044d3ad0836162d3417b31457d546c5a5fd9f39f5a7c6853ec8b63c5",
+      "source_bytes": 526,
+      "visible_source_tokens": 202
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0912_upper_bound.bfc",
+      "source_sha256": "651d41aebe215f21ddb0673a8e9feb794174a94059e100f422dce0cecbaae079",
+      "source_bytes": 526,
+      "visible_source_tokens": 202
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0939_lis_lower_bound_length.bfc",
+      "source_sha256": "e2da556fe6c90af6093fd433d631239ca513ae9a19d6f7f1cd956e174773cfad",
+      "source_bytes": 741,
+      "visible_source_tokens": 285
+    },
+    {
+      "attempt": "accepted",
+      "path": "15_algorithms/0965_newton_cube_root.bfc",
+      "source_sha256": "d34b7c67c8f6a948c4966d4ee0007a4827ebb05b9b5253caf118a5b783441035",
+      "source_bytes": 617,
+      "visible_source_tokens": 243
+    },
+    {
+      "attempt": "rejected",
+      "path": "rejected/0074_count_digits-raw-counter.bfc",
+      "source_sha256": "06365152e5ddf38350e4d62b1c908f395a6fbfe451293528f0612a674b6e7662",
+      "source_bytes": 458,
+      "visible_source_tokens": 155
+    },
+    {
+      "attempt": "rejected",
+      "path": "rejected/0545_string_repeat-uncapped.bfc",
+      "source_sha256": "9e25474a6a14e0a14f96e60c073aaccd476836989508404540926a252e765aa8",
+      "source_bytes": 466,
+      "visible_source_tokens": 155
+    },
+    {
+      "attempt": "rejected",
+      "path": "rejected/0932_fibonacci_matrix_power-uncapped.bfc",
+      "source_sha256": "fae179ea4c9d1a93e207e882ab0cfb1285ac33549194afb2dcbc7ed3fa1547b8",
+      "source_bytes": 553,
+      "visible_source_tokens": 209
+    },
+    {
+      "attempt": "rejected",
+      "path": "rejected/0965_newton_cube_root-min-bound.bfc",
+      "source_sha256": "b5e1c2a87686b43a85832cb601be2496cf3a3587ef6334753723f3cc6b02dda0",
+      "source_bytes": 613,
+      "visible_source_tokens": 240
+    }
+  ]
+}

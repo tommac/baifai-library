@@ -1,0 +1,7 @@
+!bf2 p0545_string_repeat
+; Repeat a string using bounded doubling and concatenation.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use logarithmic string growth and one exact final slice rather than n concatenations.
+fn loop(S I S)->S ~ (clamp $1 0 100000):(if (<= $1 0) $2 (@loop (str_concat $0 $0) (sdiv_or $1 2 0) (if (== (band $1 1) 1) (str_concat $2 $0) $2)))
+fn string_repeat(S I)->S:(if (<= $1 0) "" (@loop $0 $1 ""))
+test check:(assert (== (@string_repeat "ab" 3) "ababab"))

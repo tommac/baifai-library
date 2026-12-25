@@ -1,0 +1,23 @@
+!bf2 p1013_url_query_encode
+; Percent-encode every query byte except ASCII unreserved characters, returning ASCII text.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn hex(I)->I:(if (< $0 10) (sadd 48 $0) (sadd 55 $0))
+fn unreserved(I)->B:
+  (| (& (>= $0 48) (<= $0 57))
+    (| (& (>= $0 65) (<= $0 90))
+      (| (& (>= $0 97) (<= $0 122)) (case $0 ((45 46 95 126) true) (_ false)))))
+fn step([I] I Bytes)->[I]:
+  (let ((b (@at $2 $1)))
+    (if (@unreserved b)
+      (list_push $0 b)
+      (list_push (list_push (list_push $0 37) (@hex (bits b 4 4))) (@hex (bits b 0 4)))))
+fn url_query_encode(S)->S:
+  (let ((b (str_to_bytes $0))
+        (out (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list_new I) @step b))))
+    (match (bytes_to_str out) ((_) "") ((s) s)))
+test encoding:(do
+  (assert (== (@url_query_encode "") ""))
+  (assert (== (@url_query_encode "AZaz09-._~") "AZaz09-._~"))
+  (assert (== (@url_query_encode "a b+c/") "a%20b%2Bc%2F"))
+  (assert (== (@url_query_encode "é") "%C3%A9")))

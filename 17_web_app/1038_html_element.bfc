@@ -1,0 +1,35 @@
+!bf2 p1038_html_element
+; Render an HTML element after validating its ASCII tag name and escaping its text content.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn letter(I)->B:(| (& (>= $0 65) (<= $0 90)) (& (>= $0 97) (<= $0 122)))
+fn tag_tail(I)->B:(| (@letter $0) (| (& (>= $0 48) (<= $0 57)) (== $0 45)))
+fn tag_step(B I Bytes)->B:(& $0 (@tag_tail (@at $2 $1)))
+fn tag_valid(S)->B:
+  (let ((b (str_to_bytes $0)))
+    (& (> (bytes_len b) 0) (& (@letter (@at b 0)) (fold (range 1 (ssub (bytes_len b) 1)) true @tag_step b))))
+fn add_byte([I] I Bytes)->[I]:(list_push $0 (@at $2 $1))
+fn extend([I] Bytes)->[I]:(fold (range 0 (bytes_len $1)) $0 @add_byte $1)
+fn escape_step([I] I Bytes)->[I]:
+  (let ((b (@at $2 $1)))
+    (case b
+      (38 (@extend $0 (str_to_bytes "&amp;")))
+      (60 (@extend $0 (str_to_bytes "&lt;")))
+      (62 (@extend $0 (str_to_bytes "&gt;")))
+      (34 (@extend $0 (str_to_bytes "&quot;")))
+      (39 (@extend $0 (str_to_bytes "&#39;")))
+      (_ (list_push $0 b))))
+fn escape(S)->S:
+  (let ((b (str_to_bytes $0)) (out (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list_new I) @escape_step b))))
+    (match (bytes_to_str out) ((_) "") ((s) s)))
+fn html_element(S S)->R<S,S>:
+  (if (@tag_valid $0)
+    (ok (str_concat "<" (str_concat $0 (str_concat ">" (str_concat (@escape $1) (str_concat "</" (str_concat $0 ">")))))))
+    (err "invalid HTML tag name"))
+test elements:(do
+  (assert (== (@html_element "p" "Hello") (ok R<S,S> "<p>Hello</p>")))
+  (assert (== (@html_element "h1" "<unsafe>") (ok R<S,S> "<h1>&lt;unsafe&gt;</h1>")))
+  (assert (== (@html_element "my-card" "café") (ok R<S,S> "<my-card>café</my-card>")))
+  (assert (== (@html_element "" "x") (err R<S,S> "invalid HTML tag name")))
+  (assert (== (@html_element "1div" "x") (err R<S,S> "invalid HTML tag name")))
+  (assert (== (@html_element "p onclick" "x") (err R<S,S> "invalid HTML tag name"))))

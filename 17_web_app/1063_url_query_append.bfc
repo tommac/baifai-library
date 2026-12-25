@@ -1,0 +1,31 @@
+!bf2 p1063_url_query_append
+; Append an undecoded query before any fragment, choosing an empty, question-mark, or ampersand boundary.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn hash_step(O<I> I Bytes)->O<I>:(match $0 ((_) (if (== (@at $2 $1) 35) (some $1) none)) ((i) (some i)))
+fn question_step(B I Bytes)->B:(| $0 (== (@at $2 $1) 63))
+fn split(S)->(* S S):
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)) (found (fold (range 0 (bytes_len b)) (none O<I>) @hash_step b)))
+    (match found
+      ((_) (tup $0 ""))
+      ((i) (tup (match (str_slice $0 0 i) ((_) "") ((s) s)) (match (str_slice $0 i n) ((_) "") ((s) s))))))
+fn append_base(S S)->S:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)) (question (fold (range 0 (bytes_len b)) false @question_step b)))
+    (if (! question)
+      (str_concat $0 (str_concat "?" $1))
+      (if (| (== (@at b (ssub n 1)) 63) (== (@at b (ssub n 1)) 38))
+        (str_concat $0 $1)
+        (str_concat $0 (str_concat "&" $1)))))
+fn url_query_append(S S)->S:
+  (let ((parts (@split $0)))
+    (if (== $1 "") $0 (str_concat (@append_base (.0 parts) $1) (.1 parts))))
+test queries:(do
+  (assert (== (@url_query_append "/search" "a=1") "/search?a=1"))
+  (assert (== (@url_query_append "/search?x=1" "a=1") "/search?x=1&a=1"))
+  (assert (== (@url_query_append "/search?" "a=1") "/search?a=1"))
+  (assert (== (@url_query_append "/search?x=1&" "a=1") "/search?x=1&a=1"))
+  (assert (== (@url_query_append "/search#top" "a=1") "/search?a=1#top"))
+  (assert (== (@url_query_append "/search?x=1#top" "a=1") "/search?x=1&a=1#top"))
+  (assert (== (@url_query_append "/search#top" "") "/search#top"))
+  (assert (== (@url_query_append "/search#" "a=1") "/search?a=1#"))
+  (assert (== (@url_query_append "" "a=1") "?a=1")))

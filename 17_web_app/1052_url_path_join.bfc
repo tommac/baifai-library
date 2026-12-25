@@ -1,0 +1,27 @@
+!bf2 p1052_url_path_join
+; Join URL path pieces with one slash at their boundary without normalizing interior segments.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn starts(S)->B:(== (@at (str_to_bytes $0) 0) 47)
+fn ends(S)->B:(let ((b (str_to_bytes $0))) (== (@at b (ssub (bytes_len b) 1)) 47))
+fn without_first(S)->S:(match (str_slice $0 1 (str_len $0)) ((_) "") ((s) s))
+fn url_path_join(S S)->S:
+  (if (== $0 "")
+    (if (== $1 "") "/" (if (@starts $1) $1 (str_concat "/" $1)))
+    (if (== $1 "")
+      (if (@ends $0) $0 (str_concat $0 "/"))
+      (if (@ends $0)
+        (if (@starts $1) (str_concat $0 (@without_first $1)) (str_concat $0 $1))
+        (if (@starts $1) (str_concat $0 $1) (str_concat $0 (str_concat "/" $1))))))
+test paths:(do
+  (assert (== (@url_path_join "/api" "users") "/api/users"))
+  (assert (== (@url_path_join "/api/" "users") "/api/users"))
+  (assert (== (@url_path_join "/api" "/users") "/api/users"))
+  (assert (== (@url_path_join "/api/" "/users") "/api/users"))
+  (assert (== (@url_path_join "/" "/") "/"))
+  (assert (== (@url_path_join "" "users") "/users"))
+  (assert (== (@url_path_join "" "/users") "/users"))
+  (assert (== (@url_path_join "" "") "/"))
+  (assert (== (@url_path_join "/api" "") "/api/"))
+  (assert (== (@url_path_join "/api/" "") "/api/"))
+  (assert (== (@url_path_join "/a/../b" "./c") "/a/../b/./c")))

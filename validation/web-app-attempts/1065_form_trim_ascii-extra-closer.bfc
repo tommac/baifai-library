@@ -1,0 +1,20 @@
+!bf2 p1065_form_trim_ascii
+; Trim ASCII space, tab, carriage return, and newline from both ends of form text.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn space(I)->B:(case $0 ((9 10 13 32) true) (_ false))
+fn first(O<I> I Bytes)->O<I>:(match $0 ((_) (if (@space (@at $2 $1)) none (some $1))) ((i) (some i)))
+fn last(I I Bytes)->I:(if (@space (@at $2 $1)) $0 (sadd $1 1))
+fn form_trim_ascii(S)->S:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)))
+    (let ((lo (match (fold (range 0 n) (none O<I>) @first b) ((_) 0) ((i) i))) (hi (fold (range 0 n) 0 @last b)))
+      (match (str_slice $0 lo hi) ((_) "") ((s) s)))))
+test trimming:(do
+  (assert (== (@form_trim_ascii "  hello \t") "hello"))
+  (assert (== (@form_trim_ascii "\r\nhello\n") "hello"))
+  (assert (== (@form_trim_ascii " \t\r\n") ""))
+  (assert (== (@form_trim_ascii "") ""))
+  (assert (== (@form_trim_ascii "a b") "a b"))
+  (assert (== (@form_trim_ascii "  a  b  ") "a  b"))
+  (assert (== (@form_trim_ascii " x ") " x "))
+  (assert (== (@form_trim_ascii " é ") "é")))

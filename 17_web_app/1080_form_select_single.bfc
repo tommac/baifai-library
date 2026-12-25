@@ -1,0 +1,13 @@
+!bf2 p1080_form_select_single
+; Accept a single-select value only when it occurs in the exact ordered option list.
+; SPDX-License-Identifier: MIT
+fn hit(B S S)->B:(| $0 (== $1 $2))
+fn form_select_single([S] S)->O<S>:(if (fold $0 false @hit $1) (some $1) none)
+test selections:(do
+  (assert (== (@form_select_single (list S "small" "medium" "large") "medium") (some O<S> "medium")))
+  (assert (== (@form_select_single (list S "small" "medium") "Medium") (none O<S>)))
+  (assert (== (@form_select_single (list_new S) "small") (none O<S>)))
+  (assert (== (@form_select_single (list S "" "x") "") (some O<S> "")))
+  (assert (== (@form_select_single (list S "x" "x") "x") (some O<S> "x")))
+  (assert (== (@form_select_single (list S "é") "é") (some O<S> "é")))
+  (assert (== (@form_select_single (list S "x") "") (none O<S>))))

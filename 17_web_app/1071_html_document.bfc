@@ -1,0 +1,26 @@
+!bf2 p1071_html_document
+; Render a minimal HTML document with escaped title text and a pre-rendered body.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn add_byte([I] I Bytes)->[I]:(list_push $0 (@at $2 $1))
+fn extend([I] Bytes)->[I]:(fold (range 0 (bytes_len $1)) $0 @add_byte $1)
+fn step([I] I Bytes)->[I]:
+  (let ((b (@at $2 $1)))
+    (case b
+      (38 (@extend $0 (str_to_bytes "&amp;")))
+      (60 (@extend $0 (str_to_bytes "&lt;")))
+      (62 (@extend $0 (str_to_bytes "&gt;")))
+      (34 (@extend $0 (str_to_bytes "&quot;")))
+      (39 (@extend $0 (str_to_bytes "&#39;")))
+      (_ (list_push $0 b))))
+fn escape(S)->S:
+  (let ((b (str_to_bytes $0)) (out (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list_new I) @step b))))
+    (match (bytes_to_str out) ((_) "") ((s) s)))
+fn html_document(S S)->S:
+  (str_concat "<!doctype html><html><head><meta charset=\"utf-8\"><title>"
+    (str_concat (@escape $0) (str_concat "</title></head><body>" (str_concat $1 "</body></html>"))))
+test documents:(do
+  (assert (== (@html_document "Hello" "<p>World</p>") "<!doctype html><html><head><meta charset=\"utf-8\"><title>Hello</title></head><body><p>World</p></body></html>"))
+  (assert (== (@html_document "<unsafe>" "") "<!doctype html><html><head><meta charset=\"utf-8\"><title>&lt;unsafe&gt;</title></head><body></body></html>"))
+  (assert (== (@html_document "A&B" "<b>safe</b>") "<!doctype html><html><head><meta charset=\"utf-8\"><title>A&amp;B</title></head><body><b>safe</b></body></html>"))
+  (assert (== (@html_document "Café" "✓") "<!doctype html><html><head><meta charset=\"utf-8\"><title>Café</title></head><body>✓</body></html>")))

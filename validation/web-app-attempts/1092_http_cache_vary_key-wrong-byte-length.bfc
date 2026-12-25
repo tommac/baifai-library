@@ -1,0 +1,17 @@
+!bf2 p1092_http_cache_vary_key
+; Build an unambiguous ordered cache key from named header fields, distinguishing missing and empty values.
+; SPDX-License-Identifier: MIT
+type Field = (* S S)
+fn first(O<S> Field S)->O<S>:(match $0 ((_) (if (== (.0 $1) $2) (some (.1 $1)) none)) ((v) (some v)))
+fn part(S S [Field])->S:
+  (let ((found (fold $2 (none O<S>) @first $1)) (encoded (match found ((_) "-") ((v) (str_concat (i64_to_str (str_len v)) (str_concat ":" v))))))
+    (if (== $0 "") (str_concat $1 (str_concat "=" encoded)) (str_concat $0 (str_concat "|" (str_concat $1 (str_concat "=" encoded))))))
+fn http_cache_vary_key([Field] [S])->S:(fold $1 "" @part $0)
+test keys:(do
+  (assert (== (@http_cache_vary_key (list Field (tup "accept" "json") (tup "origin" "https://a")) (list S "origin" "accept")) "origin=8:https://a|accept=4:json"))
+  (assert (== (@http_cache_vary_key (list Field (tup "x" "a|b") (tup "x" "second")) (list S "x")) "x=3:a|b"))
+  (assert (== (@http_cache_vary_key (list_new Field) (list S "x")) "x=-"))
+  (assert (== (@http_cache_vary_key (list Field (tup "x" "")) (list S "x")) "x=0:"))
+  (assert (== (@http_cache_vary_key (list Field (tup "x" "é")) (list S "x")) "x=2:é"))
+  (assert (== (@http_cache_vary_key (list_new Field) (list_new S)) ""))
+  (assert (== (@http_cache_vary_key (list Field (tup "X" "a")) (list S "x")) "x=-")))

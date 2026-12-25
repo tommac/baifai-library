@@ -1,0 +1,10 @@
+!bf2 p1083_css_pixel_value
+; Format any signed 64-bit integer as an explicit CSS pixel length without arithmetic conversion.
+; SPDX-License-Identifier: MIT
+fn css_pixel_value(I)->S:(str_concat (i64_to_str $0) "px")
+test pixels:(do
+  (assert (== (@css_pixel_value 0) "0px"))
+  (assert (== (@css_pixel_value 16) "16px"))
+  (assert (== (@css_pixel_value -4) "-4px"))
+  (assert (== (@css_pixel_value 9223372036854775807) "9223372036854775807px"))
+  (assert (== (@css_pixel_value -9223372036854775808) "-9223372036854775808px")))

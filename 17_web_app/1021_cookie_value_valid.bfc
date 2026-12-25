@@ -1,0 +1,21 @@
+!bf2 p1021_cookie_value_valid
+; Accept only RFC cookie octets in a cookie value, with the empty value allowed.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn cookie_octet(I)->B:
+  (| (== $0 33)
+    (| (& (>= $0 35) (<= $0 43))
+      (| (& (>= $0 45) (<= $0 58))
+        (| (& (>= $0 60) (<= $0 91)) (& (>= $0 93) (<= $0 126))))))
+fn step(B I Bytes)->B:(& $0 (@cookie_octet (@at $2 $1)))
+fn cookie_value_valid(S)->B:
+  (let ((b (str_to_bytes $0))) (fold (range 0 (bytes_len b)) true @step b))
+test values:(do
+  (assert (@cookie_value_valid ""))
+  (assert (@cookie_value_valid "abcXYZ123-_"))
+  (assert (== (@cookie_value_valid "two words") false))
+  (assert (== (@cookie_value_valid "a;b") false))
+  (assert (== (@cookie_value_valid "a,b") false))
+  (assert (== (@cookie_value_valid "a\\b") false))
+  (assert (== (@cookie_value_valid "\"") false))
+  (assert (== (@cookie_value_valid "é") false)))

@@ -1,0 +1,27 @@
+!bf2 p1057_ui_toast_queue
+; Reduce a bounded unique toast queue, evicting the oldest toast and refreshing duplicate identifiers.
+; SPDX-License-Identifier: MIT
+type Toast = (* I S)
+adt ToastAction = Add(I S) | Dismiss(I) | Clear
+fn different(Toast I)->B:(!= (.0 $0) $1)
+fn keep([Toast] I [Toast])->[Toast]:(match (list_get $2 $1) ((_) $0) ((x) (list_push $0 x)))
+fn drop_first([Toast])->[Toast]:(fold (range 1 (ssub (list_len $0) 1)) (list_new Toast) @keep $0)
+fn add([Toast] I I S)->[Toast]:
+  (if (<= $1 0)
+    (list_new Toast)
+    (let ((remaining (filter $0 @different $2)))
+      (list_push (if (>= (list_len remaining) $1) (@drop_first remaining) remaining) (tup $2 $3)))))
+fn ui_toast_queue([Toast] I ToastAction)->[Toast]:
+  (match $2
+    ((Add id text) (@add $0 $1 id text))
+    ((Dismiss id) (filter $0 @different id))
+    (Clear (list_new Toast))))
+test toasts:(do
+  (assert (== (@ui_toast_queue (list_new Toast) 2 (Add 1 "one")) (list Toast (tup 1 "one"))))
+  (assert (== (@ui_toast_queue (list Toast (tup 1 "one") (tup 2 "two")) 2 (Add 3 "three"))
+    (list Toast (tup 2 "two") (tup 3 "three"))))
+  (assert (== (@ui_toast_queue (list Toast (tup 1 "one") (tup 2 "two")) 2 (Add 1 "new"))
+    (list Toast (tup 2 "two") (tup 1 "new"))))
+  (assert (== (@ui_toast_queue (list Toast (tup 1 "one") (tup 2 "two")) 2 (Dismiss 1)) (list Toast (tup 2 "two"))))
+  (assert (== (@ui_toast_queue (list Toast (tup 1 "one")) 0 (Add 2 "two")) (list_new Toast)))
+  (assert (== (@ui_toast_queue (list Toast (tup 1 "one")) 2 Clear) (list_new Toast))))

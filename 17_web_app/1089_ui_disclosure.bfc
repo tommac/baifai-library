@@ -1,0 +1,17 @@
+!bf2 p1089_ui_disclosure
+; Toggle one exclusive disclosure by nonnegative identifier, closing the open item on a repeated action.
+; SPDX-License-Identifier: MIT
+fn ui_disclosure(O<I> I)->O<I>:
+  (if (< $1 0)
+    $0
+    (match $0
+      ((_) (some $1))
+      ((current) (if (== current $1) none (some $1)))))
+test disclosures:(do
+  (assert (== (@ui_disclosure (none O<I>) 2) (some O<I> 2)))
+  (assert (== (@ui_disclosure (some O<I> 2) 2) (none O<I>)))
+  (assert (== (@ui_disclosure (some O<I> 1) 2) (some O<I> 2)))
+  (assert (== (@ui_disclosure (some O<I> 1) -1) (some O<I> 1)))
+  (assert (== (@ui_disclosure (none O<I>) -1) (none O<I>)))
+  (assert (== (@ui_disclosure (none O<I>) 0) (some O<I> 0)))
+  (assert (== (@ui_disclosure (none O<I>) 9223372036854775807) (some O<I> 9223372036854775807))))

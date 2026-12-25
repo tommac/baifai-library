@@ -1,0 +1,25 @@
+!bf2 p1012_http_content_length
+; Parse an unsigned HTTP Content-Length while distinguishing malformed and overflowing values.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn step(R<S,I> I Bytes)->R<S,I>:
+  (let ((n $0?) (c (@at $2 $1)))
+    (if (| (< c 48) (> c 57))
+      (err "content-length is not decimal")
+      (let ((d (ssub c 48)))
+        (if (| (> n 922337203685477579) (& (== n 922337203685477579) (> d 7)))
+          (err "content-length overflows i64")
+          (ok (sadd (smul n 10) d))))))
+fn http_content_length(S)->R<S,I>:
+  (let ((b (str_to_bytes $0)))
+    (if (== (bytes_len b) 0)
+      (err "content-length is empty")
+      (fold (range 0 (bytes_len b)) (ok R<S,I> 0) @step b)))
+test lengths:(do
+  (assert (== (@http_content_length "0") (ok R<S,I> 0)))
+  (assert (== (@http_content_length "0042") (ok R<S,I> 42)))
+  (assert (== (@http_content_length "9223372036854775807") (ok R<S,I> 9223372036854775807)))
+  (assert (== (@http_content_length "9223372036854775808") (err R<S,I> "content-length overflows i64")))
+  (assert (== (@http_content_length "-1") (err R<S,I> "content-length is not decimal")))
+  (assert (== (@http_content_length "1x") (err R<S,I> "content-length is not decimal")))
+  (assert (== (@http_content_length "") (err R<S,I> "content-length is empty"))))

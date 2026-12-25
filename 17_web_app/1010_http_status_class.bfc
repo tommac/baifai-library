@@ -1,0 +1,18 @@
+!bf2 p1010_http_status_class
+; Return the HTTP status class from one through five, or zero outside 100 through 599.
+; SPDX-License-Identifier: MIT
+fn http_status_class(I)->I:
+  (if (& (>= $0 100) (<= $0 199)) 1
+    (if (& (>= $0 200) (<= $0 299)) 2
+      (if (& (>= $0 300) (<= $0 399)) 3
+        (if (& (>= $0 400) (<= $0 499)) 4
+          (if (& (>= $0 500) (<= $0 599)) 5 0)))))
+test boundaries:(do
+  (assert (== (@http_status_class 99) 0))
+  (assert (== (@http_status_class 100) 1))
+  (assert (== (@http_status_class 204) 2))
+  (assert (== (@http_status_class 302) 3))
+  (assert (== (@http_status_class 404) 4))
+  (assert (== (@http_status_class 599) 5))
+  (assert (== (@http_status_class 600) 0))
+  (assert (== (@http_status_class -200) 0)))

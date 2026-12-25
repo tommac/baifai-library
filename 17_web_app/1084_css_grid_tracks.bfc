@@ -1,0 +1,14 @@
+!bf2 p1084_css_grid_tracks
+; Render one to twelve equal flexible grid tracks with a bounded repeat count.
+; SPDX-License-Identifier: MIT
+fn css_grid_tracks(I)->R<S,S>:
+  (if (& (>= $0 1) (<= $0 12))
+    (ok (str_concat "repeat(" (str_concat (i64_to_str $0) ", minmax(0, 1fr))")))
+    (err "grid track count must be from 1 to 12"))
+test grids:(do
+  (assert (== (@css_grid_tracks 1) (ok R<S,S> "repeat(1, minmax(0, 1fr))")))
+  (assert (== (@css_grid_tracks 12) (ok R<S,S> "repeat(12, minmax(0, 1fr))")))
+  (assert (== (@css_grid_tracks 0) (err R<S,S> "grid track count must be from 1 to 12")))
+  (assert (== (@css_grid_tracks 13) (err R<S,S> "grid track count must be from 1 to 12")))
+  (assert (== (@css_grid_tracks -1) (err R<S,S> "grid track count must be from 1 to 12")))
+  (assert (== (@css_grid_tracks 9223372036854775807) (err R<S,S> "grid track count must be from 1 to 12"))))

@@ -1,0 +1,13 @@
+!bf2 p1032_http_response_add_header
+; Append a response header without changing status, body, or the order of existing headers.
+; SPDX-License-Identifier: MIT
+type Header = (* S S)
+type Response = (* I [Header] S)
+fn http_response_add_header(Response S S)->Response:
+  (tup (.0 $0) (list_push (.1 $0) (tup $1 $2)) (.2 $0))
+test headers:(do
+  (assert (== (@http_response_add_header (tup 200 (list_new Header) "ok") "Content-Type" "text/plain")
+    (tup 200 (list Header (tup "Content-Type" "text/plain")) "ok")))
+  (assert (== (@http_response_add_header
+      (tup 201 (list Header (tup "X-First" "1")) "created") "X-Second" "2")
+    (tup 201 (list Header (tup "X-First" "1") (tup "X-Second" "2")) "created"))))

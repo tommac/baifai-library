@@ -1,0 +1,13 @@
+!bf2 p1088_ui_filter_exact
+; Filter UI choices by byte-exact query equality while preserving order and duplicate values.
+; SPDX-License-Identifier: MIT
+fn matches(S S)->B:(== $0 $1)
+fn ui_filter_exact([S] S)->[S]:(filter $0 @matches $1)
+test filters:(do
+  (assert (== (@ui_filter_exact (list S "alpha" "beta" "alpha") "alpha") (list S "alpha" "alpha")))
+  (assert (== (@ui_filter_exact (list S "Alpha" "alpha") "alpha") (list S "alpha")))
+  (assert (== (@ui_filter_exact (list S "a" "b") "") (list_new S)))
+  (assert (== (@ui_filter_exact (list S "" "a") "") (list S "")))
+  (assert (== (@ui_filter_exact (list_new S) "a") (list_new S)))
+  (assert (== (@ui_filter_exact (list S "é" "e") "é") (list S "é")))
+  (assert (== (@ui_filter_exact (list S "ab" "a") "a") (list S "a"))))

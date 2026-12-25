@@ -1,0 +1,14 @@
+!bf2 p1025_form_collect_errors
+; Collect validation messages in declaration order without stopping after the first invalid field.
+; SPDX-License-Identifier: MIT
+type FieldResult = (* S B S)
+fn step([S] FieldResult)->[S]:(if (.1 $1) $0 (list_push $0 (.2 $1)))
+fn form_collect_errors([FieldResult])->[S]:(fold $0 (list_new S) @step)
+test errors:(do
+  (assert (== (@form_collect_errors (list_new FieldResult)) (list_new S)))
+  (assert (== (@form_collect_errors (list FieldResult
+      (tup "name" false "Name is required")
+      (tup "age" true "")
+      (tup "email" false "Email is invalid")))
+    (list S "Name is required" "Email is invalid")))
+  (assert (== (@form_collect_errors (list FieldResult (tup "age" true ""))) (list_new S))))

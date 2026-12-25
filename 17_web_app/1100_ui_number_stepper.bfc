@@ -1,0 +1,13 @@
+!bf2 p1100_ui_number_stepper
+; Apply a saturating stepper delta and clamp the result to ordered inclusive bounds.
+; SPDX-License-Identifier: MIT
+fn ui_number_stepper(I I I I)->R<S,I>:
+  (if (> $2 $3) (err "stepper minimum exceeds maximum") (ok (clamp (sadd $0 $1) $2 $3)))
+test steppers:(do
+  (assert (== (@ui_number_stepper 4 1 0 10) (ok R<S,I> 5)))
+  (assert (== (@ui_number_stepper 0 -1 0 10) (ok R<S,I> 0)))
+  (assert (== (@ui_number_stepper 10 1 0 10) (ok R<S,I> 10)))
+  (assert (== (@ui_number_stepper 9223372036854775807 1 0 9223372036854775807) (ok R<S,I> 9223372036854775807)))
+  (assert (== (@ui_number_stepper -9223372036854775808 -1 -9223372036854775808 0) (ok R<S,I> -9223372036854775808)))
+  (assert (== (@ui_number_stepper 5 2 10 0) (err R<S,I> "stepper minimum exceeds maximum")))
+  (assert (== (@ui_number_stepper -10 0 -5 5) (ok R<S,I> -5))))

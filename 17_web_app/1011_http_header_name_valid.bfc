@@ -1,0 +1,20 @@
+!bf2 p1011_http_header_name_valid
+; Require a nonempty HTTP field name made only from ASCII token bytes.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn token_byte(I)->B:
+  (| (& (>= $0 48) (<= $0 57))
+    (| (& (>= $0 65) (<= $0 90))
+      (| (& (>= $0 97) (<= $0 122))
+        (case $0 ((33 35 36 37 38 39 42 43 45 46 94 95 96 124 126) true) (_ false)))))
+fn step(B I Bytes)->B:(& $0 (@token_byte (@at $2 $1)))
+fn http_header_name_valid(S)->B:
+  (let ((b (str_to_bytes $0)))
+    (& (> (bytes_len b) 0) (fold (range 0 (bytes_len b)) true @step b)))
+test names:(do
+  (assert (@http_header_name_valid "Content-Type"))
+  (assert (@http_header_name_valid "X_Custom-Token!"))
+  (assert (== (@http_header_name_valid "") false))
+  (assert (== (@http_header_name_valid "Bad Header") false))
+  (assert (== (@http_header_name_valid "Bad:Header") false))
+  (assert (== (@http_header_name_valid "é") false)))

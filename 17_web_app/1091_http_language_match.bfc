@@ -1,0 +1,24 @@
+!bf2 p1091_http_language_match
+; Score an Accept-Language range against a target using ASCII-insensitive exact, prefix, or wildcard matching.
+; SPDX-License-Identifier: MIT
+fn lower(I)->I:(if (& (>= $0 65) (<= $0 90)) (sadd $0 32) $0)
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn char(B I Bytes Bytes)->B:(& $0 (== (@lower (@at $2 $1)) (@lower (@at $3 $1))))
+fn prefix(Bytes Bytes)->B:(fold (range 0 (bytes_len $0)) true @char $0 $1)
+fn http_language_match(S S)->I:
+  (let ((a (str_to_bytes $0)) (b (str_to_bytes $1)) (n (bytes_len a)))
+    (if (== $0 "*")
+      1
+      (if (& (== n (bytes_len b)) (@prefix a b))
+        3
+        (if (& (< n (bytes_len b)) (& (== (@at b n) 45) (@prefix a b))) 2 0))))
+test languages:(do
+  (assert (== (@http_language_match "en" "en") 3))
+  (assert (== (@http_language_match "EN" "en-US") 2))
+  (assert (== (@http_language_match "en-us" "EN") 0))
+  (assert (== (@http_language_match "*" "fr-CA") 1))
+  (assert (== (@http_language_match "fr" "en") 0))
+  (assert (== (@http_language_match "e" "en") 0))
+  (assert (== (@http_language_match "e" "e-n") 2))
+  (assert (== (@http_language_match "" "-x") 2))
+  (assert (== (@http_language_match "é" "É") 0)))

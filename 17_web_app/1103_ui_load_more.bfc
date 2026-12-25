@@ -1,0 +1,16 @@
+!bf2 p1103_ui_load_more
+; Advance a visible-item count by a positive page size without exceeding the total.
+; SPDX-License-Identifier: MIT
+fn ui_load_more(I I I)->I:
+  (let ((total (clamp $1 0 9223372036854775807)) (page (clamp $2 1 9223372036854775807)) (visible (clamp $0 0 total)))
+    (clamp (sadd visible page) 0 total))
+test loading:(do
+  (assert (== (@ui_load_more 0 25 10) 10))
+  (assert (== (@ui_load_more 20 25 10) 25))
+  (assert (== (@ui_load_more 25 25 10) 25))
+  (assert (== (@ui_load_more -2 25 10) 10))
+  (assert (== (@ui_load_more 0 0 10) 0))
+  (assert (== (@ui_load_more 0 -1 10) 0))
+  (assert (== (@ui_load_more 0 10 0) 1))
+  (assert (== (@ui_load_more 99 10 2) 10))
+  (assert (== (@ui_load_more 9223372036854775806 9223372036854775807 10) 9223372036854775807)))

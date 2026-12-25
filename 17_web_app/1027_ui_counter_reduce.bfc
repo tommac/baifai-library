@@ -1,0 +1,16 @@
+!bf2 p1027_ui_counter_reduce
+; Reduce counter actions with saturating transitions and an explicit unknown-action identity.
+; SPDX-License-Identifier: MIT
+fn ui_counter_reduce(I S)->I:
+  (case $1
+    ("increment" (sadd $0 1))
+    ("decrement" (ssub $0 1))
+    ("reset" 0)
+    (_ $0))
+test counter:(do
+  (assert (== (@ui_counter_reduce 41 "increment") 42))
+  (assert (== (@ui_counter_reduce 0 "decrement") -1))
+  (assert (== (@ui_counter_reduce 42 "reset") 0))
+  (assert (== (@ui_counter_reduce 42 "unknown") 42))
+  (assert (== (@ui_counter_reduce 9223372036854775807 "increment") 9223372036854775807))
+  (assert (== (@ui_counter_reduce -9223372036854775808 "decrement") -9223372036854775808)))

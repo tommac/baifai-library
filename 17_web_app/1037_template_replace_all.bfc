@@ -1,0 +1,32 @@
+!bf2 p1037_template_replace_all
+; Replace every nonoverlapping byte-exact template placeholder, rejecting an empty placeholder.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn same_step(B I Bytes Bytes I)->B:(& $0 (== (@at $2 (sadd $4 $1)) (@at $3 $1)))
+fn starts(Bytes Bytes I)->B:
+  (if (> (sadd $2 (bytes_len $1)) (bytes_len $0))
+    false
+    (fold (range 0 (bytes_len $1)) true @same_step $0 $1 $2))
+fn add_byte([I] I Bytes)->[I]:(list_push $0 (@at $2 $1))
+fn extend([I] Bytes)->[I]:(fold (range 0 (bytes_len $1)) $0 @add_byte $1)
+fn loop([I] Bytes Bytes Bytes I)->[I] ~ (ssub (bytes_len $1) $4) ? (& (>= $4 0) (> (bytes_len $2) 0)):
+  (if (>= $4 (bytes_len $1))
+    $0
+    (if (@starts $1 $2 $4)
+      (@loop (@extend $0 $3) $1 $2 $3 (sadd $4 (bytes_len $2)))
+      (@loop (list_push $0 (@at $1 $4)) $1 $2 $3 (sadd $4 1))))
+fn template_replace_all(S S S)->R<S,S>:
+  (let ((input (str_to_bytes $0)) (needle (str_to_bytes $1)) (replacement (str_to_bytes $2)))
+    (if (== (bytes_len needle) 0)
+      (err "template placeholder is empty")
+      (match (bytes_to_str (u8_list_to_bytes (@loop (list_new I) input needle replacement 0)))
+        ((_) (err "template result is not UTF-8"))
+        ((text) (ok text)))))
+test replacements:(do
+  (assert (== (@template_replace_all "Hello {{name}}" "{{name}}" "Ada") (ok R<S,S> "Hello Ada")))
+  (assert (== (@template_replace_all "x+x+x" "+" "&") (ok R<S,S> "x&x&x")))
+  (assert (== (@template_replace_all "unchanged" "missing" "x") (ok R<S,S> "unchanged")))
+  (assert (== (@template_replace_all "café {{x}}" "{{x}}" "菜单") (ok R<S,S> "café 菜单")))
+  (assert (== (@template_replace_all "abc" "b" "") (ok R<S,S> "ac")))
+  (assert (== (@template_replace_all "" "x" "y") (ok R<S,S> "")))
+  (assert (== (@template_replace_all "abc" "" "x") (err R<S,S> "template placeholder is empty"))))

@@ -1,0 +1,12 @@
+!bf2 p1039_template_wrap_each
+; Concatenate pre-rendered template items in order and surround their joined output with wrapper text.
+; SPDX-License-Identifier: MIT
+fn join_step(S S)->S:(str_concat $0 $1)
+fn template_wrap_each([S] S S)->S:
+  (str_concat $1 (str_concat (fold $0 "" @join_step) $2))
+test wrappers:(do
+  (assert (== (@template_wrap_each (list S "<li>a</li>" "<li>b</li>") "<ul>" "</ul>")
+    "<ul><li>a</li><li>b</li></ul>"))
+  (assert (== (@template_wrap_each (list_new S) "<ul>" "</ul>") "<ul></ul>"))
+  (assert (== (@template_wrap_each (list S "café") "[" "]") "[café]"))
+  (assert (== (@template_wrap_each (list S "a" "b") "" "") "ab")))

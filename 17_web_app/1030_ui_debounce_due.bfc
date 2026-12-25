@@ -1,0 +1,12 @@
+!bf2 p1030_ui_debounce_due
+; Decide whether a debounce delay elapsed, rejecting backward clocks and treating negative delays as zero.
+; SPDX-License-Identifier: MIT
+fn ui_debounce_due(I I I)->B:
+  (& (>= $1 $0) (>= (ssub $1 $0) (clamp $2 0 9223372036854775807)))
+test debounce:(do
+  (assert (== (@ui_debounce_due 100 149 50) false))
+  (assert (@ui_debounce_due 100 150 50))
+  (assert (@ui_debounce_due 100 200 50))
+  (assert (== (@ui_debounce_due 100 99 0) false))
+  (assert (@ui_debounce_due 100 100 -5))
+  (assert (@ui_debounce_due -9223372036854775808 9223372036854775807 9223372036854775807)))

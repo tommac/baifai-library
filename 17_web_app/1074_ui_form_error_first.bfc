@@ -1,0 +1,15 @@
+!bf2 p1074_ui_form_error_first
+; Return the first validation message in declaration order while ignoring valid fields.
+; SPDX-License-Identifier: MIT
+type FieldResult = (* S B S)
+fn step(O<S> FieldResult)->O<S>:
+  (match $0 ((_) (if (.1 $1) none (some (.2 $1)))) ((message) (some message)))
+fn ui_form_error_first([FieldResult])->O<S>:(fold $0 (none O<S>) @step)
+test first_error:(do
+  (assert (== (@ui_form_error_first (list FieldResult
+      (tup "name" true "") (tup "age" false "Age is invalid") (tup "email" false "Email is invalid")))
+    (some O<S> "Age is invalid")))
+  (assert (== (@ui_form_error_first (list FieldResult (tup "name" false "Name is required"))) (some O<S> "Name is required")))
+  (assert (== (@ui_form_error_first (list FieldResult (tup "name" true ""))) (none O<S>)))
+  (assert (== (@ui_form_error_first (list_new FieldResult)) (none O<S>)))
+  (assert (== (@ui_form_error_first (list FieldResult (tup "name" false ""))) (some O<S> ""))))

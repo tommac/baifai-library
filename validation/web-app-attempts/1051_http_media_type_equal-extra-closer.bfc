@@ -1,0 +1,31 @@
+!bf2 p1051_http_media_type_equal
+; Compare media-type tokens before parameters, trimming ASCII whitespace and ignoring case.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn lower(I)->I:(if (& (>= $0 65) (<= $0 90)) (sadd $0 32) $0)
+fn same_step(B I Bytes Bytes)->B:(& $0 (== (@lower (@at $2 $1)) (@lower (@at $3 $1))))
+fn same(S S)->B:
+  (let ((a (str_to_bytes $0)) (b (str_to_bytes $1)))
+    (& (== (bytes_len a) (bytes_len b)) (fold (range 0 (bytes_len a)) true @same_step a b)))
+fn space(I)->B:(| (== $0 32) (== $0 9))
+fn semi(O<I> I Bytes)->O<I>:(match $0 ((_) (if (== (@at $2 $1) 59) (some $1) none)) ((i) (some i)))
+fn first(O<I> I Bytes)->O<I>:(match $0 ((_) (if (@space (@at $2 $1)) none (some $1))) ((i) (some i)))
+fn last(I I Bytes)->I:(if (@space (@at $2 $1)) $0 (sadd $1 1))
+fn media(S)->O<S>:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)))
+    (let ((stop (match (fold (range 0 n) (none O<I>) @semi b) ((_) n) ((i) i))))
+      (let ((lo (match (fold (range 0 stop) (none O<I>) @first b) ((_) 0) ((i) i)))
+              (hi (fold (range 0 stop) 0 @last b)))
+        (str_slice $0 lo hi)))))
+fn http_media_type_equal(S S)->B:
+  (match (@media $0)
+    ((_) false)
+    ((a) (if (== a "") false (match (@media $1) ((_) false) ((b) (& (!= b "") (@same a b)))))))
+test media_types:(do
+  (assert (@http_media_type_equal "text/html" "TEXT/HTML"))
+  (assert (@http_media_type_equal " text/html ; charset=utf-8" "text/html;charset=ascii"))
+  (assert (@http_media_type_equal "\tapplication/json\t" "application/json"))
+  (assert (== (@http_media_type_equal "text/html" "text/plain") false))
+  (assert (== (@http_media_type_equal "text/html" "") false))
+  (assert (== (@http_media_type_equal " \t; charset=utf-8" " \t") false))
+  (assert (== (@http_media_type_equal "text/html; charset=utf-8" "text/htmlx") false)))

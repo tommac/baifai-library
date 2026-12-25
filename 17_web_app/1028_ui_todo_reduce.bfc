@@ -1,0 +1,31 @@
+!bf2 p1028_ui_todo_reduce
+; Reduce add, toggle, remove, and clear-completed actions over an immutable to-do list.
+; SPDX-License-Identifier: MIT
+type Todo = (* S B)
+adt TodoAction = Add(S) | Toggle(I) | Remove(I) | ClearCompleted
+fn incomplete(Todo)->B:(! (.1 $0))
+fn remove_step([Todo] I [Todo] I)->[Todo]:
+  (if (== $1 $3)
+    $0
+    (match (list_get $2 $1) ((_) $0) ((todo) (list_push $0 todo))))
+fn remove_at([Todo] I)->[Todo]:
+  (fold (range 0 (list_len $0)) (list_new Todo) @remove_step $0 $1)
+fn toggle_at([Todo] I)->[Todo]:
+  (match (list_get $0 $1)
+    ((_) $0)
+    ((todo)
+      (match (list_set $0 $1 (tup (.0 todo) (! (.1 todo))))
+        ((_) $0)
+        ((items) items))))
+fn ui_todo_reduce([Todo] TodoAction)->[Todo]:
+  (match $1
+    ((Add text) (list_push $0 (tup text false)))
+    ((Toggle index) (@toggle_at $0 index))
+    ((Remove index) (@remove_at $0 index))
+    (ClearCompleted (filter $0 @incomplete)))
+test todos:(do
+  (assert (== (@ui_todo_reduce (list_new Todo) (Add "write")) (list Todo (tup "write" false))))
+  (assert (== (@ui_todo_reduce (list Todo (tup "write" false)) (Toggle 0)) (list Todo (tup "write" true))))
+  (assert (== (@ui_todo_reduce (list Todo (tup "a" false) (tup "b" false)) (Remove 0)) (list Todo (tup "b" false))))
+  (assert (== (@ui_todo_reduce (list Todo (tup "a" false)) (Remove 9)) (list Todo (tup "a" false))))
+  (assert (== (@ui_todo_reduce (list Todo (tup "a" true) (tup "b" false)) ClearCompleted) (list Todo (tup "b" false)))))

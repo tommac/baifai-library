@@ -1,0 +1,20 @@
+!bf2 p1075_ui_inline_edit
+; Reduce begin, change, cancel, and save actions for one inline value with inactive-change protection.
+; SPDX-License-Identifier: MIT
+type Edit = (* B S S)
+adt EditAction = Begin(S) | Change(S) | Cancel | Save
+fn ui_inline_edit(Edit EditAction)->Edit:
+  (match $1
+    ((Begin value) (tup true value value))
+    ((Change value) (if (.0 $0) (tup true (.1 $0) value) $0))
+    (Cancel (tup false (.1 $0) (.1 $0)))
+    (Save (tup false (.2 $0) (.2 $0))))
+test editing:(do
+  (assert (== (@ui_inline_edit (tup false "" "") (Begin "hello")) (tup true "hello" "hello")))
+  (assert (== (@ui_inline_edit (tup true "hello" "hello") (Change "world")) (tup true "hello" "world")))
+  (assert (== (@ui_inline_edit (tup false "hello" "hello") (Change "world")) (tup false "hello" "hello")))
+  (assert (== (@ui_inline_edit (tup true "hello" "world") Cancel) (tup false "hello" "hello")))
+  (assert (== (@ui_inline_edit (tup true "hello" "world") Save) (tup false "world" "world")))
+  (assert (== (@ui_inline_edit (tup false "hello" "hello") Cancel) (tup false "hello" "hello")))
+  (assert (== (@ui_inline_edit (tup true "" "") Save) (tup false "" "")))
+  (assert (== (@ui_inline_edit (tup false "old" "old") (Begin "é")) (tup true "é" "é"))))

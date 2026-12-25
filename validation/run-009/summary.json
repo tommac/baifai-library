@@ -1,0 +1,26 @@
+{
+  "run": 9,
+  "programs": 1030,
+  "compiled": 1030,
+  "tested": 1030,
+  "failed": [],
+  "wall_seconds": 13.003435,
+  "guest_compiler_sha256": "e1ecab6985814e6b205fd3bec2028c1e03b266cdecf5625962798b85ef128beb",
+  "prevention_guards": {
+    "status": "passed",
+    "cases": 10,
+    "controls": 5,
+    "planted_faults": 5,
+    "families": [
+      "range_length",
+      "recursion_measure",
+      "utf8_boundary",
+      "wrong_test_constant"
+    ]
+  },
+  "tokenizer": "o200k_base",
+  "visible_source_tokens": 153260,
+  "provider_tokens": null,
+  "source_bytes": 475755,
+  "rejected_sources": "rejected-sources; exact bytes at validation time"
+}

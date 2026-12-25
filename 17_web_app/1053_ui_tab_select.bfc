@@ -1,0 +1,20 @@
+!bf2 p1053_ui_tab_select
+; Select an enabled tab while preserving the normalized current tab on invalid requests.
+; SPDX-License-Identifier: MIT
+fn disabled_step(B I I)->B:(| $0 (== $1 $2))
+fn disabled([I] I)->B:(fold $0 false @disabled_step $1)
+fn ui_tab_select(I I [I] I)->I:
+  (if (<= $0 0)
+    -1
+    (let ((current (clamp $1 0 (ssub $0 1))))
+      (if (| (< $3 0) (| (>= $3 $0) (@disabled $2 $3))) current $3)))
+test tabs:(do
+  (assert (== (@ui_tab_select 4 1 (list I 2) 3) 3))
+  (assert (== (@ui_tab_select 4 1 (list I 2) 2) 1))
+  (assert (== (@ui_tab_select 4 1 (list I 0 2 2) 2) 1))
+  (assert (== (@ui_tab_select 4 1 (list_new I) -1) 1))
+  (assert (== (@ui_tab_select 4 1 (list_new I) 4) 1))
+  (assert (== (@ui_tab_select 4 99 (list_new I) 4) 3))
+  (assert (== (@ui_tab_select 4 -9 (list_new I) -1) 0))
+  (assert (== (@ui_tab_select 0 0 (list_new I) 0) -1))
+  (assert (== (@ui_tab_select -2 0 (list_new I) 0) -1)))

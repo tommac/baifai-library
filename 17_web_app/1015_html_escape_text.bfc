@@ -1,0 +1,24 @@
+!bf2 p1015_html_escape_text
+; Escape HTML text delimiters in one byte fold while preserving valid non-ASCII UTF-8.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn add_byte([I] I Bytes)->[I]:(list_push $0 (@at $2 $1))
+fn extend([I] Bytes)->[I]:(fold (range 0 (bytes_len $1)) $0 @add_byte $1)
+fn step([I] I Bytes)->[I]:
+  (let ((b (@at $2 $1)))
+    (case b
+      (38 (@extend $0 (str_to_bytes "&amp;")))
+      (60 (@extend $0 (str_to_bytes "&lt;")))
+      (62 (@extend $0 (str_to_bytes "&gt;")))
+      (34 (@extend $0 (str_to_bytes "&quot;")))
+      (39 (@extend $0 (str_to_bytes "&#39;")))
+      (_ (list_push $0 b))))
+fn html_escape_text(S)->S:
+  (let ((b (str_to_bytes $0))
+        (out (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list_new I) @step b))))
+    (match (bytes_to_str out) ((_) "") ((s) s)))
+test escaping:(do
+  (assert (== (@html_escape_text "") ""))
+  (assert (== (@html_escape_text "<b>&\"'") "&lt;b&gt;&amp;&quot;&#39;"))
+  (assert (== (@html_escape_text "already &amp;") "already &amp;amp;"))
+  (assert (== (@html_escape_text "é") "é")))

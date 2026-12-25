@@ -1,0 +1,33 @@
+!bf2 p1045_ui_undo_redo
+; Reduce integer document changes with bounded undo/redo stacks and redo invalidation after a new change.
+; SPDX-License-Identifier: MIT
+type History = (* [I] I [I])
+adt HistoryAction = Change(I) | Undo | Redo | Reset(I)
+fn last([I])->O<I>:(if (== (list_len $0) 0) none (list_get $0 (ssub (list_len $0) 1)))
+fn keep_step([I] I [I])->[I]:(match (list_get $2 $1) ((_) $0) ((value) (list_push $0 value)))
+fn drop_last([I])->[I]:(fold (range 0 (ssub (list_len $0) 1)) (list_new I) @keep_step $0)
+fn ui_undo_redo(History HistoryAction)->History:
+  (match $1
+    ((Change value) (tup (list_push (.0 $0) (.1 $0)) value (list_new I)))
+    ((Reset value) (tup (list_new I) value (list_new I)))
+    (Undo
+      (match (@last (.0 $0))
+        ((_) $0)
+        ((previous) (tup (@drop_last (.0 $0)) previous (list_push (.2 $0) (.1 $0))))))
+    (Redo
+      (match (@last (.2 $0))
+        ((_) $0)
+        ((next) (tup (list_push (.0 $0) (.1 $0)) next (@drop_last (.2 $0)))))))
+test history:(do
+  (assert (== (@ui_undo_redo (tup (list_new I) 0 (list_new I)) (Change 1))
+    (tup (list I 0) 1 (list_new I))))
+  (assert (== (@ui_undo_redo (tup (list I 0) 1 (list_new I)) Undo)
+    (tup (list_new I) 0 (list I 1))))
+  (assert (== (@ui_undo_redo (tup (list_new I) 0 (list I 1)) Redo)
+    (tup (list I 0) 1 (list_new I))))
+  (assert (== (@ui_undo_redo (tup (list_new I) 0 (list_new I)) Undo) (tup (list_new I) 0 (list_new I))))
+  (assert (== (@ui_undo_redo (tup (list_new I) 0 (list_new I)) Redo) (tup (list_new I) 0 (list_new I))))
+  (assert (== (@ui_undo_redo (tup (list_new I) 0 (list I 1)) (Change 2))
+    (tup (list I 0) 2 (list_new I))))
+  (assert (== (@ui_undo_redo (tup (list I 0 1) 2 (list I 3)) (Reset 9))
+    (tup (list_new I) 9 (list_new I)))))

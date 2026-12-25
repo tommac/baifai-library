@@ -1,0 +1,14 @@
+!bf2 p1101_ui_rating
+; Clamp a rating between zero and an inclusive maximum from one to ten.
+; SPDX-License-Identifier: MIT
+fn ui_rating(I I)->R<S,I>:
+  (if (& (>= $1 1) (<= $1 10)) (ok (clamp $0 0 $1)) (err "rating maximum must be from 1 to 10"))
+test ratings:(do
+  (assert (== (@ui_rating 3 5) (ok R<S,I> 3)))
+  (assert (== (@ui_rating -1 5) (ok R<S,I> 0)))
+  (assert (== (@ui_rating 9 5) (ok R<S,I> 5)))
+  (assert (== (@ui_rating 0 1) (ok R<S,I> 0)))
+  (assert (== (@ui_rating 10 10) (ok R<S,I> 10)))
+  (assert (== (@ui_rating 1 0) (err R<S,I> "rating maximum must be from 1 to 10")))
+  (assert (== (@ui_rating 1 11) (err R<S,I> "rating maximum must be from 1 to 10")))
+  (assert (== (@ui_rating 9223372036854775807 5) (ok R<S,I> 5))))

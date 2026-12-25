@@ -1,0 +1,13 @@
+!bf2 p1096_html_blank_link_rel
+; Ensure parsed blank-target link relation tokens contain noopener and noreferrer without reordering existing tokens.
+; SPDX-License-Identifier: MIT
+fn hit(B S S)->B:(| $0 (== $1 $2))
+fn ensure([S] S)->[S]:(if (fold $0 false @hit $1) $0 (list_push $0 $1))
+fn html_blank_link_rel([S])->[S]:(@ensure (@ensure $0 "noopener") "noreferrer")
+test relations:(do
+  (assert (== (@html_blank_link_rel (list S "external")) (list S "external" "noopener" "noreferrer")))
+  (assert (== (@html_blank_link_rel (list S "noopener" "noreferrer")) (list S "noopener" "noreferrer")))
+  (assert (== (@html_blank_link_rel (list S "noreferrer" "external")) (list S "noreferrer" "external" "noopener")))
+  (assert (== (@html_blank_link_rel (list_new S)) (list S "noopener" "noreferrer")))
+  (assert (== (@html_blank_link_rel (list S "NoOpener")) (list S "NoOpener" "noopener" "noreferrer")))
+  (assert (== (@html_blank_link_rel (list S "external" "external")) (list S "external" "external" "noopener" "noreferrer"))))

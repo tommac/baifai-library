@@ -1,0 +1,21 @@
+!bf2 p1082_html_data_name_valid
+; Validate the suffix of a custom data attribute as lowercase ASCII letters, digits, or hyphens.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn letter(I)->B:(& (>= $0 97) (<= $0 122))
+fn rest(I)->B:(| (@letter $0) (| (& (>= $0 48) (<= $0 57)) (== $0 45)))
+fn step(B I Bytes)->B:(& $0 (@rest (@at $2 $1)))
+fn html_data_name_valid(S)->B:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)))
+    (& (> n 0) (& (@letter (@at b 0)) (fold (range 1 (ssub n 1)) true @step b))))
+test names:(do
+  (assert (@html_data_name_valid "user-id"))
+  (assert (@html_data_name_valid "a"))
+  (assert (@html_data_name_valid "a1"))
+  (assert (== (@html_data_name_valid "") false))
+  (assert (== (@html_data_name_valid "1user") false))
+  (assert (== (@html_data_name_valid "-user") false))
+  (assert (== (@html_data_name_valid "userId") false))
+  (assert (== (@html_data_name_valid "user_id") false))
+  (assert (== (@html_data_name_valid "usér") false))
+  (assert (@html_data_name_valid "a-")))

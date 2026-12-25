@@ -1,0 +1,16 @@
+!bf2 p1022_session_token_equal
+; Compare complete session-token byte strings with one fold and no content-dependent early exit.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn step(I I Bytes Bytes)->I:(bor $0 (bxor (@at $2 $1) (@at $3 $1)))
+fn session_token_equal(S S)->B:
+  (let ((a (str_to_bytes $0)) (b (str_to_bytes $1))
+        (n (if (> (bytes_len a) (bytes_len b)) (bytes_len a) (bytes_len b))))
+    (& (== (bytes_len a) (bytes_len b)) (== (fold (range 0 n) 0 @step a b) 0)))
+test tokens:(do
+  (assert (@session_token_equal "" ""))
+  (assert (@session_token_equal "secret-token" "secret-token"))
+  (assert (@session_token_equal "café" "café"))
+  (assert (== (@session_token_equal "secret-token" "secret-tokfn") false))
+  (assert (== (@session_token_equal "token" "token-longer") false))
+  (assert (== (@session_token_equal "" "x") false)))

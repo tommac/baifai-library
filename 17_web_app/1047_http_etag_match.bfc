@@ -1,0 +1,31 @@
+!bf2 p1047_http_etag_match
+; Compare valid entity tags under weak or strong semantics, including W/ prefixes.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn weak(Bytes)->B:(& (>= (bytes_len $0) 2) (& (== (@at $0 0) 87) (== (@at $0 1) 47)))
+fn tag_octet(I)->B:(| (== $0 33) (| (& (>= $0 35) (<= $0 126)) (>= $0 128)))
+fn step(B I Bytes)->B:(& $0 (@tag_octet (@at $2 $1)))
+fn valid(S)->B:
+  (let ((b (str_to_bytes $0)) (n (bytes_len b)) (start (if (@weak b) 2 0)))
+    (& (>= (ssub n start) 2)
+      (& (== (@at b start) 34)
+        (& (== (@at b (ssub n 1)) 34)
+          (fold (range (sadd start 1) (ssub n (sadd start 2))) true @step b)))))
+fn opaque(S)->O<S>:(if (@weak (str_to_bytes $0)) (str_slice $0 2 (str_len $0)) (some $0))
+fn http_etag_match(S S B)->B:
+  (let ((a (str_to_bytes $0)) (b (str_to_bytes $1)))
+    (if (| (& $2 (| (@weak a) (@weak b))) (| (! (@valid $0)) (! (@valid $1))))
+      false
+      (match (@opaque $0)
+        ((_) false)
+        ((x) (match (@opaque $1) ((_) false) ((y) (== x y)))))))
+test tags:(do
+  (assert (@http_etag_match "\"abc\"" "\"abc\"" true))
+  (assert (@http_etag_match "W/\"abc\"" "\"abc\"" false))
+  (assert (== (@http_etag_match "W/\"abc\"" "\"abc\"" true) false))
+  (assert (== (@http_etag_match "W/\"abc\"" "W/\"abc\"" true) false))
+  (assert (== (@http_etag_match "\"abc\"" "\"abd\"" false) false))
+  (assert (== (@http_etag_match "\"Abc\"" "\"abc\"" false) false))
+  (assert (== (@http_etag_match "abc" "abc" false) false))
+  (assert (== (@http_etag_match "\"a b\"" "\"a b\"" false) false))
+  (assert (== (@http_etag_match "\"a\"b\"" "\"a\"b\"" false) false)))

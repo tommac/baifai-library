@@ -1,0 +1,13 @@
+!bf2 p1087_ui_sort_toggle
+; Toggle a table sort between ascending and descending, or select a new field ascending.
+; SPDX-License-Identifier: MIT
+type Sort = (* S I)
+fn ui_sort_toggle(Sort S)->Sort:
+  (if (== (.0 $0) $1) (tup $1 (if (< (.1 $0) 0) 1 -1)) (tup $1 1))
+test sorting:(do
+  (assert (== (@ui_sort_toggle (tup "name" 1) "name") (tup "name" -1)))
+  (assert (== (@ui_sort_toggle (tup "name" -1) "name") (tup "name" 1)))
+  (assert (== (@ui_sort_toggle (tup "name" 0) "name") (tup "name" -1)))
+  (assert (== (@ui_sort_toggle (tup "name" -1) "age") (tup "age" 1)))
+  (assert (== (@ui_sort_toggle (tup "" 1) "") (tup "" -1)))
+  (assert (== (@ui_sort_toggle (tup "é" 1) "é") (tup "é" -1))))

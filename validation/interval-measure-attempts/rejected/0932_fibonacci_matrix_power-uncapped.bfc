@@ -1,0 +1,7 @@
+!bf2 p0932_fibonacci_matrix_power
+; Compute Fibonacci with fast doubling recursion.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Use logarithmic fast doubling rather than linear recursion.
+fn pair(I)->(* I I) ? (>= $0 0) ~ $0:(if (== $0 0) (tup 0 1) (let ((p (@pair (/ $0 2))) (a (.0 p)) (b (.1 p)) (c (smul a (ssub (smul 2 b) a))) (d (sadd (smul a a) (smul b b)))) (if (== (band $0 1) 0) (tup c d) (tup d (sadd c d)))))
+fn fibonacci_matrix_power(I)->I:(if (< $0 0) 0 (.0 (@pair $0)))
+test check:(assert (== (@fibonacci_matrix_power 20) 6765))

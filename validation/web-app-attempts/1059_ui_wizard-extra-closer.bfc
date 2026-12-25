@@ -1,0 +1,31 @@
+!bf2 p1059_ui_wizard
+; Reduce wizard navigation while preventing jumps beyond the furthest reached step.
+; SPDX-License-Identifier: MIT
+type Wizard = (* I I)
+adt WizardAction = Next | Previous | Goto(I) | Reset
+fn normalize(Wizard I)->Wizard:
+  (if (<= $1 0)
+    (tup -1 -1)
+    (let ((last (ssub $1 1)) (current (clamp (.0 $0) 0 (ssub $1 1))))
+      (tup current (clamp (.1 $0) current last)))))
+fn ui_wizard(Wizard I WizardAction)->Wizard:
+  (let ((w (@normalize $0 $1)) (last (ssub $1 1)))
+    (match $2
+      (Next
+        (if (<= $1 0) w
+          (let ((next (clamp (sadd (.0 w) 1) 0 last)))
+            (tup next (if (> next (.1 w)) next (.1 w))))))
+      (Previous (if (<= $1 0) w (tup (clamp (ssub (.0 w) 1) 0 last) (.1 w))))
+      ((Goto target) (if (<= $1 0) w (tup (clamp target 0 (.1 w)) (.1 w))))
+      (Reset (if (<= $1 0) w (tup 0 0))))))
+test wizard:(do
+  (assert (== (@ui_wizard (tup 0 0) 4 Next) (tup 1 1)))
+  (assert (== (@ui_wizard (tup 1 1) 4 Next) (tup 2 2)))
+  (assert (== (@ui_wizard (tup 2 2) 4 Previous) (tup 1 2)))
+  (assert (== (@ui_wizard (tup 1 2) 4 Next) (tup 2 2)))
+  (assert (== (@ui_wizard (tup 1 2) 4 (Goto 3)) (tup 2 2)))
+  (assert (== (@ui_wizard (tup 1 2) 4 (Goto 0)) (tup 0 2)))
+  (assert (== (@ui_wizard (tup 1 2) 4 (Goto -2)) (tup 0 2)))
+  (assert (== (@ui_wizard (tup 1 2) 4 Reset) (tup 0 0)))
+  (assert (== (@ui_wizard (tup 1 2) 0 Next) (tup -1 -1)))
+  (assert (== (@ui_wizard (tup 99 -2) 4 Previous) (tup 2 3))))

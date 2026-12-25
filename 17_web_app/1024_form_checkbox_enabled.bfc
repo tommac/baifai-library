@@ -1,0 +1,12 @@
+!bf2 p1024_form_checkbox_enabled
+; Interpret common submitted checkbox values as enabled and every other value as disabled.
+; SPDX-License-Identifier: MIT
+fn form_checkbox_enabled(S)->B:(case $0 (("on" "true" "1" "yes") true) (_ false))
+test checkboxes:(do
+  (assert (@form_checkbox_enabled "on"))
+  (assert (@form_checkbox_enabled "true"))
+  (assert (@form_checkbox_enabled "1"))
+  (assert (@form_checkbox_enabled "yes"))
+  (assert (== (@form_checkbox_enabled "checked") false))
+  (assert (== (@form_checkbox_enabled "TRUE") false))
+  (assert (== (@form_checkbox_enabled "") false)))

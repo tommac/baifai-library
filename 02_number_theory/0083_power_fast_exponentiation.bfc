@@ -2,7 +2,7 @@
 ; Compute a nonnegative integer power by squaring and halving the exponent.
 ; SPDX-License-Identifier: MIT
 ; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
-fn loop(I I I)->I ~ (clamp $1 0 9223372036854775807):
- (if (<= $1 0) $2 (@loop (smul $0 $0) (sdiv_or $1 2 0) (if (== (band $1 1) 1) (smul $2 $0) $2)))
+fn loop(I I I)->I ~ $1:
+ (if (<= $1 0) $2 (@loop (smul $0 $0) (/ $1 2) (if (== (band $1 1) 1) (smul $2 $0) $2)))
 fn power_fast_exponentiation(I I)->I:(if (< $1 0) 0 (@loop $0 $1 1))
 test check:(do (assert (== (@power_fast_exponentiation 3 5) 243)) (assert (== (@power_fast_exponentiation 2 10) 1024)) (assert (== (@power_fast_exponentiation 9 0) 1)))

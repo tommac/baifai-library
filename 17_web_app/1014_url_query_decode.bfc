@@ -1,0 +1,30 @@
+!bf2 p1014_url_query_decode
+; Decode form query escapes into bytes, rejecting malformed escapes without assuming UTF-8.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn hex(I)->I:
+  (if (& (>= $0 48) (<= $0 57)) (ssub $0 48)
+    (if (& (>= $0 65) (<= $0 70)) (sadd 10 (ssub $0 65))
+      (if (& (>= $0 97) (<= $0 102)) (sadd 10 (ssub $0 97)) -1)))
+fn loop(Bytes I [I])->R<S,Bytes> ~ (ssub (bytes_len $0) $1) ? (>= $1 0):
+  (if (>= $1 (bytes_len $0))
+    (ok (u8_list_to_bytes $2))
+    (let ((b (@at $0 $1)))
+      (case b
+        (43 (@loop $0 (sadd $1 1) (list_push $2 32)))
+        (37
+          (if (>= (sadd $1 2) (bytes_len $0))
+            (err "incomplete percent escape")
+            (let ((hi (@hex (@at $0 (sadd $1 1)))) (lo (@hex (@at $0 (sadd $1 2)))))
+              (if (| (< hi 0) (< lo 0))
+                (err "invalid percent escape")
+                (@loop $0 (sadd $1 3) (list_push $2 (sadd (smul hi 16) lo)))))))
+        (_ (@loop $0 (sadd $1 1) (list_push $2 b))))))
+fn url_query_decode(S)->R<S,Bytes>:(@loop (str_to_bytes $0) 0 (list_new I))
+test decoding:(do
+  (assert (== (@url_query_decode "") (ok R<S,Bytes> b"")))
+  (assert (== (@url_query_decode "a+b%2Bc") (ok R<S,Bytes> (str_to_bytes "a b+c"))))
+  (assert (== (@url_query_decode "%C3%A9") (ok R<S,Bytes> (str_to_bytes "é"))))
+  (assert (== (@url_query_decode "%FF") (ok R<S,Bytes> b"ff")))
+  (assert (== (@url_query_decode "%A") (err R<S,Bytes> "incomplete percent escape")))
+  (assert (== (@url_query_decode "%XZ") (err R<S,Bytes> "invalid percent escape"))))

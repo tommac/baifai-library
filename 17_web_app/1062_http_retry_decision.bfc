@@ -1,0 +1,19 @@
+!bf2 p1062_http_retry_decision
+; Allow retries only for idempotent methods, transient statuses, and remaining attempts.
+; SPDX-License-Identifier: MIT
+fn idempotent(S)->B:(case $0 (("GET" "HEAD" "OPTIONS" "PUT" "DELETE") true) (_ false))
+fn transient(I)->B:(case $0 ((408 425 429 500 502 503 504) true) (_ false))
+fn http_retry_decision(S I I I)->B:
+  (& (>= $2 0) (& (> $3 $2) (& (@idempotent $0) (@transient $1))))
+test decisions:(do
+  (assert (@http_retry_decision "GET" 503 0 3))
+  (assert (@http_retry_decision "DELETE" 408 2 3))
+  (assert (@http_retry_decision "PUT" 429 0 1))
+  (assert (@http_retry_decision "GET" 500 0 1))
+  (assert (== (@http_retry_decision "POST" 503 0 3) false))
+  (assert (== (@http_retry_decision "get" 503 0 3) false))
+  (assert (== (@http_retry_decision "GET" 400 0 3) false))
+  (assert (== (@http_retry_decision "GET" 503 3 3) false))
+  (assert (== (@http_retry_decision "GET" 503 4 3) false))
+  (assert (== (@http_retry_decision "GET" 503 -1 3) false))
+  (assert (== (@http_retry_decision "GET" 503 0 0) false)))

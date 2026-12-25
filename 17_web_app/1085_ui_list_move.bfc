@@ -1,0 +1,27 @@
+!bf2 p1085_ui_list_move
+; Move one string item to a final zero-based index while preserving all other relative positions.
+; SPDX-License-Identifier: MIT
+fn step([S] I [S] I I S)->[S]:
+  (let ((current (get_or $2 $1 "")))
+    (if (== $1 $3)
+      $0
+      (if (== $1 $4)
+        (if (< $3 $4)
+          (list_push (list_push $0 current) $5)
+          (list_push (list_push $0 $5) current))
+        (list_push $0 current))))
+fn ui_list_move([S] I I)->[S]:
+  (if (| (== $1 $2) (| (< $1 0) (| (< $2 0) (| (>= $1 (list_len $0)) (>= $2 (list_len $0))))))
+    $0
+    (match (list_get $0 $1)
+      ((_) $0)
+      ((item) (fold (range 0 (list_len $0)) (list_new S) @step $0 $1 $2 item))))
+test moves:(do
+  (assert (== (@ui_list_move (list S "a" "b" "c" "d") 1 3) (list S "a" "c" "d" "b")))
+  (assert (== (@ui_list_move (list S "a" "b" "c" "d") 3 1) (list S "a" "d" "b" "c")))
+  (assert (== (@ui_list_move (list S "a" "b") 0 1) (list S "b" "a")))
+  (assert (== (@ui_list_move (list S "a" "b") 1 1) (list S "a" "b")))
+  (assert (== (@ui_list_move (list S "a" "b") -1 1) (list S "a" "b")))
+  (assert (== (@ui_list_move (list S "a" "b") 0 2) (list S "a" "b")))
+  (assert (== (@ui_list_move (list_new S) 0 0) (list_new S)))
+  (assert (== (@ui_list_move (list S "x" "x" "y") 0 2) (list S "x" "y" "x"))))

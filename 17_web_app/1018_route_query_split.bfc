@@ -1,0 +1,16 @@
+!bf2 p1018_route_query_split
+; Split a request target at its first question mark into path and undecoded query text.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) -1) ((b) b))
+fn mark(I I Bytes)->I:(if (& (== $0 -1) (== (@at $2 $1) 63)) $1 $0)
+fn piece(S I I)->S:(match (str_slice $0 $1 $2) ((_) "") ((s) s))
+fn route_query_split(S)->(* S S):
+  (let ((b (str_to_bytes $0)) (n (bytes_len b))
+        (q (fold (range 0 n) -1 @mark b)))
+    (if (== q -1) (tup $0 "") (tup (@piece $0 0 q) (@piece $0 (sadd q 1) n))))
+test targets:(do
+  (assert (== (@route_query_split "/search") (tup "/search" "")))
+  (assert (== (@route_query_split "/search?q=baifai&lang=en") (tup "/search" "q=baifai&lang=en")))
+  (assert (== (@route_query_split "/???") (tup "/" "??")))
+  (assert (== (@route_query_split "?q=é") (tup "" "q=é")))
+  (assert (== (@route_query_split "") (tup "" ""))))

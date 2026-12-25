@@ -1,0 +1,21 @@
+!bf2 p1034_middleware_cors_origin
+; Render a CORS origin header only for an exact allowlist match or an explicit wildcard policy.
+; SPDX-License-Identifier: MIT
+fn found(B S S)->B:(| $0 (== $1 $2))
+fn allowed([S] S)->B:(fold $0 false @found $1)
+fn middleware_cors_origin([S] S)->O<S>:
+  (if (== $1 "")
+    none
+    (if (@allowed $0 "*")
+      (some "Access-Control-Allow-Origin: *")
+      (if (@allowed $0 $1)
+        (some (str_concat "Access-Control-Allow-Origin: " $1))
+        none)))
+test origins:(do
+  (assert (== (@middleware_cors_origin (list S "https://app.example") "https://app.example")
+    (some O<S> "Access-Control-Allow-Origin: https://app.example")))
+  (assert (== (@middleware_cors_origin (list S "https://app.example") "https://evil.example") (none O<S>)))
+  (assert (== (@middleware_cors_origin (list S "*") "https://any.example")
+    (some O<S> "Access-Control-Allow-Origin: *")))
+  (assert (== (@middleware_cors_origin (list S "*") "") (none O<S>)))
+  (assert (== (@middleware_cors_origin (list_new S) "https://app.example") (none O<S>))))

@@ -1,0 +1,23 @@
+!bf2 p1060_ui_breadcrumb
+; Reduce breadcrumb pushes, pops, indexed jumps, and clears while preserving path order.
+; SPDX-License-Identifier: MIT
+adt BreadcrumbAction = Push(I) | Pop | Jump(I) | Clear
+fn keep([I] I [I])->[I]:(match (list_get $2 $1) ((_) $0) ((x) (list_push $0 x)))
+fn take([I] I)->[I]:(fold (range 0 $1) (list_new I) @keep $0)
+fn drop_last([I])->[I]:(@take $0 (ssub (list_len $0) 1))
+fn ui_breadcrumb([I] BreadcrumbAction)->[I]:
+  (match $1
+    ((Push id) (list_push $0 id))
+    (Pop (@drop_last $0))
+    ((Jump index) (if (& (>= index 0) (< index (list_len $0))) (@take $0 (sadd index 1)) $0))
+    (Clear (list_new I))))
+test breadcrumbs:(do
+  (assert (== (@ui_breadcrumb (list_new I) (Push 1)) (list I 1)))
+  (assert (== (@ui_breadcrumb (list I 1) (Push 1)) (list I 1 1)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) Pop) (list I 1 2)))
+  (assert (== (@ui_breadcrumb (list_new I) Pop) (list_new I)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) (Jump 1)) (list I 1 2)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) (Jump 0)) (list I 1)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) (Jump -1)) (list I 1 2 3)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) (Jump 3)) (list I 1 2 3)))
+  (assert (== (@ui_breadcrumb (list I 1 2 3) Clear) (list_new I))))

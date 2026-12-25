@@ -1,0 +1,7 @@
+!bf2 p0965_newton_cube_root
+; Compute an integer cube root by binary search.
+; SPDX-License-Identifier: MIT
+; Baifai optimization: Keep the implementation pure, total, and explicit about boundary behavior.
+fn loop(I I I)->I ? (& (& (>= $1 1) (<= $1 2097152)) (& (>= $2 0) (<= $2 2097151))) ~ (ssub (+ $2 1) $1):(if (> $1 $2) $2 (let ((m (+ $1 (/ (- $2 $1) 2)))) (if (<= (smul m m) (sdiv_or $0 m 0)) (@loop $0 (+ m 1) $2) (@loop $0 $1 (- m 1)))))
+fn newton_cube_root(I)->I:(if (<= $0 0) 0 (@loop $0 1 (min $0 2097151)))
+test check:(do (assert (== (@newton_cube_root 27) 3)) (assert (== (@newton_cube_root 28) 3)))

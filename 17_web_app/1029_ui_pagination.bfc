@@ -1,0 +1,20 @@
+!bf2 p1029_ui_pagination
+; Return page count, clamped zero-based page, and item offset without overflow-prone ceiling arithmetic.
+; SPDX-License-Identifier: MIT
+fn ui_pagination(I I I)->(* I I I):
+  (let ((total (clamp $0 0 9223372036854775807))
+        (size (clamp $1 1 9223372036854775807))
+        (q (sdiv_or total size 0))
+        (r (smod_or total size 0))
+        (pages (sadd q (if (> r 0) 1 0)))
+        (last (clamp (ssub pages 1) 0 9223372036854775807))
+        (page (clamp $2 0 last)))
+    (tup pages page (smul page size)))
+test pages:(do
+  (assert (== (@ui_pagination 0 10 4) (tup 0 0 0)))
+  (assert (== (@ui_pagination 101 10 0) (tup 11 0 0)))
+  (assert (== (@ui_pagination 101 10 9) (tup 11 9 90)))
+  (assert (== (@ui_pagination 101 10 99) (tup 11 10 100)))
+  (assert (== (@ui_pagination 101 10 -3) (tup 11 0 0)))
+  (assert (== (@ui_pagination 3 0 1) (tup 3 1 1)))
+  (assert (== (@ui_pagination 9223372036854775807 2 4611686018427387903) (tup 4611686018427387904 4611686018427387903 9223372036854775806))))

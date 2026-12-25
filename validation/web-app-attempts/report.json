@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "retained_rejections",
+  "category": "17_web_app",
+  "final_run": "run-014",
+  "provider_tokens": null,
+  "provider_tokens_note": "Visible o200k_base values measure retained source text only, not complete provider or attempt totals.",
+  "rejections": [
+    {
+      "path": "validation/web-app-attempts/1012_http_content_length-overflow-threshold.bfc",
+      "stage": "tests",
+      "diagnostic": "E_TEST_ASSERT",
+      "observation": "The pre-multiplication limit was 922337203685477579 instead of 922337203685477580; the exact-maximum test rejected it.",
+      "source_bytes": 1338,
+      "visible_source_tokens": 441
+    },
+    {
+      "path": "validation/web-app-attempts/1026_json_escape_string-unsupported-literal.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The test used unsupported string escape \\1; the final test constructs bytes 00 and 01 explicitly.",
+      "source_bytes": 1484,
+      "visible_source_tokens": 545
+    },
+    {
+      "path": "validation/web-app-attempts/1026_json_escape_string-pair-arity.bfc",
+      "stage": "guest",
+      "diagnostic": "E_ARITY",
+      "observation": "The escape-pair helper declared an unused third parameter while every call supplied two arguments.",
+      "source_bytes": 1586,
+      "visible_source_tokens": 577
+    },
+    {
+      "path": "validation/web-app-attempts/1031_http_request_target-dynamic-combinator.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "A conditional selected the fold step dynamically; combinators require a literal @function name. The final module uses separate path and query folds.",
+      "source_bytes": 1574,
+      "visible_source_tokens": 494
+    },
+    {
+      "path": "validation/web-app-attempts/1036_middleware_security_headers-pipeline-call.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "Pipeline steps called the user function ensure without @; the final module makes all three function references explicit.",
+      "source_bytes": 1627,
+      "visible_source_tokens": 545
+    },
+    {
+      "path": "validation/web-app-attempts/1031_http_request_target-bytes-get-or.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "get_or accepts a map or list, not Bytes; the final module uses the checked byte_at helper for the leading slash.",
+      "source_bytes": 1634,
+      "visible_source_tokens": 511
+    },
+    {
+      "path": "validation/web-app-attempts/1040_form_integer_in_range-unclosed-let.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The signed parser's nested let and result match had an unclosed form at line 14. The final module separates final sign conversion into a short helper.",
+      "source_bytes": 2587,
+      "visible_source_tokens": 872
+    },
+    {
+      "path": "validation/web-app-attempts/1040_form_integer_in_range-unclosed-if.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The first parenthesis repair still left an unclosed if at line 15, confirming that deeply nested result handling was the wrong shape for this parser.",
+      "source_bytes": 2587,
+      "visible_source_tokens": 872
+    },
+    {
+      "path": "validation/web-app-attempts/1046_http_cache_fresh-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The freshness result had one surplus closing parenthesis; deleting the diagnostic-named byte preserved the overflow-safe comparisons.",
+      "source_bytes": 835,
+      "visible_source_tokens": 315
+    },
+    {
+      "path": "validation/web-app-attempts/1050_url_origin_equal-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The default-port helper had one surplus closing parenthesis.",
+      "source_bytes": 1855,
+      "visible_source_tokens": 683
+    },
+    {
+      "path": "validation/web-app-attempts/1050_url_origin_equal-extra-result-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "After the first repair, the origin result exposed a second surplus closing parenthesis, motivating checked iterative repair rather than manual delimiter counting.",
+      "source_bytes": 1854,
+      "visible_source_tokens": 683
+    },
+    {
+      "path": "validation/web-app-attempts/1051_http_media_type_equal-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The nested media-type slicing helper had one surplus closing parenthesis.",
+      "source_bytes": 1863,
+      "visible_source_tokens": 652
+    },
+    {
+      "path": "validation/web-app-attempts/1052_url_path_join-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The final path-join branch had one surplus closing parenthesis.",
+      "source_bytes": 1405,
+      "visible_source_tokens": 478
+    },
+    {
+      "path": "validation/web-app-attempts/1053_ui_tab_select-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The tab-selection result had one surplus closing parenthesis.",
+      "source_bytes": 924,
+      "visible_source_tokens": 376
+    },
+    {
+      "path": "validation/web-app-attempts/1054_ui_focus_trap-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The backward-focus branch had one surplus closing parenthesis.",
+      "source_bytes": 834,
+      "visible_source_tokens": 325
+    },
+    {
+      "path": "validation/web-app-attempts/1055_ui_selection_range-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The clamped selection tuple had one surplus closing parenthesis.",
+      "source_bytes": 718,
+      "visible_source_tokens": 276
+    },
+    {
+      "path": "validation/web-app-attempts/1056_ui_modal_stack-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The modal reducer's Clear arm had one surplus closing parenthesis.",
+      "source_bytes": 1265,
+      "visible_source_tokens": 470
+    },
+    {
+      "path": "validation/web-app-attempts/1057_ui_toast_queue-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The bounded toast insertion had one surplus closing parenthesis; the reducer's final arm required the same local repair shape.",
+      "source_bytes": 1543,
+      "visible_source_tokens": 555
+    },
+    {
+      "path": "validation/web-app-attempts/1058_ui_scroll_clamp-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The scroll clamp had one surplus closing parenthesis before its semantic extent regression was exercised.",
+      "source_bytes": 745,
+      "visible_source_tokens": 280
+    },
+    {
+      "path": "validation/web-app-attempts/1058_ui_scroll_clamp-negative-extent.bfc",
+      "stage": "tests",
+      "diagnostic": "E_TEST_ASSERT",
+      "observation": "Signed subtraction produced extent -100 for content 100 and viewport 200; clamping the requested offset against that invalid extent returned -100 rather than zero. The final module clamps the difference to a nonnegative extent.",
+      "source_bytes": 744,
+      "visible_source_tokens": 280
+    },
+    {
+      "path": "validation/web-app-attempts/1059_ui_wizard-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "Wizard-state normalization had one surplus closing parenthesis; the final reducer arm required the same local repair shape.",
+      "source_bytes": 1458,
+      "visible_source_tokens": 621
+    },
+    {
+      "path": "validation/web-app-attempts/1060_ui_breadcrumb-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The breadcrumb reducer's Clear arm had one surplus closing parenthesis.",
+      "source_bytes": 1270,
+      "visible_source_tokens": 490
+    },
+    {
+      "path": "validation/web-app-attempts/1063_url_query_append-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The query-append result had one surplus closing parenthesis.",
+      "source_bytes": 1794,
+      "visible_source_tokens": 657
+    },
+    {
+      "path": "validation/web-app-attempts/1063_url_query_append-extra-boundary-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "After the first repair, the query-boundary branch exposed a second surplus closing parenthesis.",
+      "source_bytes": 1793,
+      "visible_source_tokens": 657
+    },
+    {
+      "path": "validation/web-app-attempts/1064_url_fragment_split-match-delimiters.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "Inline optional-slice handling made the fragment splitter's match delimiters invalid; short before and after helpers pass.",
+      "source_bytes": 1241,
+      "visible_source_tokens": 450
+    },
+    {
+      "path": "validation/web-app-attempts/1065_form_trim_ascii-extra-closer.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The ASCII-trim result had one surplus closing parenthesis.",
+      "source_bytes": 1083,
+      "visible_source_tokens": 392
+    },
+    {
+      "path": "validation/web-app-attempts/1079_form_toggle_value-filter-arity.bfc",
+      "stage": "guest",
+      "diagnostic": "E_ARITY",
+      "observation": "The filter inequality helper declared three parameters although filter supplies only the element and one environment argument; the two-parameter helper passes.",
+      "source_bytes": 882,
+      "visible_source_tokens": 293
+    },
+    {
+      "path": "validation/web-app-attempts/1090_ui_page_window-inline-arithmetic.bfc",
+      "stage": "total_gate",
+      "diagnostic": "E_TOTAL_UNPROVEN",
+      "observation": "Inline saturating subtraction, division and clamps in the page-window calculation exceeded the composition tactic; short arithmetic helpers preserve behavior and pass the strict gate.",
+      "source_bytes": 1108,
+      "visible_source_tokens": 419
+    },
+    {
+      "path": "validation/web-app-attempts/1091_http_language_match-wrong-prefix-witness.bfc",
+      "stage": "tests",
+      "diagnostic": "E_TEST_ASSERT",
+      "observation": "The expectation for range e against target en was 2, but the second target byte is n rather than a hyphen, so the score is 0. The final tests cover both en scoring 0 and e-n scoring 2.",
+      "source_bytes": 1154,
+      "visible_source_tokens": 408
+    },
+    {
+      "path": "validation/web-app-attempts/1092_http_cache_vary_key-wrong-byte-length.bfc",
+      "stage": "tests",
+      "diagnostic": "E_TEST_ASSERT",
+      "observation": "The expected byte length of https://a was 8 rather than 9; the independently corrected constant passes.",
+      "source_bytes": 1355,
+      "visible_source_tokens": 476
+    },
+    {
+      "path": "validation/web-app-attempts/1094_form_price_cents-nested-tuple-result.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "The compact parser left R<S, unclosed when the result nested a four-field tuple type directly; naming the tuple as Price gives a valid result type.",
+      "source_bytes": 2707,
+      "visible_source_tokens": 926
+    },
+    {
+      "path": "validation/web-app-attempts/1094_form_price_cents-missing-fold-result-type.bfc",
+      "stage": "guest",
+      "diagnostic": "E_TYPE",
+      "observation": "An unannotated ok fold initializer inferred sum(str | i64) instead of R<S,Price>; the final initializer supplies ok R<S,Price> explicitly.",
+      "source_bytes": 2720,
+      "visible_source_tokens": 927
+    },
+    {
+      "path": "validation/web-app-attempts/1094_form_price_cents-inline-arithmetic.bfc",
+      "stage": "total_gate",
+      "diagnostic": "E_TOTAL_UNPROVEN",
+      "observation": "Inline checked arithmetic in the price parser exceeded the total-gate composition tactic; short accumulate, count, scale and signed helpers preserve behavior and pass the strict gate.",
+      "source_bytes": 2731,
+      "visible_source_tokens": 932
+    },
+    {
+      "path": "validation/web-app-attempts/1105_ui_focus_restore-nested-option-inference.bfc",
+      "stage": "guest",
+      "diagnostic": "E_COMPACT_SYNTAX",
+      "observation": "Unannotated some and none constructors inside a tuple could not use the tuple's nested option types; explicit some O<I> and none O<I> annotations pass.",
+      "source_bytes": 1313,
+      "visible_source_tokens": 526
+    }
+  ],
+  "final": {
+    "catalog_programs": 1105,
+    "new_programs": 15,
+    "new_proven": 15,
+    "new_tested_only": 0,
+    "rejected": 0,
+    "new_source_bytes": 17908,
+    "new_visible_source_tokens": 6335,
+    "catalog_count_precondition_failures": 0
+  }
+}

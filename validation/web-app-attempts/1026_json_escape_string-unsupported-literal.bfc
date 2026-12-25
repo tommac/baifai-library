@@ -1,0 +1,33 @@
+!bf2 p1026_json_escape_string
+; Escape a JSON string body, including control bytes, while preserving non-ASCII UTF-8.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn add_byte([I] I Bytes)->[I]:(list_push $0 (@at $2 $1))
+fn extend([I] Bytes)->[I]:(fold (range 0 (bytes_len $1)) $0 @add_byte $1)
+fn pair([I] I I)->[I]:(list_push (list_push $0 92) $1)
+fn hex(I)->I:(if (< $0 10) (sadd 48 $0) (sadd 55 $0))
+fn control([I] I)->[I]:
+  (list_push (list_push (list_push (list_push (list_push (list_push $0 92) 117) 48) 48)
+    (@hex (bits $1 4 4))) (@hex (bits $1 0 4)))
+fn step([I] I Bytes)->[I]:
+  (let ((b (@at $2 $1)))
+    (case b
+      (34 (@pair $0 34))
+      (92 (@pair $0 92))
+      (8 (@pair $0 98))
+      (12 (@pair $0 102))
+      (10 (@pair $0 110))
+      (13 (@pair $0 114))
+      (9 (@pair $0 116))
+      (_ (if (< b 32) (@control $0 b) (list_push $0 b)))))
+fn json_escape_string(S)->S:
+  (let ((b (str_to_bytes $0))
+        (out (u8_list_to_bytes (fold (range 0 (bytes_len b)) (list_new I) @step b))))
+    (match (bytes_to_str out) ((_) "") ((s) s)))
+test strings:(do
+  (assert (== (@json_escape_string "") ""))
+  (assert (== (@json_escape_string "plain/slash") "plain/slash"))
+  (assert (== (@json_escape_string "a\nb") "a\\nb"))
+  (assert (== (str_to_bytes (@json_escape_string "\"")) (u8_list_to_bytes (list I 92 34))))
+  (assert (== (@json_escape_string "\0\1") "\\u0000\\u0001"))
+  (assert (== (@json_escape_string "é") "é")))

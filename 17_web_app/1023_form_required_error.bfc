@@ -1,0 +1,15 @@
+!bf2 p1023_form_required_error
+; Return a field-specific error when a required form value is empty or ASCII-whitespace-only.
+; SPDX-License-Identifier: MIT
+fn at(Bytes I)->I:(match (byte_at $0 $1) ((_) 0) ((b) b))
+fn nonspace(B I Bytes)->B:(| $0 (> (@at $2 $1) 32))
+fn form_required_error(S S)->O<S>:
+  (let ((b (str_to_bytes $1)))
+    (if (fold (range 0 (bytes_len b)) false @nonspace b)
+      none
+      (some (str_concat $0 " is required"))))
+test required:(do
+  (assert (== (@form_required_error "Name" "") (some O<S> "Name is required")))
+  (assert (== (@form_required_error "Name" " \t\r\n") (some O<S> "Name is required")))
+  (assert (== (@form_required_error "Name" " Ada ") (none O<S>)))
+  (assert (== (@form_required_error "Name" "é") (none O<S>))))

@@ -1,0 +1,9 @@
+!bf2 synth_scalar_006290
+; Compute (ssub b (smul (>>> a 2) (bor b 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 2)
+fn n1(I I)->I:(bor $1 11)
+fn n2(I I)->I:(smul (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(ssub $1 (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 4611686018427387899)) (assert (== (@f -3 5) -9223372036854775802)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

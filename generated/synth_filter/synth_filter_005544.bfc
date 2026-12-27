@@ -1,0 +1,11 @@
+!bf2 synth_filter_005544
+; Keep the elements of a list for which (>= (clamp (if (== element 2) 5 255) -1 11) (bor (bor scale element) scale)) holds, where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 2)
+fn n1(I I)->I:(if (@n0 $0 $1) 5 255)
+fn n2(I I)->I:(clamp (@n1 $0 $1) -1 11)
+fn n3(I I)->I:(bor $1 $0)
+fn n4(I I)->I:(bor (@n3 $0 $1) $1)
+fn n5(I I)->B:(>= (@n2 $0 $1) (@n4 $0 $1))
+fn f([I] I)->[I]:(filter $0 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 1))) (assert (== (@f (list I 1 2 3) 3) (list I 1 2 3))) (assert (== (@f (list I -3 0 7) 2) (list I -3 0 7))))

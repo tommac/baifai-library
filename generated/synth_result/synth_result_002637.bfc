@@ -1,0 +1,9 @@
+!bf2 synth_result_002637
+; Compute (if (!= (clamp b 2 7) (bxor (sdiv_or a a b) 255)) (ok 7) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $1 2 7)
+fn n1(I I)->I:(sdiv_or $0 $0 $1)
+fn n2(I I)->I:(bxor (@n1 $0 $1) 255)
+fn n3(I I)->B:(!= (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok 7) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 7))) (assert (== (@f -3 5) (ok R<S,I> 7))) (assert (== (@f 0 0) (ok R<S,I> 7))) (assert (== (@f 1 1) (ok R<S,I> 7))))

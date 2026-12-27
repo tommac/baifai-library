@@ -1,0 +1,8 @@
+!bf2 synth_scalar_007090
+; Compute (sadd b (sadd (sadd a a) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $0)
+fn n1(I I)->I:(sadd (@n0 $0 $1) $1)
+fn n2(I I)->I:(sadd $1 (@n1 $0 $1))
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) -22)) (assert (== (@f -3 5) 4)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 4)))

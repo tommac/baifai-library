@@ -1,0 +1,10 @@
+!bf2 synth_option_008866
+; Compute (if (< b (bxor (>> a b) (smod_or 0 b b))) (some (clamp a 5 16)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 $1)
+fn n1(I I)->I:(smod_or 0 $1 $1)
+fn n2(I I)->I:(bxor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(< $1 (@n2 $0 $1))
+fn n4(I I)->I:(clamp $0 5 16)
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n4 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 5))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

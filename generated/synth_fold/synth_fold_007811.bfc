@@ -1,0 +1,11 @@
+!bf2 synth_fold_007811
+; Fold a list from the start value scale, where each element turns accumulator into (smul (if (& (== element 63) (== accumulator 31)) (bor scale accumulator) 11) scale).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->B:(== $1 63)
+fn n1(I I I)->B:(== $0 31)
+fn n2(I I I)->B:(& (@n0 $0 $1 $2) (@n1 $0 $1 $2))
+fn n3(I I I)->I:(bor $2 $0)
+fn n4(I I I)->I:(if (@n2 $0 $1 $2) (@n3 $0 $1 $2) 11)
+fn n5(I I I)->I:(smul (@n4 $0 $1 $2) $2)
+fn f([I] I)->I:(fold $0 $1 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) 22)) (assert (== (@f (list I 1 2 3) 3) 33)) (assert (== (@f (list I -3 0 7) 2) 22)))

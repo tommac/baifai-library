@@ -1,0 +1,11 @@
+!bf2 synth_option_008436
+; Compute (some (>> (smod_or a (w* b a) (>> b b)) (clamp (w- 63 b) -1 16))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $0)
+fn n1(I I)->I:(>> $1 $1)
+fn n2(I I)->I:(smod_or $0 (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(w- 63 $1)
+fn n4(I I)->I:(clamp (@n3 $0 $1) -1 16)
+fn n5(I I)->I:(>> (@n2 $0 $1) (@n4 $0 $1))
+fn f(I I)->O<I>:(some (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> -1))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

@@ -1,0 +1,7 @@
+!bf2 synth_scalar_004100
+; Compute (clamp (clamp a 0 16) 5 16) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 0 16)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 5 16)
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) 5)) (assert (== (@f -3 5) 5)) (assert (== (@f 0 0) 5)) (assert (== (@f 1 1) 5)))

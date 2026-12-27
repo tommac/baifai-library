@@ -1,0 +1,12 @@
+!bf2 synth_map_005772
+; Replace each element of a list by (smod_or (sel (<= element 16) scale (if (== element 5) element 16)) (smod_or element (band element scale) 2) -8), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(<= $0 16)
+fn n1(I I)->B:(== $0 5)
+fn n2(I I)->I:(if (@n1 $0 $1) $0 16)
+fn n3(I I)->I:(sel (@n0 $0 $1) $1 (@n2 $0 $1))
+fn n4(I I)->I:(band $0 $1)
+fn n5(I I)->I:(smod_or $0 (@n4 $0 $1) 2)
+fn n6(I I)->I:(smod_or (@n3 $0 $1) (@n5 $0 $1) -8)
+fn f([I] I)->[I]:(map $0 @n6 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 0))) (assert (== (@f (list I 1 2 3) 3) (list I -8 -8 -8))) (assert (== (@f (list I -3 0 7) 2) (list I 0 0 0))))

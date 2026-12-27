@@ -1,0 +1,14 @@
+!bf2 synth_scalar_003840
+; Compute (sel (> (w+ b 63) a) (>>> (sel (== a 0) b a) (w+ a 16)) (b2i (< -3 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 63)
+fn n1(I I)->B:(> (@n0 $0 $1) $0)
+fn n2(I I)->B:(== $0 0)
+fn n3(I I)->I:(sel (@n2 $0 $1) $1 $0)
+fn n4(I I)->I:(w+ $0 16)
+fn n5(I I)->I:(>>> (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(< -3 $0)
+fn n7(I I)->I:(b2i (@n6 $0 $1))
+fn n8(I I)->I:(sel (@n1 $0 $1) (@n5 $0 $1) (@n7 $0 $1))
+fn f(I I)->I:(@n8 $0 $1)
+test check:(do (assert (== (@f -9 -2) 144115188075855871)) (assert (== (@f -3 5) 2251799813685247)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

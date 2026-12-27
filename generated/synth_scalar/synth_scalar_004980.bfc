@@ -1,0 +1,12 @@
+!bf2 synth_scalar_004980
+; Compute (w- (>> (w+ 63 a) (w* 255 b)) (clamp (sel (== a 7) 7 63) -1 7)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ 63 $0)
+fn n1(I I)->I:(w* 255 $1)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 7)
+fn n4(I I)->I:(sel (@n3 $0 $1) 7 63)
+fn n5(I I)->I:(clamp (@n4 $0 $1) -1 7)
+fn n6(I I)->I:(w- (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 6)) (assert (== (@f -3 5) -7)) (assert (== (@f 0 0) 56)) (assert (== (@f 1 1) -7)))

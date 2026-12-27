@@ -1,0 +1,9 @@
+!bf2 synth_scalar_007550
+; Compute (>>> (clamp (w- -3 b) -8 0) (bxor 3 a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- -3 $1)
+fn n1(I I)->I:(clamp (@n0 $0 $1) -8 0)
+fn n2(I I)->I:(bxor 3 $0)
+fn n3(I I)->I:(>>> (@n1 $0 $1) (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 4095)) (assert (== (@f -3 5) 3)) (assert (== (@f 0 0) 2305843009213693951)) (assert (== (@f 1 1) 4611686018427387903)))

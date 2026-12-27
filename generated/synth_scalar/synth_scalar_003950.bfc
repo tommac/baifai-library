@@ -1,0 +1,7 @@
+!bf2 synth_scalar_003950
+; Compute (sadd (smod_or a 31 b) 16) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 31 $1)
+fn n1(I I)->I:(sadd (@n0 $0 $1) 16)
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) 7)) (assert (== (@f -3 5) 13)) (assert (== (@f 0 0) 16)) (assert (== (@f 1 1) 17)))

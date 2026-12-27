@@ -1,0 +1,16 @@
+!bf2 synth_option_008376
+; Compute (if (== (sdiv_or (ssub b a) (smul b b) (smul a a)) 0) (some (smod_or (smod_or (sdiv_or a 63 255) a b) -1 (w+ b (sel (== a 7) 31 b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 $0)
+fn n1(I I)->I:(smul $1 $1)
+fn n2(I I)->I:(smul $0 $0)
+fn n3(I I)->I:(sdiv_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== (@n3 $0 $1) 0)
+fn n5(I I)->I:(sdiv_or $0 63 255)
+fn n6(I I)->I:(smod_or (@n5 $0 $1) $0 $1)
+fn n7(I I)->B:(== $0 7)
+fn n8(I I)->I:(sel (@n7 $0 $1) 31 $1)
+fn n9(I I)->I:(w+ $1 (@n8 $0 $1))
+fn n10(I I)->I:(smod_or (@n6 $0 $1) -1 (@n9 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n10 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 0))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

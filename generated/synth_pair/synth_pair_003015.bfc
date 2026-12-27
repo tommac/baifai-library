@@ -1,0 +1,15 @@
+!bf2 synth_pair_003015
+; Compute (tup (smod_or (sadd (smod_or a a a) (bor b 7)) (b2i (!= a 255)) (smod_or (sdiv_or b b a) a (w- -3 b))) (clamp b -8 1)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 $0 $0)
+fn n1(I I)->I:(bor $1 7)
+fn n2(I I)->I:(sadd (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(!= $0 255)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(sdiv_or $1 $1 $0)
+fn n6(I I)->I:(w- -3 $1)
+fn n7(I I)->I:(smod_or (@n5 $0 $1) $0 (@n6 $0 $1))
+fn n8(I I)->I:(smod_or (@n2 $0 $1) (@n4 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(clamp $1 -8 1)
+fn f(I I)->(* I I):(tup (@n8 $0 $1) (@n9 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 -2))) (assert (== (@f -3 5) (tup 0 1))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 1))))

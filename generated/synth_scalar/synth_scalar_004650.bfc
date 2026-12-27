@@ -1,0 +1,12 @@
+!bf2 synth_scalar_004650
+; Compute (smod_or (w* (bxor a b) 11) (bor (ssub b a) b) (band (ssub b 2) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $0 $1)
+fn n1(I I)->I:(w* (@n0 $0 $1) 11)
+fn n2(I I)->I:(ssub $1 $0)
+fn n3(I I)->I:(bor (@n2 $0 $1) $1)
+fn n4(I I)->I:(ssub $1 2)
+fn n5(I I)->I:(band (@n4 $0 $1) $0)
+fn n6(I I)->I:(smod_or (@n1 $0 $1) (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) -10)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

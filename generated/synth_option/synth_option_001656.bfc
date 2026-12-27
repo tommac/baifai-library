@@ -1,0 +1,8 @@
+!bf2 synth_option_001656
+; Compute (some (>> b (b2i (!= a -3)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(!= $0 -3)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(>> $1 (@n1 $0 $1))
+fn f(I I)->O<I>:(some (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> 5))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

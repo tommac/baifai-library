@@ -1,0 +1,12 @@
+!bf2 synth_result_001837
+; Compute (if (!= b (w* (w* a b) (bor 7 a))) (ok (w+ 7 (>>> a (sadd a b)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $0 $1)
+fn n1(I I)->I:(bor 7 $0)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(!= $1 (@n2 $0 $1))
+fn n4(I I)->I:(sadd $0 $1)
+fn n5(I I)->I:(>>> $0 (@n4 $0 $1))
+fn n6(I I)->I:(w+ 7 (@n5 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 2054))) (assert (== (@f -3 5) (ok R<S,I> 4611686018427387910))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 7))))

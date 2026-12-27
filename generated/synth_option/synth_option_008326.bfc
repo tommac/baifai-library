@@ -1,0 +1,9 @@
+!bf2 synth_option_008326
+; Compute (if (>= (sel (== b a) -1 31) b) (some (clamp a -1 0)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 $0)
+fn n1(I I)->I:(sel (@n0 $0 $1) -1 31)
+fn n2(I I)->B:(>= (@n1 $0 $1) $1)
+fn n3(I I)->I:(clamp $0 -1 0)
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n3 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> -1))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

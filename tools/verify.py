@@ -6,6 +6,7 @@ the toolchain and records what it says.
   verify.py                 check every program and write verified.json
   verify.py FILE.bfc ...    check only these files (for pull requests); no manifest
   verify.py --self-test     check that each rule refuses its planted fault in tools/fixtures
+  verify.py --generated     check the programs in generated/ and write generated/verified.json
 
 A program is verified when all of these hold:
   layout    <category>/<name>.bfc, lowercase names, at most 32 KiB
@@ -43,7 +44,11 @@ BAIFAI = Path(os.environ.get("BAIFAI", ROOT / "target/release/baifai"))
 COMPILER = Path(os.environ.setdefault("BAIFAI_COMPILER", str(ROOT / "target/baifai/rebuilt.bf")))
 WORK = LIB / "target"
 MANIFEST = LIB / "verified.json"
-NOT_CATEGORIES = {"build", "validation", "tools", "target"}
+# generated/ holds programs that a generator wrote. They are checked by the same rules, apart from the others.
+GENERATED = "generated"
+NOT_CATEGORIES = {"build", "validation", "tools", "target", GENERATED}
+# The folder whose category folders hold the programs being checked: LIB, or LIB / GENERATED.
+PROGRAMS = LIB
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 CATEGORY = re.compile(r"^[0-9a-z_]+$")
 ALLOWED_EFFECTS = {"io.out"}
@@ -59,8 +64,8 @@ SECRETS = [
 ]
 
 
-def programs():
-    for cat in sorted(p for p in LIB.iterdir() if p.is_dir()):
+def programs(root=None):
+    for cat in sorted(p for p in (root or PROGRAMS).iterdir() if p.is_dir()):
         if cat.name in NOT_CATEGORIES or cat.name.startswith("."):
             continue
         yield from sorted(cat.glob("*.bfc"))
@@ -217,10 +222,12 @@ def build_and_test(rec):
 
 
 def check(paths):
-    everything = list(programs())
-    targets = [Path(p).resolve() for p in paths] if paths else everything
+    mine = list(programs())
+    # A generated program may not copy the name or the code of one in the library, which owns them.
+    everything = mine + (list(programs(LIB)) if PROGRAMS != LIB else [])
+    targets = [Path(p).resolve() for p in paths] if paths else mine
     for t in targets:
-        if t.parent.parent != LIB or t.parent.name in NOT_CATEGORIES or t.suffix != ".bfc" or not t.is_file():
+        if t.parent.parent != PROGRAMS or t.parent.name in NOT_CATEGORIES or t.suffix != ".bfc" or not t.is_file():
             sys.exit(f"not a library program: {t}")
     static = {p: read_static(p) for p in sorted(set(everything) | set(targets))}
 
@@ -228,7 +235,7 @@ def check(paths):
     # file in path order does. Later copies are refused.
     new = set(targets) if paths else set()
     owner_name, owner_code, problems = {}, {}, {}
-    for p in sorted(static, key=lambda p: (p in new, p)):
+    for p in sorted(static, key=lambda p: (p in new, PROGRAMS != LIB and p.is_relative_to(PROGRAMS), p)):
         rec, problem = static[p]
         if problem:
             problems[p] = problem
@@ -272,10 +279,10 @@ def outcome(r):
 
 def self_test():
     """Run the rules on a copy of tools/fixtures and compare with expected.json."""
-    global LIB, WORK
+    global LIB, WORK, PROGRAMS
     expected = json.loads((FIXTURES / "expected.json").read_text())
     WORK = LIB / "target/self-test"
-    LIB = WORK / "lib"
+    LIB = PROGRAMS = WORK / "lib"
     if LIB.exists():
         shutil.rmtree(LIB)
     shutil.copytree(FIXTURES, LIB, ignore=shutil.ignore_patterns("expected.json"))
@@ -311,6 +318,9 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         self_test()
     files = sys.argv[1:]
+    if files[:1] == ["--generated"]:
+        global PROGRAMS, MANIFEST, WORK
+        PROGRAMS, MANIFEST, WORK, files = LIB / GENERATED, LIB / GENERATED / "verified.json", LIB / "target" / GENERATED, files[1:]
     results = check(files)
     WORK.mkdir(parents=True, exist_ok=True)
     with open(WORK / "results.jsonl", "w") as log:
@@ -331,7 +341,7 @@ def main():
         keep = ("path", "category", "name", "format", "description", "notes", "source_sha256", "source_bytes",
                 "program_id", "bf_bytes", "functions", "tests", "effects", "tier", "total_gate", "license")
         manifest = {
-            "library": "BAIFAI code library",
+            "library": "BAIFAI code library" + (", generated programs" if PROGRAMS != LIB else ""),
             "license": "MIT",
             "compiler_sha256": compilers[0] if compilers else None,
             # The host runs the tests and the total gate, so a new host can change a label.

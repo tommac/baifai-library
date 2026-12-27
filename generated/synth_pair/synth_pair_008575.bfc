@@ -1,0 +1,16 @@
+!bf2 synth_pair_008575
+; Compute (tup (sadd b (w+ a (b2i (== a -8)))) (band (band (b2i (== b 31)) (smul b b)) (bxor a (w+ -1 a)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -8)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(w+ $0 (@n1 $0 $1))
+fn n3(I I)->I:(sadd $1 (@n2 $0 $1))
+fn n4(I I)->B:(== $1 31)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(smul $1 $1)
+fn n7(I I)->I:(band (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(w+ -1 $0)
+fn n9(I I)->I:(bxor $0 (@n8 $0 $1))
+fn n10(I I)->I:(band (@n7 $0 $1) (@n9 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -11 0))) (assert (== (@f -3 5) (tup 2 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 2 0))))

@@ -1,0 +1,12 @@
+!bf2 synth_result_000997
+; Compute (if (> (ssub (smod_or b a a) (sel (== a -3) a 5)) 0) (ok (bxor (w+ a b) b)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 $0 $0)
+fn n1(I I)->B:(== $0 -3)
+fn n2(I I)->I:(sel (@n1 $0 $1) $0 5)
+fn n3(I I)->I:(ssub (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(> (@n3 $0 $1) 0)
+fn n5(I I)->I:(w+ $0 $1)
+fn n6(I I)->I:(bxor (@n5 $0 $1) $1)
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (ok R<S,I> 7))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

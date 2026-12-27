@@ -1,0 +1,10 @@
+!bf2 synth_scalar_007580
+; Compute (ssub (sadd (sadd -8 a) (if (== b 16) 0 255)) b) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd -8 $0)
+fn n1(I I)->B:(== $1 16)
+fn n2(I I)->I:(if (@n1 $0 $1) 0 255)
+fn n3(I I)->I:(sadd (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(ssub (@n3 $0 $1) $1)
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) 240)) (assert (== (@f -3 5) 239)) (assert (== (@f 0 0) 247)) (assert (== (@f 1 1) 247)))

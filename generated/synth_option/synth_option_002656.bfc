@@ -1,0 +1,9 @@
+!bf2 synth_option_002656
+; Compute (if (<= a b) (some (ssub (bor (w- -3 b) b) a)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(<= $0 $1)
+fn n1(I I)->I:(w- -3 $1)
+fn n2(I I)->I:(bor (@n1 $0 $1) $1)
+fn n3(I I)->I:(ssub (@n2 $0 $1) $0)
+fn f(I I)->O<I>:(if (@n0 $0 $1) (some (@n3 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 8))) (assert (== (@f -3 5) (some O<I> 0))) (assert (== (@f 0 0) (some O<I> -3))) (assert (== (@f 1 1) (some O<I> -4))))

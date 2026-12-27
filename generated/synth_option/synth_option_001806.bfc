@@ -1,0 +1,11 @@
+!bf2 synth_option_001806
+; Compute (if (! (== a -3)) (some (sadd (w+ (sdiv_or a b -3) (b2i (== a -3))) 63)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -3)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(sdiv_or $0 $1 -3)
+fn n3(I I)->I:(b2i (@n0 $0 $1))
+fn n4(I I)->I:(w+ (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sadd (@n4 $0 $1) 63)
+fn f(I I)->O<I>:(if (@n1 $0 $1) (some (@n5 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 67))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 60))) (assert (== (@f 1 1) (some O<I> 64))))

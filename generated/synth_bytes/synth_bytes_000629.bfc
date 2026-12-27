@@ -1,0 +1,20 @@
+!bf2 synth_bytes_000629
+; Compute (sel (| (| (== b"00" left) (== b"4869" left)) (| (== b"ff" left) (== b"ff" right))) (bytes_concat (sel (== b"ff" right) b"ff" b"01") (sel (== b"626169666169" right) left right)) (if (!= b"4869" right) (bytes_concat left right) b"626169666169")) for the byte strings left and right.
+; SPDX-License-Identifier: MIT
+fn n0(Bytes Bytes)->B:(== b"00" $0)
+fn n1(Bytes Bytes)->B:(== b"4869" $0)
+fn n2(Bytes Bytes)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(Bytes Bytes)->B:(== b"ff" $0)
+fn n4(Bytes Bytes)->B:(== b"ff" $1)
+fn n5(Bytes Bytes)->B:(| (@n3 $0 $1) (@n4 $0 $1))
+fn n6(Bytes Bytes)->B:(| (@n2 $0 $1) (@n5 $0 $1))
+fn n7(Bytes Bytes)->Bytes:(sel (@n4 $0 $1) b"ff" b"01")
+fn n8(Bytes Bytes)->B:(== b"626169666169" $1)
+fn n9(Bytes Bytes)->Bytes:(sel (@n8 $0 $1) $0 $1)
+fn n10(Bytes Bytes)->Bytes:(bytes_concat (@n7 $0 $1) (@n9 $0 $1))
+fn n11(Bytes Bytes)->B:(!= b"4869" $1)
+fn n12(Bytes Bytes)->Bytes:(bytes_concat $0 $1)
+fn n13(Bytes Bytes)->Bytes:(if (@n11 $0 $1) (@n12 $0 $1) b"626169666169")
+fn n14(Bytes Bytes)->Bytes:(sel (@n6 $0 $1) (@n10 $0 $1) (@n13 $0 $1))
+fn f(Bytes Bytes)->Bytes:(@n14 $0 $1)
+test check:(do (assert (== (@f b"" b"") b"")) (assert (== (@f b"00" b"01") b"0101")) (assert (== (@f b"4869" b"ff") b"ffff")) (assert (== (@f b"626169666169" b"00") b"62616966616900")))

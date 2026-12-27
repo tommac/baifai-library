@@ -1,0 +1,19 @@
+!bf2 synth_pair_000415
+; Compute (tup (b2i (& (! (== b -8)) (== a -3))) (w+ (sdiv_or 0 (if (== b 1) b 255) (b2i (== a 3))) (bxor (bxor a b) (w* 11 a)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 -8)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->B:(== $0 -3)
+fn n3(I I)->B:(& (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->B:(== $1 1)
+fn n6(I I)->I:(if (@n5 $0 $1) $1 255)
+fn n7(I I)->B:(== $0 3)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(sdiv_or 0 (@n6 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(bxor $0 $1)
+fn n11(I I)->I:(w* 11 $0)
+fn n12(I I)->I:(bxor (@n10 $0 $1) (@n11 $0 $1))
+fn n13(I I)->I:(w+ (@n9 $0 $1) (@n12 $0 $1))
+fn f(I I)->(* I I):(tup (@n4 $0 $1) (@n13 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 -108))) (assert (== (@f -3 5) (tup 1 39))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 11))))

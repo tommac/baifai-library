@@ -1,0 +1,11 @@
+!bf2 synth_result_006117
+; Compute (if (! (> 0 (band b 11))) (ok (w+ (>>> b b) (w+ b a))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 11)
+fn n1(I I)->B:(> 0 (@n0 $0 $1))
+fn n2(I I)->B:(! (@n1 $0 $1))
+fn n3(I I)->I:(>>> $1 $1)
+fn n4(I I)->I:(w+ $1 $0)
+fn n5(I I)->I:(w+ (@n3 $0 $1) (@n4 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n5 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -8))) (assert (== (@f -3 5) (ok R<S,I> 2))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 2))))

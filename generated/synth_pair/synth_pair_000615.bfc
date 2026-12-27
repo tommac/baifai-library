@@ -1,0 +1,10 @@
+!bf2 synth_pair_000615
+; Compute (tup (bxor 63 (w- 15 a)) (w+ (clamp (ssub 11 a) 3 11) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- 15 $0)
+fn n1(I I)->I:(bxor 63 (@n0 $0 $1))
+fn n2(I I)->I:(ssub 11 $0)
+fn n3(I I)->I:(clamp (@n2 $0 $1) 3 11)
+fn n4(I I)->I:(w+ (@n3 $0 $1) $1)
+fn f(I I)->(* I I):(tup (@n1 $0 $1) (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 39 9))) (assert (== (@f -3 5) (tup 45 16))) (assert (== (@f 0 0) (tup 48 11))) (assert (== (@f 1 1) (tup 49 11))))

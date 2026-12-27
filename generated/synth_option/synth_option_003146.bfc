@@ -1,0 +1,9 @@
+!bf2 synth_option_003146
+; Compute (some (w* (bor a 1) (sadd (bxor a -8) b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $0 1)
+fn n1(I I)->I:(bxor $0 -8)
+fn n2(I I)->I:(sadd (@n1 $0 $1) $1)
+fn n3(I I)->I:(w* (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->O<I>:(some (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -117))) (assert (== (@f -3 5) (some O<I> -30))) (assert (== (@f 0 0) (some O<I> -8))) (assert (== (@f 1 1) (some O<I> -6))))

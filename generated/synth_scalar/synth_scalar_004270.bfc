@@ -1,0 +1,9 @@
+!bf2 synth_scalar_004270
+; Compute (bor b (bor (sdiv_or 63 a b) (>>> b b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or 63 $0 $1)
+fn n1(I I)->I:(>>> $1 $1)
+fn n2(I I)->I:(bor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(bor $1 (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -1)) (assert (== (@f -3 5) -17)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 63)))

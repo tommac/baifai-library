@@ -1,0 +1,15 @@
+!bf2 synth_result_002497
+; Compute (ok (sel (<= (w* b b) (sdiv_or a b -1)) (if (! (== b 3)) 4 (sadd a b)) (w- -1 (ssub a b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $1)
+fn n1(I I)->I:(sdiv_or $0 $1 -1)
+fn n2(I I)->B:(<= (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $1 3)
+fn n4(I I)->B:(! (@n3 $0 $1))
+fn n5(I I)->I:(sadd $0 $1)
+fn n6(I I)->I:(if (@n4 $0 $1) 4 (@n5 $0 $1))
+fn n7(I I)->I:(ssub $0 $1)
+fn n8(I I)->I:(w- -1 (@n7 $0 $1))
+fn n9(I I)->I:(sel (@n2 $0 $1) (@n6 $0 $1) (@n8 $0 $1))
+fn f(I I)->R<S,I>:(ok (@n9 $0 $1))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 4))) (assert (== (@f -3 5) (ok R<S,I> 7))) (assert (== (@f 0 0) (ok R<S,I> -1))) (assert (== (@f 1 1) (ok R<S,I> 4))))

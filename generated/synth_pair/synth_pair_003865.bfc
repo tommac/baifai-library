@@ -1,0 +1,17 @@
+!bf2 synth_pair_003865
+; Compute (tup (if (< (sel (== a 63) a b) a) (sdiv_or (b2i (== a 5)) a (smul b 16)) (w* 63 (w* a b))) (ssub a (sadd a 3))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 63)
+fn n1(I I)->I:(sel (@n0 $0 $1) $0 $1)
+fn n2(I I)->B:(< (@n1 $0 $1) $0)
+fn n3(I I)->B:(== $0 5)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(smul $1 16)
+fn n6(I I)->I:(sdiv_or (@n4 $0 $1) $0 (@n5 $0 $1))
+fn n7(I I)->I:(w* $0 $1)
+fn n8(I I)->I:(w* 63 (@n7 $0 $1))
+fn n9(I I)->I:(if (@n2 $0 $1) (@n6 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(sadd $0 3)
+fn n11(I I)->I:(ssub $0 (@n10 $0 $1))
+fn f(I I)->(* I I):(tup (@n9 $0 $1) (@n11 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 1134 -3))) (assert (== (@f -3 5) (tup -945 -3))) (assert (== (@f 0 0) (tup 0 -3))) (assert (== (@f 1 1) (tup 63 -3))))

@@ -1,0 +1,17 @@
+!bf2 synth_result_008407
+; Compute (if (>= (bxor (smod_or 63 a 31) (>> a b)) (w- a (sdiv_or b b b))) (ok (w- (sadd a (>> b a)) (clamp (b2i (== a 16)) 5 16))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or 63 $0 31)
+fn n1(I I)->I:(>> $0 $1)
+fn n2(I I)->I:(bxor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sdiv_or $1 $1 $1)
+fn n4(I I)->I:(w- $0 (@n3 $0 $1))
+fn n5(I I)->B:(>= (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(>> $1 $0)
+fn n7(I I)->I:(sadd $0 (@n6 $0 $1))
+fn n8(I I)->B:(== $0 16)
+fn n9(I I)->I:(b2i (@n8 $0 $1))
+fn n10(I I)->I:(clamp (@n9 $0 $1) 5 16)
+fn n11(I I)->I:(w- (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->R<S,I>:(if (@n5 $0 $1) (ok (@n11 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -15))) (assert (== (@f -3 5) (ok R<S,I> -8))) (assert (== (@f 0 0) (ok R<S,I> -5))) (assert (== (@f 1 1) (ok R<S,I> -4))))

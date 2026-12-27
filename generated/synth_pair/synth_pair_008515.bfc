@@ -1,0 +1,11 @@
+!bf2 synth_pair_008515
+; Compute (tup 63 (bxor (bor (w+ 63 b) -3) (smul (w+ 255 a) (smul b b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ 63 $1)
+fn n1(I I)->I:(bor (@n0 $0 $1) -3)
+fn n2(I I)->I:(w+ 255 $0)
+fn n3(I I)->I:(smul $1 $1)
+fn n4(I I)->I:(smul (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(bxor (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->(* I I):(tup 63 (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 63 -987))) (assert (== (@f -3 5) (tup 63 -6303))) (assert (== (@f 0 0) (tup 63 -1))) (assert (== (@f 1 1) (tup 63 -259))))

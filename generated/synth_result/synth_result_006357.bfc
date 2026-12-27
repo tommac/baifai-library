@@ -1,0 +1,11 @@
+!bf2 synth_result_006357
+; Compute (if (== b 3) (ok (smod_or (b2i (!= 7 b)) 11 (smul (sadd b a) a))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 3)
+fn n1(I I)->B:(!= 7 $1)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(sadd $1 $0)
+fn n4(I I)->I:(smul (@n3 $0 $1) $0)
+fn n5(I I)->I:(smod_or (@n2 $0 $1) 11 (@n4 $0 $1))
+fn f(I I)->R<S,I>:(if (@n0 $0 $1) (ok (@n5 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

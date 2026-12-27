@@ -1,0 +1,8 @@
+!bf2 synth_fold_000036
+; Fold a list from the start value scale, where each element turns accumulator into (sadd accumulator (ssub 257 (>>> scale element))).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(>>> $2 $1)
+fn n1(I I I)->I:(ssub 257 (@n0 $0 $1 $2))
+fn n2(I I I)->I:(sadd $0 (@n1 $0 $1 $2))
+fn f([I] I)->I:(fold $0 $1 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) 258)) (assert (== (@f (list I 1 2 3) 3) 773)) (assert (== (@f (list I -3 0 7) 2) 771)))

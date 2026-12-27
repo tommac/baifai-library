@@ -1,0 +1,15 @@
+!bf2 synth_pair_007795
+; Compute (tup (sadd (ssub (smod_or a 5 b) (if (== b -8) a b)) (w+ (sel (== b 63) 0 b) (sel (== a 31) a 255))) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 5 $1)
+fn n1(I I)->B:(== $1 -8)
+fn n2(I I)->I:(if (@n1 $0 $1) $0 $1)
+fn n3(I I)->I:(ssub (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 63)
+fn n5(I I)->I:(sel (@n4 $0 $1) 0 $1)
+fn n6(I I)->B:(== $0 31)
+fn n7(I I)->I:(sel (@n6 $0 $1) $0 255)
+fn n8(I I)->I:(w+ (@n5 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(sadd (@n3 $0 $1) (@n8 $0 $1))
+fn f(I I)->(* I I):(tup (@n9 $0 $1) $0)
+test check:(do (assert (== (@f -9 -2) (tup 251 -9))) (assert (== (@f -3 5) (tup 252 -3))) (assert (== (@f 0 0) (tup 255 0))) (assert (== (@f 1 1) (tup 256 1))))

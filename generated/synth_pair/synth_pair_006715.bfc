@@ -1,0 +1,14 @@
+!bf2 synth_pair_006715
+; Compute (tup a (sdiv_or (sdiv_or (band 31 a) b (w- 7 b)) (if (! (== b -8)) (ssub a -8) b) (>>> a 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band 31 $0)
+fn n1(I I)->I:(w- 7 $1)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $1 (@n1 $0 $1))
+fn n3(I I)->B:(== $1 -8)
+fn n4(I I)->B:(! (@n3 $0 $1))
+fn n5(I I)->I:(ssub $0 -8)
+fn n6(I I)->I:(if (@n4 $0 $1) (@n5 $0 $1) $1)
+fn n7(I I)->I:(>>> $0 11)
+fn n8(I I)->I:(sdiv_or (@n2 $0 $1) (@n6 $0 $1) (@n7 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 11))) (assert (== (@f -3 5) (tup -3 1))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 0))))

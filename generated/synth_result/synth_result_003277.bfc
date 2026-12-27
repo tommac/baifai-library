@@ -1,0 +1,13 @@
+!bf2 synth_result_003277
+; Compute (if (== 0 (bor (sel (== a 16) b 0) b)) (ok (ssub (>> (w* a b) 63) (>>> 961 a))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 16)
+fn n1(I I)->I:(sel (@n0 $0 $1) $1 0)
+fn n2(I I)->I:(bor (@n1 $0 $1) $1)
+fn n3(I I)->B:(== 0 (@n2 $0 $1))
+fn n4(I I)->I:(w* $0 $1)
+fn n5(I I)->I:(>> (@n4 $0 $1) 63)
+fn n6(I I)->I:(>>> 961 $0)
+fn n7(I I)->I:(ssub (@n5 $0 $1) (@n6 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n7 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> -961))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

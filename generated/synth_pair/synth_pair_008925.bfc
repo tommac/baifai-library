@@ -1,0 +1,13 @@
+!bf2 synth_pair_008925
+; Compute (tup (sdiv_or (smul b 2) (sdiv_or a b a) (band b 5)) (sdiv_or (if (== a 31) b 0) 126 (sadd b 63))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $1 2)
+fn n1(I I)->I:(sdiv_or $0 $1 $0)
+fn n2(I I)->I:(band $1 5)
+fn n3(I I)->I:(sdiv_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $0 31)
+fn n5(I I)->I:(if (@n4 $0 $1) $1 0)
+fn n6(I I)->I:(sadd $1 63)
+fn n7(I I)->I:(sdiv_or (@n5 $0 $1) 126 (@n6 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n7 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -1 0))) (assert (== (@f -3 5) (tup 5 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 2 0))))

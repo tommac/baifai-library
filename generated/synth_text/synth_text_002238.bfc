@@ -1,0 +1,13 @@
+!bf2 synth_text_002238
+; Compute (str_concat (str_concat (i64_to_str (str_len right)) (sel (== "baifai" right) left right)) (i64_to_str (str_len (if (== "b" right) left "é")))) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->S:(i64_to_str (str_len $1))
+fn n1(S S)->B:(== "baifai" $1)
+fn n2(S S)->S:(sel (@n1 $0 $1) $0 $1)
+fn n3(S S)->S:(str_concat (@n0 $0 $1) (@n2 $0 $1))
+fn n4(S S)->B:(== "b" $1)
+fn n5(S S)->S:(if (@n4 $0 $1) $0 "é")
+fn n6(S S)->S:(i64_to_str (str_len (@n5 $0 $1)))
+fn n7(S S)->S:(str_concat (@n3 $0 $1) (@n6 $0 $1))
+fn f(S S)->S:(@n7 $0 $1)
+test check:(do (assert (== (@f "" "") "02")) (assert (== (@f "a" "b") "1b1")) (assert (== (@f "baifai" "é") "2é2")) (assert (== (@f "0" "a") "1a2")))

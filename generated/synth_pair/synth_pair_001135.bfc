@@ -1,0 +1,10 @@
+!bf2 synth_pair_001135
+; Compute (tup (w- (ssub a (>> a 31)) (sdiv_or (sdiv_or b b a) 31 b)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 31)
+fn n1(I I)->I:(ssub $0 (@n0 $0 $1))
+fn n2(I I)->I:(sdiv_or $1 $1 $0)
+fn n3(I I)->I:(sdiv_or (@n2 $0 $1) 31 $1)
+fn n4(I I)->I:(w- (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->(* I I):(tup (@n4 $0 $1) $0)
+test check:(do (assert (== (@f -9 -2) (tup -8 -9))) (assert (== (@f -3 5) (tup -2 -3))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 1))))

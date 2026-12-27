@@ -1,0 +1,10 @@
+!bf2 synth_map_006872
+; Replace each element of a list by (smod_or (sdiv_or (band scale 3) scale (w+ scale 255)) (w+ element scale) element), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 3)
+fn n1(I I)->I:(w+ $1 255)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $1 (@n1 $0 $1))
+fn n3(I I)->I:(w+ $0 $1)
+fn n4(I I)->I:(smod_or (@n2 $0 $1) (@n3 $0 $1) $0)
+fn f([I] I)->[I]:(map $0 @n4 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 1))) (assert (== (@f (list I 1 2 3) 3) (list I 1 1 1))) (assert (== (@f (list I -3 0 7) 2) (list I 0 1 1))))

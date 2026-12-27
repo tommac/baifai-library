@@ -1,0 +1,17 @@
+!bf2 synth_option_008396
+; Compute (if (>= (bxor (sadd b -8) (smul a 31)) (w- (sdiv_or 5 a 11) b)) (some (bor (smul (sadd a b) (w+ a b)) (band (smul a a) a))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 -8)
+fn n1(I I)->I:(smul $0 31)
+fn n2(I I)->I:(bxor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sdiv_or 5 $0 11)
+fn n4(I I)->I:(w- (@n3 $0 $1) $1)
+fn n5(I I)->B:(>= (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(sadd $0 $1)
+fn n7(I I)->I:(w+ $0 $1)
+fn n8(I I)->I:(smul (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(smul $0 $0)
+fn n10(I I)->I:(band (@n9 $0 $1) $0)
+fn n11(I I)->I:(bor (@n8 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n5 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 121))) (assert (== (@f -3 5) (some O<I> 13))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

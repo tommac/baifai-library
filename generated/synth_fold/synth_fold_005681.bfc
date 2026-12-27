@@ -1,0 +1,8 @@
+!bf2 synth_fold_005681
+; Fold a list from the start value scale, where each element turns accumulator into (bxor (w- (sadd accumulator scale) 24) scale).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(sadd $0 $2)
+fn n1(I I I)->I:(w- (@n0 $0 $1 $2) 24)
+fn n2(I I I)->I:(bxor (@n1 $0 $1 $2) $2)
+fn f([I] I)->I:(fold $0 $1 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) -18)) (assert (== (@f (list I 1 2 3) 3) -59)) (assert (== (@f (list I -3 0 7) 2) -58)))

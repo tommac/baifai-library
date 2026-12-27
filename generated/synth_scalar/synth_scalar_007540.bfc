@@ -1,0 +1,15 @@
+!bf2 synth_scalar_007540
+; Compute (ssub (sel (>= a b) (sadd b a) (sadd 5 a)) (sel (& (== a 2) (== a -3)) -128 (ssub a b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(>= $0 $1)
+fn n1(I I)->I:(sadd $1 $0)
+fn n2(I I)->I:(sadd 5 $0)
+fn n3(I I)->I:(sel (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $0 2)
+fn n5(I I)->B:(== $0 -3)
+fn n6(I I)->B:(& (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(ssub $0 $1)
+fn n8(I I)->I:(sel (@n6 $0 $1) -128 (@n7 $0 $1))
+fn n9(I I)->I:(ssub (@n3 $0 $1) (@n8 $0 $1))
+fn f(I I)->I:(@n9 $0 $1)
+test check:(do (assert (== (@f -9 -2) 3)) (assert (== (@f -3 5) 10)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 2)))

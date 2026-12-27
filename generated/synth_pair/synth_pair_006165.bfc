@@ -1,0 +1,9 @@
+!bf2 synth_pair_006165
+; Compute (tup (bxor (smod_or a 5 63) (sel (== a 63) a 0)) 63) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 5 63)
+fn n1(I I)->B:(== $0 63)
+fn n2(I I)->I:(sel (@n1 $0 $1) $0 0)
+fn n3(I I)->I:(bxor (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) 63)
+test check:(do (assert (== (@f -9 -2) (tup -4 63))) (assert (== (@f -3 5) (tup -3 63))) (assert (== (@f 0 0) (tup 0 63))) (assert (== (@f 1 1) (tup 1 63))))

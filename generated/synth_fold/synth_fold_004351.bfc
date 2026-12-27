@@ -1,0 +1,11 @@
+!bf2 synth_fold_004351
+; Fold a list from the start value scale, where each element turns accumulator into (band (bor (smod_or 0 scale accumulator) (w* element element)) (clamp (sdiv_or -8 element scale) 7 11)).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(smod_or 0 $2 $0)
+fn n1(I I I)->I:(w* $1 $1)
+fn n2(I I I)->I:(bor (@n0 $0 $1 $2) (@n1 $0 $1 $2))
+fn n3(I I I)->I:(sdiv_or -8 $1 $2)
+fn n4(I I I)->I:(clamp (@n3 $0 $1 $2) 7 11)
+fn n5(I I I)->I:(band (@n2 $0 $1 $2) (@n4 $0 $1 $2))
+fn f([I] I)->I:(fold $0 $1 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) 1)) (assert (== (@f (list I 1 2 3) 3) 1)) (assert (== (@f (list I -3 0 7) 2) 1)))

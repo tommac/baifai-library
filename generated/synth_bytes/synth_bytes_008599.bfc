@@ -1,0 +1,8 @@
+!bf2 synth_bytes_008599
+; Compute (bytes_concat b"4869626169666169" (str_to_bytes (i64_to_str (bytes_len (bytes_concat b"ff" left))))) for the byte strings left and right.
+; SPDX-License-Identifier: MIT
+fn n0(Bytes Bytes)->Bytes:(bytes_concat b"ff" $0)
+fn n1(Bytes Bytes)->Bytes:(str_to_bytes (i64_to_str (bytes_len (@n0 $0 $1))))
+fn n2(Bytes Bytes)->Bytes:(bytes_concat b"4869626169666169" (@n1 $0 $1))
+fn f(Bytes Bytes)->Bytes:(@n2 $0 $1)
+test check:(do (assert (== (@f b"" b"") b"486962616966616931")) (assert (== (@f b"00" b"01") b"486962616966616932")) (assert (== (@f b"4869" b"ff") b"486962616966616933")) (assert (== (@f b"626169666169" b"00") b"486962616966616937")))

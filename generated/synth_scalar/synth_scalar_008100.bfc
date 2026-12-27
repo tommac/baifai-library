@@ -1,0 +1,12 @@
+!bf2 synth_scalar_008100
+; Compute (ssub (sel (! (== b 0)) (clamp a 0 31) 24) (>> a (smod_or a 16 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 0)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(clamp $0 0 31)
+fn n3(I I)->I:(sel (@n1 $0 $1) (@n2 $0 $1) 24)
+fn n4(I I)->I:(smod_or $0 16 $0)
+fn n5(I I)->I:(>> $0 (@n4 $0 $1))
+fn n6(I I)->I:(ssub (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 1)) (assert (== (@f -3 5) 1)) (assert (== (@f 0 0) 24)) (assert (== (@f 1 1) 1)))

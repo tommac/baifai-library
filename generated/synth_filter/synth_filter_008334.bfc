@@ -1,0 +1,10 @@
+!bf2 synth_filter_008334
+; Keep the elements of a list for which (>= (>> (if (== scale 7) 255 3) (sdiv_or -8 element -8)) 2) holds, where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 7)
+fn n1(I I)->I:(if (@n0 $0 $1) 255 3)
+fn n2(I I)->I:(sdiv_or -8 $0 -8)
+fn n3(I I)->I:(>> (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(>= (@n3 $0 $1) 2)
+fn f([I] I)->[I]:(filter $0 @n4 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list_new I))) (assert (== (@f (list I 1 2 3) 3) (list_new I))) (assert (== (@f (list I -3 0 7) 2) (list_new I))))

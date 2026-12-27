@@ -1,0 +1,8 @@
+!bf2 synth_scalar_008300
+; Compute (bxor -1 (sel (== b 11) a b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 11)
+fn n1(I I)->I:(sel (@n0 $0 $1) $0 $1)
+fn n2(I I)->I:(bxor -1 (@n1 $0 $1))
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) 1)) (assert (== (@f -3 5) -6)) (assert (== (@f 0 0) -1)) (assert (== (@f 1 1) -2)))

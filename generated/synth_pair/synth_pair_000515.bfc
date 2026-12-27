@@ -1,0 +1,14 @@
+!bf2 synth_pair_000515
+; Compute (tup (clamp (clamp (w+ b a) 3 11) -1 31) (sdiv_or b (if (<= a b) (sdiv_or b a 16) a) (>> (clamp a -1 16) b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $0)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 3 11)
+fn n2(I I)->I:(clamp (@n1 $0 $1) -1 31)
+fn n3(I I)->B:(<= $0 $1)
+fn n4(I I)->I:(sdiv_or $1 $0 16)
+fn n5(I I)->I:(if (@n3 $0 $1) (@n4 $0 $1) $0)
+fn n6(I I)->I:(clamp $0 -1 16)
+fn n7(I I)->I:(>> (@n6 $0 $1) $1)
+fn n8(I I)->I:(sdiv_or $1 (@n5 $0 $1) (@n7 $0 $1))
+fn f(I I)->(* I I):(tup (@n2 $0 $1) (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 3 -1))) (assert (== (@f -3 5) (tup 3 -5))) (assert (== (@f 0 0) (tup 3 0))) (assert (== (@f 1 1) (tup 3 1))))

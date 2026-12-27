@@ -1,0 +1,5 @@
+!bf2 synth_text_001578
+; Compute "0baifai" for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn f(S S)->S:"0baifai"
+test check:(do (assert (== (@f "" "") "0baifai")) (assert (== (@f "a" "b") "0baifai")) (assert (== (@f "baifai" "é") "0baifai")) (assert (== (@f "0" "a") "0baifai")))

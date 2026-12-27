@@ -1,0 +1,13 @@
+!bf2 synth_pair_006735
+; Compute (tup (sadd (ssub 19 b) (band a (w- b a))) (>> (w+ (clamp a 1 5) (w* 255 a)) -1)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub 19 $1)
+fn n1(I I)->I:(w- $1 $0)
+fn n2(I I)->I:(band $0 (@n1 $0 $1))
+fn n3(I I)->I:(sadd (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(clamp $0 1 5)
+fn n5(I I)->I:(w* 255 $0)
+fn n6(I I)->I:(w+ (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(>> (@n6 $0 $1) -1)
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n7 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 28 -1))) (assert (== (@f -3 5) (tup 22 -1))) (assert (== (@f 0 0) (tup 19 0))) (assert (== (@f 1 1) (tup 18 0))))

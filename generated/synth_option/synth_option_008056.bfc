@@ -1,0 +1,13 @@
+!bf2 synth_option_008056
+; Compute (if (!= (smul -1 (sel (== a 11) a 11)) (sadd (sel (== b 7) 7 a) (bxor 5 a))) (some -8) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 11)
+fn n1(I I)->I:(sel (@n0 $0 $1) $0 11)
+fn n2(I I)->I:(smul -1 (@n1 $0 $1))
+fn n3(I I)->B:(== $1 7)
+fn n4(I I)->I:(sel (@n3 $0 $1) 7 $0)
+fn n5(I I)->I:(bxor 5 $0)
+fn n6(I I)->I:(sadd (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(!= (@n2 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n7 $0 $1) (some -8) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -8))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> -8))) (assert (== (@f 1 1) (some O<I> -8))))

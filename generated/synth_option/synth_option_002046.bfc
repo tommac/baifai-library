@@ -1,0 +1,13 @@
+!bf2 synth_option_002046
+; Compute (if (!= (clamp (clamp a 1 2) 5 16) a) (some (bxor (w* (smod_or a 255 b) 16) (smul (sadd a b) -8))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 1 2)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 5 16)
+fn n2(I I)->B:(!= (@n1 $0 $1) $0)
+fn n3(I I)->I:(smod_or $0 255 $1)
+fn n4(I I)->I:(w* (@n3 $0 $1) 16)
+fn n5(I I)->I:(sadd $0 $1)
+fn n6(I I)->I:(smul (@n5 $0 $1) -8)
+fn n7(I I)->I:(bxor (@n4 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -216))) (assert (== (@f -3 5) (some O<I> 32))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> -32))))

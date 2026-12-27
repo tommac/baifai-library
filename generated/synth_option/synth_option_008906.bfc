@@ -1,0 +1,13 @@
+!bf2 synth_option_008906
+; Compute (if (!= (>>> (>>> 63 b) (clamp b -8 11)) 1) (some (clamp (sel (<= b a) 5 (sadd b a)) -8 16)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> 63 $1)
+fn n1(I I)->I:(clamp $1 -8 11)
+fn n2(I I)->I:(>>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(!= (@n2 $0 $1) 1)
+fn n4(I I)->B:(<= $1 $0)
+fn n5(I I)->I:(sadd $1 $0)
+fn n6(I I)->I:(sel (@n4 $0 $1) 5 (@n5 $0 $1))
+fn n7(I I)->I:(clamp (@n6 $0 $1) -8 16)
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -8))) (assert (== (@f -3 5) (some O<I> 2))) (assert (== (@f 0 0) (some O<I> 5))) (assert (== (@f 1 1) (some O<I> 5))))

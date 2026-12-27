@@ -1,0 +1,14 @@
+!bf2 synth_option_007166
+; Compute (if (<= (smul a (ssub -1 b)) 0) (some (>> (smul (w* b a) (band b a)) (sadd a (>>> a a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub -1 $1)
+fn n1(I I)->I:(smul $0 (@n0 $0 $1))
+fn n2(I I)->B:(<= (@n1 $0 $1) 0)
+fn n3(I I)->I:(w* $1 $0)
+fn n4(I I)->I:(band $1 $0)
+fn n5(I I)->I:(smul (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(>>> $0 $0)
+fn n7(I I)->I:(sadd $0 (@n6 $0 $1))
+fn n8(I I)->I:(>> (@n5 $0 $1) (@n7 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n8 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

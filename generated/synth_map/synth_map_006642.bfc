@@ -1,0 +1,8 @@
+!bf2 synth_map_006642
+; Replace each element of a list by (smul scale (bor (clamp element -8 16) 1)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 -8 16)
+fn n1(I I)->I:(bor (@n0 $0 $1) 1)
+fn n2(I I)->I:(smul $1 (@n1 $0 $1))
+fn f([I] I)->[I]:(map $0 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 2))) (assert (== (@f (list I 1 2 3) 3) (list I 3 9 9))) (assert (== (@f (list I -3 0 7) 2) (list I -6 2 14))))

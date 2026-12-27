@@ -1,0 +1,18 @@
+!bf2 synth_option_008206
+; Compute (if (| (<= a (w* b -8)) (== a (b2i (== b 2)))) (some (sadd (bxor (band a b) b) (smul (>> 255 a) (if (== a 255) 5 b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 -8)
+fn n1(I I)->B:(<= $0 (@n0 $0 $1))
+fn n2(I I)->B:(== $1 2)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->B:(== $0 (@n3 $0 $1))
+fn n5(I I)->B:(| (@n1 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(band $0 $1)
+fn n7(I I)->I:(bxor (@n6 $0 $1) $1)
+fn n8(I I)->I:(>> 255 $0)
+fn n9(I I)->B:(== $0 255)
+fn n10(I I)->I:(if (@n9 $0 $1) 5 $1)
+fn n11(I I)->I:(smul (@n8 $0 $1) (@n10 $0 $1))
+fn n12(I I)->I:(sadd (@n7 $0 $1) (@n11 $0 $1))
+fn f(I I)->O<I>:(if (@n5 $0 $1) (some (@n12 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 8))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

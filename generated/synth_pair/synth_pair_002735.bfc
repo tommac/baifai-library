@@ -1,0 +1,14 @@
+!bf2 synth_pair_002735
+; Compute (tup (sadd (sdiv_or (bxor 31 b) a (w* 11 a)) b) (w* (w* a (bor -3 b)) (bor b (w- 255 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor 31 $1)
+fn n1(I I)->I:(w* 11 $0)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $0 (@n1 $0 $1))
+fn n3(I I)->I:(sadd (@n2 $0 $1) $1)
+fn n4(I I)->I:(bor -3 $1)
+fn n5(I I)->I:(w* $0 (@n4 $0 $1))
+fn n6(I I)->I:(w- 255 $1)
+fn n7(I I)->I:(bor $1 (@n6 $0 $1))
+fn n8(I I)->I:(w* (@n5 $0 $1) (@n7 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 1 -9))) (assert (== (@f -3 5) (tup -3 2295))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 31 -765))))

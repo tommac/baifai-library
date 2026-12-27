@@ -1,0 +1,17 @@
+!bf2 synth_option_003956
+; Compute (if (| (!= (>> a b) 31) (== b 255)) (some (w- (band (if (== b 255) 31 b) (if (== a 0) b 0)) (sadd (sadd b b) (bxor a 31)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 $1)
+fn n1(I I)->B:(!= (@n0 $0 $1) 31)
+fn n2(I I)->B:(== $1 255)
+fn n3(I I)->B:(| (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(if (@n2 $0 $1) 31 $1)
+fn n5(I I)->B:(== $0 0)
+fn n6(I I)->I:(if (@n5 $0 $1) $1 0)
+fn n7(I I)->I:(band (@n4 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(sadd $1 $1)
+fn n9(I I)->I:(bxor $0 31)
+fn n10(I I)->I:(sadd (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(w- (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 28))) (assert (== (@f -3 5) (some O<I> 20))) (assert (== (@f 0 0) (some O<I> -31))) (assert (== (@f 1 1) (some O<I> -32))))

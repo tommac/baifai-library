@@ -1,0 +1,9 @@
+!bf2 synth_pair_006435
+; Compute (tup 0 (sadd (w+ a (smod_or b a b)) (clamp a -3 5))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 $0 $1)
+fn n1(I I)->I:(w+ $0 (@n0 $0 $1))
+fn n2(I I)->I:(clamp $0 -3 5)
+fn n3(I I)->I:(sadd (@n1 $0 $1) (@n2 $0 $1))
+fn f(I I)->(* I I):(tup 0 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 -14))) (assert (== (@f -3 5) (tup 0 -4))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 2))))

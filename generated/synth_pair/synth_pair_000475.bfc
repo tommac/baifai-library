@@ -1,0 +1,12 @@
+!bf2 synth_pair_000475
+; Compute (tup 0 (w+ (w* (b2i (== b 11)) (sadd 3 b)) (bor (clamp a -3 -1) 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 11)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(sadd 3 $1)
+fn n3(I I)->I:(w* (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(clamp $0 -3 -1)
+fn n5(I I)->I:(bor (@n4 $0 $1) 11)
+fn n6(I I)->I:(w+ (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup 0 (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 -1))) (assert (== (@f -3 5) (tup 0 -1))) (assert (== (@f 0 0) (tup 0 -1))) (assert (== (@f 1 1) (tup 0 -1))))

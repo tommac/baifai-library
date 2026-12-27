@@ -1,0 +1,7 @@
+!bf2 synth_scalar_002240
+; Compute (w- (band b a) 63) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 $0)
+fn n1(I I)->I:(w- (@n0 $0 $1) 63)
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) -73)) (assert (== (@f -3 5) -58)) (assert (== (@f 0 0) -63)) (assert (== (@f 1 1) -62)))

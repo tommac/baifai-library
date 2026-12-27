@@ -1,0 +1,12 @@
+!bf2 synth_option_004746
+; Compute (if (<= (clamp a -1 31) (smod_or (smul 5 b) a (>> 11 a))) (some (bor b (sadd b a))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 -1 31)
+fn n1(I I)->I:(smul 5 $1)
+fn n2(I I)->I:(>> 11 $0)
+fn n3(I I)->I:(smod_or (@n1 $0 $1) $0 (@n2 $0 $1))
+fn n4(I I)->B:(<= (@n0 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sadd $1 $0)
+fn n6(I I)->I:(bor $1 (@n5 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n6 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> 7))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

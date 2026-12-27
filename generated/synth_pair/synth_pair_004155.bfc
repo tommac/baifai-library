@@ -1,0 +1,16 @@
+!bf2 synth_pair_004155
+; Compute (tup (sdiv_or (band a (if (== a 0) a 1)) (bor 255 (>>> a b)) (w+ a (>> 31 b))) (b2i (>= (clamp a -1 31) b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 0)
+fn n1(I I)->I:(if (@n0 $0 $1) $0 1)
+fn n2(I I)->I:(band $0 (@n1 $0 $1))
+fn n3(I I)->I:(>>> $0 $1)
+fn n4(I I)->I:(bor 255 (@n3 $0 $1))
+fn n5(I I)->I:(>> 31 $1)
+fn n6(I I)->I:(w+ $0 (@n5 $0 $1))
+fn n7(I I)->I:(sdiv_or (@n2 $0 $1) (@n4 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(clamp $0 -1 31)
+fn n9(I I)->B:(>= (@n8 $0 $1) $1)
+fn n10(I I)->I:(b2i (@n9 $0 $1))
+fn f(I I)->(* I I):(tup (@n7 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 1))) (assert (== (@f -3 5) (tup 0 0))) (assert (== (@f 0 0) (tup 0 1))) (assert (== (@f 1 1) (tup 0 1))))

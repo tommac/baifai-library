@@ -1,0 +1,11 @@
+!bf2 synth_result_002947
+; Compute (if (== a 1) (ok (bxor (smul (sel (== b 63) 11 b) (>>> 1 b)) a)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 1)
+fn n1(I I)->B:(== $1 63)
+fn n2(I I)->I:(sel (@n1 $0 $1) 11 $1)
+fn n3(I I)->I:(>>> 1 $1)
+fn n4(I I)->I:(smul (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(bxor (@n4 $0 $1) $0)
+fn f(I I)->R<S,I>:(if (@n0 $0 $1) (ok (@n5 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 1))))

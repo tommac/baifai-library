@@ -1,0 +1,12 @@
+!bf2 synth_result_001187
+; Compute (if (== a 11) (ok (band (sadd b 3) (sdiv_or (w* b a) (clamp a 3 16) (b2i (== a 11))))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 11)
+fn n1(I I)->I:(sadd $1 3)
+fn n2(I I)->I:(w* $1 $0)
+fn n3(I I)->I:(clamp $0 3 16)
+fn n4(I I)->I:(b2i (@n0 $0 $1))
+fn n5(I I)->I:(sdiv_or (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(band (@n1 $0 $1) (@n5 $0 $1))
+fn f(I I)->R<S,I>:(if (@n0 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

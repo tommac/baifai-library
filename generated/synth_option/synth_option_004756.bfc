@@ -1,0 +1,17 @@
+!bf2 synth_option_004756
+; Compute (if (!= (ssub a (>> a 16)) (smul (w* b 5) 1785)) (some (sadd (ssub (ssub b a) (smod_or a a 3)) (bxor (w* b 63) (sdiv_or 16 255 b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 16)
+fn n1(I I)->I:(ssub $0 (@n0 $0 $1))
+fn n2(I I)->I:(w* $1 5)
+fn n3(I I)->I:(smul (@n2 $0 $1) 1785)
+fn n4(I I)->B:(!= (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(ssub $1 $0)
+fn n6(I I)->I:(smod_or $0 $0 3)
+fn n7(I I)->I:(ssub (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(w* $1 63)
+fn n9(I I)->I:(sdiv_or 16 255 $1)
+fn n10(I I)->I:(bxor (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(sadd (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -119))) (assert (== (@f -3 5) (some O<I> 323))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 63))))

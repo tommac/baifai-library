@@ -1,0 +1,12 @@
+!bf2 synth_option_006906
+; Compute (if (< (b2i (! (== b 1))) (sadd b 2)) (some (sadd (bor b 7) a)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 1)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(sadd $1 2)
+fn n4(I I)->B:(< (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(bor $1 7)
+fn n6(I I)->I:(sadd (@n5 $0 $1) $0)
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n6 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 4))) (assert (== (@f 0 0) (some O<I> 7))) (assert (== (@f 1 1) (some O<I> 8))))

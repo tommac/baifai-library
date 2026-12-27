@@ -1,0 +1,9 @@
+!bf2 synth_scalar_002790
+; Compute (>>> a (w+ (clamp a 1 11) (sadd b a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 1 11)
+fn n1(I I)->I:(sadd $1 $0)
+fn n2(I I)->I:(w+ (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(>>> $0 (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 1023)) (assert (== (@f -3 5) 2305843009213693951)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

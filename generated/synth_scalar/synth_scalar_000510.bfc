@@ -1,0 +1,13 @@
+!bf2 synth_scalar_000510
+; Compute (w* (smod_or (smul 255 a) (sdiv_or -3 2 a) 2) (sel (<= a 0) (sel (== b -8) a b) 255)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul 255 $0)
+fn n1(I I)->I:(sdiv_or -3 2 $0)
+fn n2(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) 2)
+fn n3(I I)->B:(<= $0 0)
+fn n4(I I)->B:(== $1 -8)
+fn n5(I I)->I:(sel (@n4 $0 $1) $0 $1)
+fn n6(I I)->I:(sel (@n3 $0 $1) (@n5 $0 $1) 255)
+fn n7(I I)->I:(w* (@n2 $0 $1) (@n6 $0 $1))
+fn f(I I)->I:(@n7 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 0)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

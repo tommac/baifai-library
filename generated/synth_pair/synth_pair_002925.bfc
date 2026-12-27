@@ -1,0 +1,17 @@
+!bf2 synth_pair_002925
+; Compute (tup (>> (>> 31 (band 63 b)) (bor a b)) (sel (== b 11) (sel (== 3 a) a (w* a b)) (w- (>>> a 5) (w* b b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band 63 $1)
+fn n1(I I)->I:(>> 31 (@n0 $0 $1))
+fn n2(I I)->I:(bor $0 $1)
+fn n3(I I)->I:(>> (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 11)
+fn n5(I I)->B:(== 3 $0)
+fn n6(I I)->I:(w* $0 $1)
+fn n7(I I)->I:(sel (@n5 $0 $1) $0 (@n6 $0 $1))
+fn n8(I I)->I:(>>> $0 5)
+fn n9(I I)->I:(w* $1 $1)
+fn n10(I I)->I:(w- (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(sel (@n4 $0 $1) (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n11 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 576460752303423483))) (assert (== (@f -3 5) (tup 0 576460752303423462))) (assert (== (@f 0 0) (tup 31 0))) (assert (== (@f 1 1) (tup 7 -1))))

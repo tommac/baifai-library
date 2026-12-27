@@ -1,0 +1,12 @@
+!bf2 synth_scalar_000040
+; Compute (sadd (>>> (b2i (== a 255)) (w+ b a)) (band (band 11 b) 1)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 255)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(w+ $1 $0)
+fn n3(I I)->I:(>>> (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(band 11 $1)
+fn n5(I I)->I:(band (@n4 $0 $1) 1)
+fn n6(I I)->I:(sadd (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 1)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

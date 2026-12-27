@@ -1,0 +1,19 @@
+!bf2 synth_option_001596
+; Compute (if (<= (smod_or (smod_or 255 3 b) (>>> -8 b) (w+ a a)) (clamp (sadd a 63) -8 1)) (some (bor (sadd (clamp a 2 11) (sadd a b)) (sdiv_or (bxor a b) b (smod_or a a a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or 255 3 $1)
+fn n1(I I)->I:(>>> -8 $1)
+fn n2(I I)->I:(w+ $0 $0)
+fn n3(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(sadd $0 63)
+fn n5(I I)->I:(clamp (@n4 $0 $1) -8 1)
+fn n6(I I)->B:(<= (@n3 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(clamp $0 2 11)
+fn n8(I I)->I:(sadd $0 $1)
+fn n9(I I)->I:(sadd (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(bxor $0 $1)
+fn n11(I I)->I:(smod_or $0 $0 $0)
+fn n12(I I)->I:(sdiv_or (@n10 $0 $1) $1 (@n11 $0 $1))
+fn n13(I I)->I:(bor (@n9 $0 $1) (@n12 $0 $1))
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n13 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> -1))) (assert (== (@f 0 0) (some O<I> 2))) (assert (== (@f 1 1) (some O<I> 4))))

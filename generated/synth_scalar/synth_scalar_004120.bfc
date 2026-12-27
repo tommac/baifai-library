@@ -1,0 +1,11 @@
+!bf2 synth_scalar_004120
+; Compute (ssub (w- (w- a b) (smod_or a a b)) (w+ 11 (sdiv_or a -1 b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $0 $1)
+fn n1(I I)->I:(smod_or $0 $0 $1)
+fn n2(I I)->I:(w- (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sdiv_or $0 -1 $1)
+fn n4(I I)->I:(w+ 11 (@n3 $0 $1))
+fn n5(I I)->I:(ssub (@n2 $0 $1) (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) -27)) (assert (== (@f -3 5) -22)) (assert (== (@f 0 0) -11)) (assert (== (@f 1 1) -10)))

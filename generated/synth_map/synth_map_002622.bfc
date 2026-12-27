@@ -1,0 +1,12 @@
+!bf2 synth_map_002622
+; Replace each element of a list by (w+ (if (== scale 255) (>> 2 element) 7) (ssub (>>> scale 1) (w+ 16 scale))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 255)
+fn n1(I I)->I:(>> 2 $0)
+fn n2(I I)->I:(if (@n0 $0 $1) (@n1 $0 $1) 7)
+fn n3(I I)->I:(>>> $1 1)
+fn n4(I I)->I:(w+ 16 $1)
+fn n5(I I)->I:(ssub (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(w+ (@n2 $0 $1) (@n5 $0 $1))
+fn f([I] I)->[I]:(map $0 @n6 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -10))) (assert (== (@f (list I 1 2 3) 3) (list I -11 -11 -11))) (assert (== (@f (list I -3 0 7) 2) (list I -10 -10 -10))))

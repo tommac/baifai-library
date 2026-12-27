@@ -1,0 +1,18 @@
+!bf2 synth_option_006246
+; Compute (if (!= (bor (smul a a) b) (sel (== a 3) (w* a b) (sdiv_or -3 a a))) (some (sadd (sel (< b 1) a (sadd a a)) (w* 192 (band b 1)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $0 $0)
+fn n1(I I)->I:(bor (@n0 $0 $1) $1)
+fn n2(I I)->B:(== $0 3)
+fn n3(I I)->I:(w* $0 $1)
+fn n4(I I)->I:(sdiv_or -3 $0 $0)
+fn n5(I I)->I:(sel (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(!= (@n1 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(< $1 1)
+fn n8(I I)->I:(sadd $0 $0)
+fn n9(I I)->I:(sel (@n7 $0 $1) $0 (@n8 $0 $1))
+fn n10(I I)->I:(band $1 1)
+fn n11(I I)->I:(w* 192 (@n10 $0 $1))
+fn n12(I I)->I:(sadd (@n9 $0 $1) (@n11 $0 $1))
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n12 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -9))) (assert (== (@f -3 5) (some O<I> 186))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 194))))

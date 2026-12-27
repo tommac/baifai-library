@@ -1,0 +1,12 @@
+!bf2 synth_scalar_005850
+; Compute (sadd (>>> (ssub a b) (smod_or a 2 a)) (w+ (>>> b 16) (w+ 31 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(smod_or $0 2 $0)
+fn n2(I I)->I:(>>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(>>> $1 16)
+fn n4(I I)->I:(w+ 31 $0)
+fn n5(I I)->I:(w+ (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(sadd (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 281474976710678)) (assert (== (@f -3 5) 29)) (assert (== (@f 0 0) 31)) (assert (== (@f 1 1) 32)))

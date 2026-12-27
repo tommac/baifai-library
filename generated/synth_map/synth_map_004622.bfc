@@ -1,0 +1,6 @@
+!bf2 synth_map_004622
+; Replace each element of a list by (clamp element 2 5), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 2 5)
+fn f([I] I)->[I]:(map $0 @n0 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 2))) (assert (== (@f (list I 1 2 3) 3) (list I 2 2 3))) (assert (== (@f (list I -3 0 7) 2) (list I 2 2 5))))

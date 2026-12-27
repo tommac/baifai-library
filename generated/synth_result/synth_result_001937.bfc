@@ -1,0 +1,16 @@
+!bf2 synth_result_001937
+; Compute (if (!= (sadd (>> a a) (ssub b a)) 0) (ok (sel (> (sadd a a) (>>> b 63)) (w+ b b) (w- b (w+ 63 a)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 $0)
+fn n1(I I)->I:(ssub $1 $0)
+fn n2(I I)->I:(sadd (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(!= (@n2 $0 $1) 0)
+fn n4(I I)->I:(sadd $0 $0)
+fn n5(I I)->I:(>>> $1 63)
+fn n6(I I)->B:(> (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(w+ $1 $1)
+fn n8(I I)->I:(w+ 63 $0)
+fn n9(I I)->I:(w- $1 (@n8 $0 $1))
+fn n10(I I)->I:(sel (@n6 $0 $1) (@n7 $0 $1) (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -56))) (assert (== (@f -3 5) (ok R<S,I> -55))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

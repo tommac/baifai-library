@@ -1,0 +1,19 @@
+!bf2 synth_result_002157
+; Compute (if (< (smul b b) (>>> 2 (sel (== b 0) 1 63))) (ok (bor (if (== b a) (smod_or 255 a 11) (sdiv_or b b a)) (w- (if (== a 63) b a) (>>> a 31)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $1 $1)
+fn n1(I I)->B:(== $1 0)
+fn n2(I I)->I:(sel (@n1 $0 $1) 1 63)
+fn n3(I I)->I:(>>> 2 (@n2 $0 $1))
+fn n4(I I)->B:(< (@n0 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $1 $0)
+fn n6(I I)->I:(smod_or 255 $0 11)
+fn n7(I I)->I:(sdiv_or $1 $1 $0)
+fn n8(I I)->I:(if (@n5 $0 $1) (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->B:(== $0 63)
+fn n10(I I)->I:(if (@n9 $0 $1) $1 $0)
+fn n11(I I)->I:(>>> $0 31)
+fn n12(I I)->I:(w- (@n10 $0 $1) (@n11 $0 $1))
+fn n13(I I)->I:(bor (@n8 $0 $1) (@n12 $0 $1))
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok (@n13 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 11))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

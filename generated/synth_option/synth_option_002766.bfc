@@ -1,0 +1,9 @@
+!bf2 synth_option_002766
+; Compute (if (< (bor b -3) (w- a (smul a a))) (some 32) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $1 -3)
+fn n1(I I)->I:(smul $0 $0)
+fn n2(I I)->I:(w- $0 (@n1 $0 $1))
+fn n3(I I)->B:(< (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some 32) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 32))) (assert (== (@f 1 1) (some O<I> 32))))

@@ -1,0 +1,9 @@
+!bf2 synth_scalar_005890
+; Compute (sadd (bxor a (sel (== b 0) 31 2)) b) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 0)
+fn n1(I I)->I:(sel (@n0 $0 $1) 31 2)
+fn n2(I I)->I:(bxor $0 (@n1 $0 $1))
+fn n3(I I)->I:(sadd (@n2 $0 $1) $1)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -13)) (assert (== (@f -3 5) 4)) (assert (== (@f 0 0) 31)) (assert (== (@f 1 1) 4)))

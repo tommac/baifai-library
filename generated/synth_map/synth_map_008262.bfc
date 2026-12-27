@@ -1,0 +1,13 @@
+!bf2 synth_map_008262
+; Replace each element of a list by (sadd (sdiv_or (if (== element -1) 7 31) (ssub element scale) element) (sadd (w+ element element) (>>> element scale))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -1)
+fn n1(I I)->I:(if (@n0 $0 $1) 7 31)
+fn n2(I I)->I:(ssub $0 $1)
+fn n3(I I)->I:(sdiv_or (@n1 $0 $1) (@n2 $0 $1) $0)
+fn n4(I I)->I:(w+ $0 $0)
+fn n5(I I)->I:(>>> $0 $1)
+fn n6(I I)->I:(sadd (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(sadd (@n3 $0 $1) (@n6 $0 $1))
+fn f([I] I)->[I]:(map $0 @n7 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -29))) (assert (== (@f (list I 1 2 3) 3) (list I -13 -27 9))) (assert (== (@f (list I -3 0 7) 2) (list I 4611686018427387891 -15 21))))

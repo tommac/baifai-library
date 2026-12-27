@@ -1,0 +1,10 @@
+!bf2 synth_text_001538
+; Compute (str_concat right (if (!= "-" left) "6" (if (== "" left) left "é"))) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(!= "-" $0)
+fn n1(S S)->B:(== "" $0)
+fn n2(S S)->S:(if (@n1 $0 $1) $0 "é")
+fn n3(S S)->S:(if (@n0 $0 $1) "6" (@n2 $0 $1))
+fn n4(S S)->S:(str_concat $1 (@n3 $0 $1))
+fn f(S S)->S:(@n4 $0 $1)
+test check:(do (assert (== (@f "" "") "6")) (assert (== (@f "a" "b") "b6")) (assert (== (@f "baifai" "é") "é6")) (assert (== (@f "0" "a") "a6")))

@@ -1,0 +1,6 @@
+!bf2 synth_scalar_005410
+; Compute (w* b a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $0)
+fn f(I I)->I:(@n0 $0 $1)
+test check:(do (assert (== (@f -9 -2) 18)) (assert (== (@f -3 5) -15)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

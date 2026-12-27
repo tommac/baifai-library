@@ -33,7 +33,7 @@ You need Git, Make, Rust with Cargo and Python 3.9 or later on macOS or Linux.
 3. Open a pull request that changes only program files. Continuous integration runs the checker from the main branch on every file you add or change. A maintainer reviews it and merges it, or says what to change.
 4. After a merge the maintainers regenerate `verified.json`. The program then appears on [baifai.dev/library](https://baifai.dev/library/) with the next site release.
 
-Do not edit `verified.json`, `catalog.json`, `toolchain.json` or `tools/` in a program pull request.
+Do not edit `verified.json`, `catalog.json`, `toolchain.json`, `tools/` or `generated/` in a program pull request. New programs go in a category folder, not in `generated/`.
 
 ## Better tests
 

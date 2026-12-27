@@ -1,0 +1,8 @@
+!bf2 synth_scalar_004760
+; Compute (w* (sadd (ssub b 7) a) -3) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 7)
+fn n1(I I)->I:(sadd (@n0 $0 $1) $0)
+fn n2(I I)->I:(w* (@n1 $0 $1) -3)
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) 54)) (assert (== (@f -3 5) 15)) (assert (== (@f 0 0) 21)) (assert (== (@f 1 1) 15)))

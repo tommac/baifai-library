@@ -1,0 +1,17 @@
+!bf2 synth_option_003916
+; Compute (if (== a (sdiv_or b a (w* -1 b))) (some (sadd (b2i (== a 11)) (if (& (== a 255) (== a 2)) (band b a) (sdiv_or 2 a 7)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* -1 $1)
+fn n1(I I)->I:(sdiv_or $1 $0 (@n0 $0 $1))
+fn n2(I I)->B:(== $0 (@n1 $0 $1))
+fn n3(I I)->B:(== $0 11)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->B:(== $0 255)
+fn n6(I I)->B:(== $0 2)
+fn n7(I I)->B:(& (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(band $1 $0)
+fn n9(I I)->I:(sdiv_or 2 $0 7)
+fn n10(I I)->I:(if (@n7 $0 $1) (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(sadd (@n4 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 7))) (assert (== (@f 1 1) (some O<I> 2))))

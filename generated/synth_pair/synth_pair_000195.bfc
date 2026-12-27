@@ -1,0 +1,10 @@
+!bf2 synth_pair_000195
+; Compute (tup b (sdiv_or (sel (<= b a) a (if (== b -1) 0 -8)) b b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(<= $1 $0)
+fn n1(I I)->B:(== $1 -1)
+fn n2(I I)->I:(if (@n1 $0 $1) 0 -8)
+fn n3(I I)->I:(sel (@n0 $0 $1) $0 (@n2 $0 $1))
+fn n4(I I)->I:(sdiv_or (@n3 $0 $1) $1 $1)
+fn f(I I)->(* I I):(tup $1 (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 4))) (assert (== (@f -3 5) (tup 5 -1))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 1))))

@@ -1,0 +1,12 @@
+!bf2 synth_option_005706
+; Compute (if (!= (sadd b (>>> a b)) (w- b (sadd b a))) (some (clamp (w- 0 a) 0 31)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 $1)
+fn n1(I I)->I:(sadd $1 (@n0 $0 $1))
+fn n2(I I)->I:(sadd $1 $0)
+fn n3(I I)->I:(w- $1 (@n2 $0 $1))
+fn n4(I I)->B:(!= (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(w- 0 $0)
+fn n6(I I)->I:(clamp (@n5 $0 $1) 0 31)
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n6 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 9))) (assert (== (@f -3 5) (some O<I> 3))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 0))))

@@ -1,0 +1,15 @@
+!bf2 synth_result_001367
+; Compute (if (| (>= (bor b a) (smul 7 a)) (> (bxor -8 b) (band 7 b))) (ok (sel (> b (>> b b)) a 239)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $1 $0)
+fn n1(I I)->I:(smul 7 $0)
+fn n2(I I)->B:(>= (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(bxor -8 $1)
+fn n4(I I)->I:(band 7 $1)
+fn n5(I I)->B:(> (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(| (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(>> $1 $1)
+fn n8(I I)->B:(> $1 (@n7 $0 $1))
+fn n9(I I)->I:(sel (@n8 $0 $1) $0 239)
+fn f(I I)->R<S,I>:(if (@n6 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 239))) (assert (== (@f -3 5) (ok R<S,I> -3))) (assert (== (@f 0 0) (ok R<S,I> 239))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

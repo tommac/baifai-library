@@ -1,0 +1,15 @@
+!bf2 synth_pair_001435
+; Compute (tup 1 (smul (sel (!= 31 a) (sel (== a -1) b 1) (w* b b)) (w* (clamp b 1 16) (if (== b -3) 11 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(!= 31 $0)
+fn n1(I I)->B:(== $0 -1)
+fn n2(I I)->I:(sel (@n1 $0 $1) $1 1)
+fn n3(I I)->I:(w* $1 $1)
+fn n4(I I)->I:(sel (@n0 $0 $1) (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(clamp $1 1 16)
+fn n6(I I)->B:(== $1 -3)
+fn n7(I I)->I:(if (@n6 $0 $1) 11 $1)
+fn n8(I I)->I:(w* (@n5 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(smul (@n4 $0 $1) (@n8 $0 $1))
+fn f(I I)->(* I I):(tup 1 (@n9 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 1 -2))) (assert (== (@f -3 5) (tup 1 25))) (assert (== (@f 0 0) (tup 1 0))) (assert (== (@f 1 1) (tup 1 1))))

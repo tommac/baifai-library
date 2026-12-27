@@ -1,0 +1,7 @@
+!bf2 synth_option_006576
+; Compute (if (== b 2) (some (w- 63 a)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 2)
+fn n1(I I)->I:(w- 63 $0)
+fn f(I I)->O<I>:(if (@n0 $0 $1) (some (@n1 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

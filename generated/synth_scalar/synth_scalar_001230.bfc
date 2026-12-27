@@ -1,0 +1,15 @@
+!bf2 synth_scalar_001230
+; Compute (sel (> (sadd -3 b) (if (== a -8) 0 a)) (sel (< 2 a) (if (== b 11) a -8) (ssub 7 b)) b) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd -3 $1)
+fn n1(I I)->B:(== $0 -8)
+fn n2(I I)->I:(if (@n1 $0 $1) 0 $0)
+fn n3(I I)->B:(> (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(< 2 $0)
+fn n5(I I)->B:(== $1 11)
+fn n6(I I)->I:(if (@n5 $0 $1) $0 -8)
+fn n7(I I)->I:(ssub 7 $1)
+fn n8(I I)->I:(sel (@n4 $0 $1) (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(sel (@n3 $0 $1) (@n8 $0 $1) $1)
+fn f(I I)->I:(@n9 $0 $1)
+test check:(do (assert (== (@f -9 -2) 9)) (assert (== (@f -3 5) 2)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

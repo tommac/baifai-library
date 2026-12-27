@@ -1,0 +1,8 @@
+!bf2 synth_scalar_005680
+; Compute (bor (sadd (w+ b a) 31) -8) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $0)
+fn n1(I I)->I:(sadd (@n0 $0 $1) 31)
+fn n2(I I)->I:(bor (@n1 $0 $1) -8)
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) -4)) (assert (== (@f -3 5) -7)) (assert (== (@f 0 0) -1)) (assert (== (@f 1 1) -7)))

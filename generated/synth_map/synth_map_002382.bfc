@@ -1,0 +1,13 @@
+!bf2 synth_map_002382
+; Replace each element of a list by (bor (if (| (== scale 5) (== element 255)) -12 element) (if (!= scale element) (sadd scale element) element)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 5)
+fn n1(I I)->B:(== $0 255)
+fn n2(I I)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(if (@n2 $0 $1) -12 $0)
+fn n4(I I)->B:(!= $1 $0)
+fn n5(I I)->I:(sadd $1 $0)
+fn n6(I I)->I:(if (@n4 $0 $1) (@n5 $0 $1) $0)
+fn n7(I I)->I:(bor (@n3 $0 $1) (@n6 $0 $1))
+fn f([I] I)->[I]:(map $0 @n7 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 3))) (assert (== (@f (list I 1 2 3) 3) (list I 5 7 3))) (assert (== (@f (list I -3 0 7) 2) (list I -1 2 15))))

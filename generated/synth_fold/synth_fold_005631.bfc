@@ -1,0 +1,14 @@
+!bf2 synth_fold_005631
+; Fold a list from the start value scale, where each element turns accumulator into (w- (sel (! (== scale 2)) (w+ element 1) (ssub accumulator 63)) (band (ssub element -1) (w- element accumulator))).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->B:(== $2 2)
+fn n1(I I I)->B:(! (@n0 $0 $1 $2))
+fn n2(I I I)->I:(w+ $1 1)
+fn n3(I I I)->I:(ssub $0 63)
+fn n4(I I I)->I:(sel (@n1 $0 $1 $2) (@n2 $0 $1 $2) (@n3 $0 $1 $2))
+fn n5(I I I)->I:(ssub $1 -1)
+fn n6(I I I)->I:(w- $1 $0)
+fn n7(I I I)->I:(band (@n5 $0 $1 $2) (@n6 $0 $1 $2))
+fn n8(I I I)->I:(w- (@n4 $0 $1 $2) (@n7 $0 $1 $2))
+fn f([I] I)->I:(fold $0 $1 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) -63)) (assert (== (@f (list I 1 2 3) 3) 4)) (assert (== (@f (list I -3 0 7) 2) -190)))

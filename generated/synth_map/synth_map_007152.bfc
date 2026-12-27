@@ -1,0 +1,14 @@
+!bf2 synth_map_007152
+; Replace each element of a list by (smul (bor (if (== scale 1) element scale) (band 31 element)) (bor (b2i (== scale 5)) (smul -1 element))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 1)
+fn n1(I I)->I:(if (@n0 $0 $1) $0 $1)
+fn n2(I I)->I:(band 31 $0)
+fn n3(I I)->I:(bor (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 5)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(smul -1 $0)
+fn n7(I I)->I:(bor (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(smul (@n3 $0 $1) (@n7 $0 $1))
+fn f([I] I)->[I]:(map $0 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -3))) (assert (== (@f (list I 1 2 3) 3) (list I -3 -6 -9))) (assert (== (@f (list I -3 0 7) 2) (list I 93 0 -49))))

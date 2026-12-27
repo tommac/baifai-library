@@ -1,0 +1,11 @@
+!bf2 synth_scalar_006130
+; Compute (if (!= (sdiv_or b a b) -1) 1 (sadd (w- b 63) (band b a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or $1 $0 $1)
+fn n1(I I)->B:(!= (@n0 $0 $1) -1)
+fn n2(I I)->I:(w- $1 63)
+fn n3(I I)->I:(band $1 $0)
+fn n4(I I)->I:(sadd (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(if (@n1 $0 $1) 1 (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) 1)) (assert (== (@f -3 5) -53)) (assert (== (@f 0 0) 1)) (assert (== (@f 1 1) 1)))

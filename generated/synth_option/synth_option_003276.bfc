@@ -1,0 +1,13 @@
+!bf2 synth_option_003276
+; Compute (if (!= (w* (smod_or b a 2) (sdiv_or b 63 b)) (clamp b 5 31)) (some (smod_or b (ssub 0 (sadd b a)) a)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 $0 2)
+fn n1(I I)->I:(sdiv_or $1 63 $1)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(clamp $1 5 31)
+fn n4(I I)->B:(!= (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sadd $1 $0)
+fn n6(I I)->I:(ssub 0 (@n5 $0 $1))
+fn n7(I I)->I:(smod_or $1 (@n6 $0 $1) $0)
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -2))) (assert (== (@f -3 5) (some O<I> 1))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

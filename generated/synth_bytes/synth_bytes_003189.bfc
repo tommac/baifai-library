@@ -1,0 +1,13 @@
+!bf2 synth_bytes_003189
+; Compute (sel (== (if (== b"00" right) right left) (if (== b"4869" left) b"01" b"ff")) (sel (== b"" right) left b"36") left) for the byte strings left and right.
+; SPDX-License-Identifier: MIT
+fn n0(Bytes Bytes)->B:(== b"00" $1)
+fn n1(Bytes Bytes)->Bytes:(if (@n0 $0 $1) $1 $0)
+fn n2(Bytes Bytes)->B:(== b"4869" $0)
+fn n3(Bytes Bytes)->Bytes:(if (@n2 $0 $1) b"01" b"ff")
+fn n4(Bytes Bytes)->B:(== (@n1 $0 $1) (@n3 $0 $1))
+fn n5(Bytes Bytes)->B:(== b"" $1)
+fn n6(Bytes Bytes)->Bytes:(sel (@n5 $0 $1) $0 b"36")
+fn n7(Bytes Bytes)->Bytes:(sel (@n4 $0 $1) (@n6 $0 $1) $0)
+fn f(Bytes Bytes)->Bytes:(@n7 $0 $1)
+test check:(do (assert (== (@f b"" b"") b"")) (assert (== (@f b"00" b"01") b"00")) (assert (== (@f b"4869" b"ff") b"4869")) (assert (== (@f b"626169666169" b"00") b"626169666169")))

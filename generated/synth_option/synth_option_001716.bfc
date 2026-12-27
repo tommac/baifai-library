@@ -1,0 +1,16 @@
+!bf2 synth_option_001716
+; Compute (if (> (smod_or (w+ b -1) 31 (sadd b b)) a) (some (>> (sadd (smod_or 7 a b) (if (== a 1) 31 b)) (b2i (> b 5)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 -1)
+fn n1(I I)->I:(sadd $1 $1)
+fn n2(I I)->I:(smod_or (@n0 $0 $1) 31 (@n1 $0 $1))
+fn n3(I I)->B:(> (@n2 $0 $1) $0)
+fn n4(I I)->I:(smod_or 7 $0 $1)
+fn n5(I I)->B:(== $0 1)
+fn n6(I I)->I:(if (@n5 $0 $1) 31 $1)
+fn n7(I I)->I:(sadd (@n4 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(> $1 5)
+fn n9(I I)->I:(b2i (@n8 $0 $1))
+fn n10(I I)->I:(>> (@n7 $0 $1) (@n9 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n10 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 5))) (assert (== (@f -3 5) (some O<I> 6))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

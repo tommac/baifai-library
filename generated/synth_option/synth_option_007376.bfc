@@ -1,0 +1,9 @@
+!bf2 synth_option_007376
+; Compute (if (<= 0 (>>> (smod_or 255 b a) (sadd a 3))) (some 7) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or 255 $1 $0)
+fn n1(I I)->I:(sadd $0 3)
+fn n2(I I)->I:(>>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(<= 0 (@n2 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some 7) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 7))) (assert (== (@f -3 5) (some O<I> 7))) (assert (== (@f 0 0) (some O<I> 7))) (assert (== (@f 1 1) (some O<I> 7))))

@@ -1,0 +1,19 @@
+!bf2 synth_option_001206
+; Compute (if (| (<= (b2i (== b 1)) (sel (== b 0) a b)) (| (! (== b 255)) (>= b 11))) (some (band a (sadd (w- a 1) (w* a b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 1)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(== $1 0)
+fn n3(I I)->I:(sel (@n2 $0 $1) $0 $1)
+fn n4(I I)->B:(<= (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $1 255)
+fn n6(I I)->B:(! (@n5 $0 $1))
+fn n7(I I)->B:(>= $1 11)
+fn n8(I I)->B:(| (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->B:(| (@n4 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(w- $0 1)
+fn n11(I I)->I:(w* $0 $1)
+fn n12(I I)->I:(sadd (@n10 $0 $1) (@n11 $0 $1))
+fn n13(I I)->I:(band $0 (@n12 $0 $1))
+fn f(I I)->O<I>:(if (@n9 $0 $1) (some (@n13 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 0))) (assert (== (@f -3 5) (some O<I> -19))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

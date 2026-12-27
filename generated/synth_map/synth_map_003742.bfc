@@ -1,0 +1,14 @@
+!bf2 synth_map_003742
+; Replace each element of a list by (sdiv_or (ssub (bxor element 5) (w- scale element)) (clamp (b2i (== scale -1)) -8 3) (clamp (w* element element) -1 3)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $0 5)
+fn n1(I I)->I:(w- $1 $0)
+fn n2(I I)->I:(ssub (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $1 -1)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(clamp (@n4 $0 $1) -8 3)
+fn n6(I I)->I:(w* $0 $0)
+fn n7(I I)->I:(clamp (@n6 $0 $1) -1 3)
+fn n8(I I)->I:(sdiv_or (@n2 $0 $1) (@n5 $0 $1) (@n7 $0 $1))
+fn f([I] I)->[I]:(map $0 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 1))) (assert (== (@f (list I 1 2 3) 3) (list I 1 3 3))) (assert (== (@f (list I -3 0 7) 2) (list I 3 0 3))))

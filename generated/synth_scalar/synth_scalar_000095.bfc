@@ -1,0 +1,10 @@
+!bf2 synth_scalar_000095
+; Compute (>>> a (sdiv_or (sadd b a) (clamp a 0 7) (smod_or b 2 b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 $0)
+fn n1(I I)->I:(clamp $0 0 7)
+fn n2(I I)->I:(smod_or $1 2 $1)
+fn n3(I I)->I:(sdiv_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(>>> $0 (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -9)) (assert (== (@f -3 5) 9223372036854775806)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

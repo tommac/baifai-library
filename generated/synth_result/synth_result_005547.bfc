@@ -1,0 +1,12 @@
+!bf2 synth_result_005547
+; Compute (if (| (== a 7) (>= (smod_or a b b) 0)) (ok (sdiv_or 7 (if (== a 11) 0 a) a)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 7)
+fn n1(I I)->I:(smod_or $0 $1 $1)
+fn n2(I I)->B:(>= (@n1 $0 $1) 0)
+fn n3(I I)->B:(| (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $0 11)
+fn n5(I I)->I:(if (@n4 $0 $1) 0 $0)
+fn n6(I I)->I:(sdiv_or 7 (@n5 $0 $1) $0)
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 7))))

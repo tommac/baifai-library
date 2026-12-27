@@ -1,0 +1,10 @@
+!bf2 synth_result_003547
+; Compute (if (> (smod_or (smod_or 255 a b) (sadd 255 a) (w* a b)) 3) (ok b) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or 255 $0 $1)
+fn n1(I I)->I:(sadd 255 $0)
+fn n2(I I)->I:(w* $0 $1)
+fn n3(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(> (@n3 $0 $1) 3)
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok $1) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

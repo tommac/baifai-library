@@ -1,0 +1,9 @@
+!bf2 synth_scalar_000110
+; Compute (sel (== a 256) (bor (bor b a) a) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 256)
+fn n1(I I)->I:(bor $1 $0)
+fn n2(I I)->I:(bor (@n1 $0 $1) $0)
+fn n3(I I)->I:(sel (@n0 $0 $1) (@n2 $0 $1) $0)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -9)) (assert (== (@f -3 5) -3)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

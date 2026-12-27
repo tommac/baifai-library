@@ -1,0 +1,10 @@
+!bf2 synth_option_006946
+; Compute (if (! (!= (sel (== a 2) 0 b) (smod_or a -3 b))) (some a) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 2)
+fn n1(I I)->I:(sel (@n0 $0 $1) 0 $1)
+fn n2(I I)->I:(smod_or $0 -3 $1)
+fn n3(I I)->B:(!= (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(! (@n3 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some $0) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

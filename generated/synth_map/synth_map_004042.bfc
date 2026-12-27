@@ -1,0 +1,7 @@
+!bf2 synth_map_004042
+; Replace each element of a list by (w+ 5 (w+ scale element)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $0)
+fn n1(I I)->I:(w+ 5 (@n0 $0 $1))
+fn f([I] I)->[I]:(map $0 @n1 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 8))) (assert (== (@f (list I 1 2 3) 3) (list I 9 10 11))) (assert (== (@f (list I -3 0 7) 2) (list I 4 7 14))))

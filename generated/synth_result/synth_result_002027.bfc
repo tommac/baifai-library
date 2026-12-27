@@ -1,0 +1,12 @@
+!bf2 synth_result_002027
+; Compute (if (< b (smul (w* 7 b) (bor 255 a))) (ok (sdiv_or (b2i (== b 255)) a b)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* 7 $1)
+fn n1(I I)->I:(bor 255 $0)
+fn n2(I I)->I:(smul (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(< $1 (@n2 $0 $1))
+fn n4(I I)->B:(== $1 255)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(sdiv_or (@n5 $0 $1) $0 $1)
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 0))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 0))))

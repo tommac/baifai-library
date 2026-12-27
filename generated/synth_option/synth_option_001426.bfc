@@ -1,0 +1,8 @@
+!bf2 synth_option_001426
+; Compute (if (>= b (>> (w* a 16) a)) (some 7) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $0 16)
+fn n1(I I)->I:(>> (@n0 $0 $1) $0)
+fn n2(I I)->B:(>= $1 (@n1 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some 7) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 7))) (assert (== (@f 0 0) (some O<I> 7))) (assert (== (@f 1 1) (none O<I>))))

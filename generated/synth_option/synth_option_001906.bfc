@@ -1,0 +1,13 @@
+!bf2 synth_option_001906
+; Compute (if (| (== b 2) (< b (sdiv_or a a b))) (some (smod_or a (if (== b 2) (smod_or a b 16) (if (== b 2) b 0)) 63)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 2)
+fn n1(I I)->I:(sdiv_or $0 $0 $1)
+fn n2(I I)->B:(< $1 (@n1 $0 $1))
+fn n3(I I)->B:(| (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(smod_or $0 $1 16)
+fn n5(I I)->I:(if (@n0 $0 $1) $1 0)
+fn n6(I I)->I:(if (@n0 $0 $1) (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(smod_or $0 (@n6 $0 $1) 63)
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 63))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

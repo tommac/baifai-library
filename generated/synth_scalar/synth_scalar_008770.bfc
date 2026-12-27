@@ -1,0 +1,7 @@
+!bf2 synth_scalar_008770
+; Compute (if (== a 7) -64770 b) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 7)
+fn n1(I I)->I:(if (@n0 $0 $1) -64770 $1)
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) -2)) (assert (== (@f -3 5) 5)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

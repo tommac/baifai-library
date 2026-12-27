@@ -1,0 +1,8 @@
+!bf2 synth_filter_001174
+; Keep the elements of a list for which (< (clamp (sdiv_or 31 element -8) -1 11) scale) holds, where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or 31 $0 -8)
+fn n1(I I)->I:(clamp (@n0 $0 $1) -1 11)
+fn n2(I I)->B:(< (@n1 $0 $1) $1)
+fn f([I] I)->[I]:(filter $0 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list_new I))) (assert (== (@f (list I 1 2 3) 3) (list_new I))) (assert (== (@f (list I -3 0 7) 2) (list I -3 0))))

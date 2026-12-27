@@ -1,0 +1,9 @@
+!bf2 synth_result_000777
+; Compute (if (< (clamp a -8 16) (sadd b (smod_or 31 a 16))) (ok 0) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 -8 16)
+fn n1(I I)->I:(smod_or 31 $0 16)
+fn n2(I I)->I:(sadd $1 (@n1 $0 $1))
+fn n3(I I)->B:(< (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok 0) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 0))) (assert (== (@f -3 5) (ok R<S,I> 0))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

@@ -1,0 +1,17 @@
+!bf2 synth_option_000196
+; Compute (if (| (== a 63) (| (& (== a -3) (== b -8)) (& (== a 7) (== a 16)))) (some (>>> b (>> -4 (w- b -1)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 63)
+fn n1(I I)->B:(== $0 -3)
+fn n2(I I)->B:(== $1 -8)
+fn n3(I I)->B:(& (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $0 7)
+fn n5(I I)->B:(== $0 16)
+fn n6(I I)->B:(& (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(| (@n3 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(| (@n0 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(w- $1 -1)
+fn n10(I I)->I:(>> -4 (@n9 $0 $1))
+fn n11(I I)->I:(>>> $1 (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n8 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

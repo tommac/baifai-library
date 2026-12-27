@@ -1,0 +1,14 @@
+!bf2 synth_pair_002255
+; Compute (tup (sadd (w* (sdiv_or b b 63) (smul 255 b)) (bor 1 b)) (sdiv_or (ssub (b2i (== a 255)) -8) a a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or $1 $1 63)
+fn n1(I I)->I:(smul 255 $1)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(bor 1 $1)
+fn n4(I I)->I:(sadd (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $0 255)
+fn n6(I I)->I:(b2i (@n5 $0 $1))
+fn n7(I I)->I:(ssub (@n6 $0 $1) -8)
+fn n8(I I)->I:(sdiv_or (@n7 $0 $1) $0 $0)
+fn f(I I)->(* I I):(tup (@n4 $0 $1) (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -511 0))) (assert (== (@f -3 5) (tup 1280 -2))) (assert (== (@f 0 0) (tup 1 0))) (assert (== (@f 1 1) (tup 256 8))))

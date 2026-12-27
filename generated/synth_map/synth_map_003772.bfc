@@ -1,0 +1,11 @@
+!bf2 synth_map_003772
+; Replace each element of a list by (if (>= (sel (== scale 3) 7 element) (>>> element 5)) (bor scale element) scale), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 3)
+fn n1(I I)->I:(sel (@n0 $0 $1) 7 $0)
+fn n2(I I)->I:(>>> $0 5)
+fn n3(I I)->B:(>= (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(bor $1 $0)
+fn n5(I I)->I:(if (@n3 $0 $1) (@n4 $0 $1) $1)
+fn f([I] I)->[I]:(map $0 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 3))) (assert (== (@f (list I 1 2 3) 3) (list I 3 3 3))) (assert (== (@f (list I -3 0 7) 2) (list I 2 2 7))))

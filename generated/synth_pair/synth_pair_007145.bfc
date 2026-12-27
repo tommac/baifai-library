@@ -1,0 +1,14 @@
+!bf2 synth_pair_007145
+; Compute (tup (if (!= (bor 2 b) b) (if (> a 31) (bor b a) (bxor a b)) b) (>> a (sadd -3 b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor 2 $1)
+fn n1(I I)->B:(!= (@n0 $0 $1) $1)
+fn n2(I I)->B:(> $0 31)
+fn n3(I I)->I:(bor $1 $0)
+fn n4(I I)->I:(bxor $0 $1)
+fn n5(I I)->I:(if (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(if (@n1 $0 $1) (@n5 $0 $1) $1)
+fn n7(I I)->I:(sadd -3 $1)
+fn n8(I I)->I:(>> $0 (@n7 $0 $1))
+fn f(I I)->(* I I):(tup (@n6 $0 $1) (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 -1))) (assert (== (@f -3 5) (tup -8 -1))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 0))))

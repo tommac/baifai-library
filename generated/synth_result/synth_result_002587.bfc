@@ -1,0 +1,15 @@
+!bf2 synth_result_002587
+; Compute (if (!= (sadd (b2i (== b -8)) a) (>>> (sadd a b) (w* a a))) (ok (band 71 (bor (>>> a b) b))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 -8)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(sadd (@n1 $0 $1) $0)
+fn n3(I I)->I:(sadd $0 $1)
+fn n4(I I)->I:(w* $0 $0)
+fn n5(I I)->I:(>>> (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(!= (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(>>> $0 $1)
+fn n8(I I)->I:(bor (@n7 $0 $1) $1)
+fn n9(I I)->I:(band 71 (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n6 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 71))) (assert (== (@f -3 5) (ok R<S,I> 71))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

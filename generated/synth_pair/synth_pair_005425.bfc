@@ -1,0 +1,11 @@
+!bf2 synth_pair_005425
+; Compute (tup (>> 1 (sadd (ssub b a) b)) (b2i (> (sadd 7 b) 0))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 $0)
+fn n1(I I)->I:(sadd (@n0 $0 $1) $1)
+fn n2(I I)->I:(>> 1 (@n1 $0 $1))
+fn n3(I I)->I:(sadd 7 $1)
+fn n4(I I)->B:(> (@n3 $0 $1) 0)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn f(I I)->(* I I):(tup (@n2 $0 $1) (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 1))) (assert (== (@f -3 5) (tup 0 1))) (assert (== (@f 0 0) (tup 1 1))) (assert (== (@f 1 1) (tup 0 1))))

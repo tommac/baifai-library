@@ -1,0 +1,15 @@
+!bf2 synth_result_007137
+; Compute (if (| (== a 3) (!= a 255)) (ok (sdiv_or (clamp (sadd b 2) 1 5) (if (== b 255) a 3) (b2i (!= 3 a)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 3)
+fn n1(I I)->B:(!= $0 255)
+fn n2(I I)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sadd $1 2)
+fn n4(I I)->I:(clamp (@n3 $0 $1) 1 5)
+fn n5(I I)->B:(== $1 255)
+fn n6(I I)->I:(if (@n5 $0 $1) $0 3)
+fn n7(I I)->B:(!= 3 $0)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(sdiv_or (@n4 $0 $1) (@n6 $0 $1) (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 0))) (assert (== (@f -3 5) (ok R<S,I> 1))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 1))))

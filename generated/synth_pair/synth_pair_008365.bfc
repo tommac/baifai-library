@@ -1,0 +1,12 @@
+!bf2 synth_pair_008365
+; Compute (tup (sadd (sel (! (== b 0)) (sadd b b) 0) (b2i (> b a))) 1) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 0)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(sadd $1 $1)
+fn n3(I I)->I:(sel (@n1 $0 $1) (@n2 $0 $1) 0)
+fn n4(I I)->B:(> $1 $0)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(sadd (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup (@n6 $0 $1) 1)
+test check:(do (assert (== (@f -9 -2) (tup -3 1))) (assert (== (@f -3 5) (tup 11 1))) (assert (== (@f 0 0) (tup 0 1))) (assert (== (@f 1 1) (tup 2 1))))

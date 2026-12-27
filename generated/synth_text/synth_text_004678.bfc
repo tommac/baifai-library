@@ -1,0 +1,8 @@
+!bf2 synth_text_004678
+; Compute (str_concat "é" (sel (== "a" left) right "a")) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "a" $0)
+fn n1(S S)->S:(sel (@n0 $0 $1) $1 "a")
+fn n2(S S)->S:(str_concat "é" (@n1 $0 $1))
+fn f(S S)->S:(@n2 $0 $1)
+test check:(do (assert (== (@f "" "") "éa")) (assert (== (@f "a" "b") "éb")) (assert (== (@f "baifai" "é") "éa")) (assert (== (@f "0" "a") "éa")))

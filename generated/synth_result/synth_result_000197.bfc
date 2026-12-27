@@ -1,0 +1,16 @@
+!bf2 synth_result_000197
+; Compute (if (< (>>> b (w+ a 5)) (clamp (sdiv_or b b a) -8 31)) (ok (w* (w- (>> b 63) 60) (sadd (sadd a b) (sadd a a)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 5)
+fn n1(I I)->I:(>>> $1 (@n0 $0 $1))
+fn n2(I I)->I:(sdiv_or $1 $1 $0)
+fn n3(I I)->I:(clamp (@n2 $0 $1) -8 31)
+fn n4(I I)->B:(< (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(>> $1 63)
+fn n6(I I)->I:(w- (@n5 $0 $1) 60)
+fn n7(I I)->I:(sadd $0 $1)
+fn n8(I I)->I:(sadd $0 $0)
+fn n9(I I)->I:(sadd (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(w* (@n6 $0 $1) (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> -240))))

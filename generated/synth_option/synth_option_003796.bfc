@@ -1,0 +1,10 @@
+!bf2 synth_option_003796
+; Compute (if (< b (ssub (bxor -1 b) (sel (== a -1) 16 b))) (some 3) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor -1 $1)
+fn n1(I I)->B:(== $0 -1)
+fn n2(I I)->I:(sel (@n1 $0 $1) 16 $1)
+fn n3(I I)->I:(ssub (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(< $1 (@n3 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some 3) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 3))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

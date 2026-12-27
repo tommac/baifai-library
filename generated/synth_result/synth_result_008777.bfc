@@ -1,0 +1,13 @@
+!bf2 synth_result_008777
+; Compute (if (<= (smod_or 16 (w- b 255) (smod_or 16 7 a)) (w- (bor a 11) -8)) (ok (smul 16 (sadd 31 b))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $1 255)
+fn n1(I I)->I:(smod_or 16 7 $0)
+fn n2(I I)->I:(smod_or 16 (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(bor $0 11)
+fn n4(I I)->I:(w- (@n3 $0 $1) -8)
+fn n5(I I)->B:(<= (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(sadd 31 $1)
+fn n7(I I)->I:(smul 16 (@n6 $0 $1))
+fn f(I I)->R<S,I>:(if (@n5 $0 $1) (ok (@n7 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 496))) (assert (== (@f 1 1) (ok R<S,I> 512))))

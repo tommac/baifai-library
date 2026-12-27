@@ -1,0 +1,8 @@
+!bf2 synth_pair_008755
+; Compute (tup b (sadd (if (== a 3) a 5) 11)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 3)
+fn n1(I I)->I:(if (@n0 $0 $1) $0 5)
+fn n2(I I)->I:(sadd (@n1 $0 $1) 11)
+fn f(I I)->(* I I):(tup $1 (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 16))) (assert (== (@f -3 5) (tup 5 16))) (assert (== (@f 0 0) (tup 0 16))) (assert (== (@f 1 1) (tup 1 16))))

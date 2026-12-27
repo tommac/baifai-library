@@ -1,0 +1,5 @@
+!bf2 synth_bytes_001389
+; Compute b"ff" for the byte strings left and right.
+; SPDX-License-Identifier: MIT
+fn f(Bytes Bytes)->Bytes:b"ff"
+test check:(do (assert (== (@f b"" b"") b"ff")) (assert (== (@f b"00" b"01") b"ff")) (assert (== (@f b"4869" b"ff") b"ff")) (assert (== (@f b"626169666169" b"00") b"ff")))

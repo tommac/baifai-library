@@ -1,0 +1,15 @@
+!bf2 synth_text_008298
+; Compute (if (| (& (== "baifai" right) (== "é" right)) (== "a" left)) (sel (== "baifai" left) "" (if (== "b" right) right left)) "0") for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "baifai" $1)
+fn n1(S S)->B:(== "é" $1)
+fn n2(S S)->B:(& (@n0 $0 $1) (@n1 $0 $1))
+fn n3(S S)->B:(== "a" $0)
+fn n4(S S)->B:(| (@n2 $0 $1) (@n3 $0 $1))
+fn n5(S S)->B:(== "baifai" $0)
+fn n6(S S)->B:(== "b" $1)
+fn n7(S S)->S:(if (@n6 $0 $1) $1 $0)
+fn n8(S S)->S:(sel (@n5 $0 $1) "" (@n7 $0 $1))
+fn n9(S S)->S:(if (@n4 $0 $1) (@n8 $0 $1) "0")
+fn f(S S)->S:(@n9 $0 $1)
+test check:(do (assert (== (@f "" "") "0")) (assert (== (@f "a" "b") "b")) (assert (== (@f "baifai" "é") "0")) (assert (== (@f "0" "a") "0")))

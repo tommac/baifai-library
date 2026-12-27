@@ -1,0 +1,14 @@
+!bf2 synth_map_002032
+; Replace each element of a list by (if (<= (w* 2 scale) (sel (== element 7) 1 scale)) 5 (ssub (smod_or scale -1 scale) (sel (== scale 7) element scale))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* 2 $1)
+fn n1(I I)->B:(== $0 7)
+fn n2(I I)->I:(sel (@n1 $0 $1) 1 $1)
+fn n3(I I)->B:(<= (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(smod_or $1 -1 $1)
+fn n5(I I)->B:(== $1 7)
+fn n6(I I)->I:(sel (@n5 $0 $1) $0 $1)
+fn n7(I I)->I:(ssub (@n4 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(if (@n3 $0 $1) 5 (@n7 $0 $1))
+fn f([I] I)->[I]:(map $0 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -2))) (assert (== (@f (list I 1 2 3) 3) (list I -3 -3 -3))) (assert (== (@f (list I -3 0 7) 2) (list I -2 -2 -2))))

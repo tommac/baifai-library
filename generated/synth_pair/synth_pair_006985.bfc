@@ -1,0 +1,8 @@
+!bf2 synth_pair_006985
+; Compute (tup (ssub (sadd 1008 (>>> a b)) a) 16) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 $1)
+fn n1(I I)->I:(sadd 1008 (@n0 $0 $1))
+fn n2(I I)->I:(ssub (@n1 $0 $1) $0)
+fn f(I I)->(* I I):(tup (@n2 $0 $1) 16)
+test check:(do (assert (== (@f -9 -2) (tup 1020 16))) (assert (== (@f -3 5) (tup 576460752303424498 16))) (assert (== (@f 0 0) (tup 1008 16))) (assert (== (@f 1 1) (tup 1007 16))))

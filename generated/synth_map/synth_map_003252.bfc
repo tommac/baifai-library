@@ -1,0 +1,12 @@
+!bf2 synth_map_003252
+; Replace each element of a list by (>> (sadd (b2i (== element 31)) scale) (>> (bxor 2 element) (smod_or element element scale))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 31)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(sadd (@n1 $0 $1) $1)
+fn n3(I I)->I:(bxor 2 $0)
+fn n4(I I)->I:(smod_or $0 $0 $1)
+fn n5(I I)->I:(>> (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(>> (@n2 $0 $1) (@n5 $0 $1))
+fn f([I] I)->[I]:(map $0 @n6 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 0))) (assert (== (@f (list I 1 2 3) 3) (list I 0 3 1))) (assert (== (@f (list I -3 0 7) 2) (list I 0 2 0))))

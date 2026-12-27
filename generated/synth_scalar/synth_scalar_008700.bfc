@@ -1,0 +1,11 @@
+!bf2 synth_scalar_008700
+; Compute (smul (w- (ssub b a) 1) (smul (w* b 16) (sdiv_or b a 7))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 $0)
+fn n1(I I)->I:(w- (@n0 $0 $1) 1)
+fn n2(I I)->I:(w* $1 16)
+fn n3(I I)->I:(sdiv_or $1 $0 7)
+fn n4(I I)->I:(smul (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(smul (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) -560)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) -16)))

@@ -1,0 +1,10 @@
+!bf2 synth_filter_000514
+; Keep the elements of a list for which (<= (smod_or (w- element 5) (band 63 scale) (smul element element)) 3) holds, where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $0 5)
+fn n1(I I)->I:(band 63 $1)
+fn n2(I I)->I:(smul $0 $0)
+fn n3(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(<= (@n3 $0 $1) 3)
+fn f([I] I)->[I]:(filter $0 @n4 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 1))) (assert (== (@f (list I 1 2 3) 3) (list I 1 2 3))) (assert (== (@f (list I -3 0 7) 2) (list I -3 0 7))))

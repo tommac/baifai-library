@@ -1,0 +1,9 @@
+!bf2 synth_scalar_004700
+; Compute (bor (bxor -1 a) (b2i (<= 255 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor -1 $0)
+fn n1(I I)->B:(<= 255 $0)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(bor (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 8)) (assert (== (@f -3 5) 2)) (assert (== (@f 0 0) -1)) (assert (== (@f 1 1) -2)))

@@ -1,0 +1,8 @@
+!bf2 synth_pair_002515
+; Compute (tup 63 (bor (>>> (sdiv_or -3 b b) b) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or -3 $1 $1)
+fn n1(I I)->I:(>>> (@n0 $0 $1) $1)
+fn n2(I I)->I:(bor (@n1 $0 $1) $0)
+fn f(I I)->(* I I):(tup 63 (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 63 -9))) (assert (== (@f -3 5) (tup 63 -3))) (assert (== (@f 0 0) (tup 63 0))) (assert (== (@f 1 1) (tup 63 9223372036854775807))))

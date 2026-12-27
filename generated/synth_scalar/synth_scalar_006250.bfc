@@ -1,0 +1,8 @@
+!bf2 synth_scalar_006250
+; Compute (band (w+ -39 (sadd 7 b)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd 7 $1)
+fn n1(I I)->I:(w+ -39 (@n0 $0 $1))
+fn n2(I I)->I:(band (@n1 $0 $1) $0)
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) -42)) (assert (== (@f -3 5) -27)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

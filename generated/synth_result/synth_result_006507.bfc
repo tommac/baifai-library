@@ -1,0 +1,7 @@
+!bf2 synth_result_006507
+; Compute (if (== (bor 5 b) b) (ok a) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor 5 $1)
+fn n1(I I)->B:(== (@n0 $0 $1) $1)
+fn f(I I)->R<S,I>:(if (@n1 $0 $1) (ok $0) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (ok R<S,I> -3))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

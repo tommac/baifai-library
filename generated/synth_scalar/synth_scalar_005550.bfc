@@ -1,0 +1,12 @@
+!bf2 synth_scalar_005550
+; Compute (sel (!= a -3) (sadd (ssub 1 b) 4611686018427387902) (>>> (if (== b 11) b a) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(!= $0 -3)
+fn n1(I I)->I:(ssub 1 $1)
+fn n2(I I)->I:(sadd (@n1 $0 $1) 4611686018427387902)
+fn n3(I I)->B:(== $1 11)
+fn n4(I I)->I:(if (@n3 $0 $1) $1 $0)
+fn n5(I I)->I:(>>> (@n4 $0 $1) $0)
+fn n6(I I)->I:(sel (@n0 $0 $1) (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 4611686018427387905)) (assert (== (@f -3 5) 7)) (assert (== (@f 0 0) 4611686018427387903)) (assert (== (@f 1 1) 4611686018427387902)))

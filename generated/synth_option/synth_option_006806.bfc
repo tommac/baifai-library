@@ -1,0 +1,20 @@
+!bf2 synth_option_006806
+; Compute (if (< (w* b b) (sdiv_or 7 (smul a a) a)) (some (sdiv_or (>>> a (sdiv_or a 255 a)) (w* (>>> a a) (sel (== b 5) a b)) (sdiv_or (if (== b 2) 2 a) (band 3 b) b))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 5)
+fn n1(I I)->I:(w* $1 $1)
+fn n2(I I)->I:(smul $0 $0)
+fn n3(I I)->I:(sdiv_or 7 (@n2 $0 $1) $0)
+fn n4(I I)->B:(< (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sdiv_or $0 255 $0)
+fn n6(I I)->I:(>>> $0 (@n5 $0 $1))
+fn n7(I I)->I:(>>> $0 $0)
+fn n8(I I)->I:(sel (@n0 $0 $1) $0 $1)
+fn n9(I I)->I:(w* (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->B:(== $1 2)
+fn n11(I I)->I:(if (@n10 $0 $1) 2 $0)
+fn n12(I I)->I:(band 3 $1)
+fn n13(I I)->I:(sdiv_or (@n11 $0 $1) (@n12 $0 $1) $1)
+fn n14(I I)->I:(sdiv_or (@n6 $0 $1) (@n9 $0 $1) (@n13 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n14 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 1))))

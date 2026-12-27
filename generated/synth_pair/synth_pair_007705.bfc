@@ -1,0 +1,11 @@
+!bf2 synth_pair_007705
+; Compute (tup -3 (sadd (band (w- a 1) a) (sadd (smul b b) (sadd a b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $0 1)
+fn n1(I I)->I:(band (@n0 $0 $1) $0)
+fn n2(I I)->I:(smul $1 $1)
+fn n3(I I)->I:(sadd $0 $1)
+fn n4(I I)->I:(sadd (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sadd (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->(* I I):(tup -3 (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -3 -17))) (assert (== (@f -3 5) (tup -3 23))) (assert (== (@f 0 0) (tup -3 0))) (assert (== (@f 1 1) (tup -3 3))))

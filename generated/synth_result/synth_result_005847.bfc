@@ -1,0 +1,15 @@
+!bf2 synth_result_005847
+; Compute (if (== (>> 31 a) (band 16 (smod_or b a a))) (ok (smod_or (ssub b 2) (smul (if (== b 0) b 16) b) (w* a -3))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> 31 $0)
+fn n1(I I)->I:(smod_or $1 $0 $0)
+fn n2(I I)->I:(band 16 (@n1 $0 $1))
+fn n3(I I)->B:(== (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(ssub $1 2)
+fn n5(I I)->B:(== $1 0)
+fn n6(I I)->I:(if (@n5 $0 $1) $1 16)
+fn n7(I I)->I:(smul (@n6 $0 $1) $1)
+fn n8(I I)->I:(w* $0 -3)
+fn n9(I I)->I:(smod_or (@n4 $0 $1) (@n7 $0 $1) (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (ok R<S,I> 3))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

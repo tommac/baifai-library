@@ -1,0 +1,18 @@
+!bf2 synth_result_007747
+; Compute (if (< (sdiv_or (bxor b 7) (>> 16 a) (>> b 5)) (if (| (== b 63) (== b -1)) b (w+ 63 a))) (ok (bor -8 (bor a (>>> a b)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $1 7)
+fn n1(I I)->I:(>> 16 $0)
+fn n2(I I)->I:(>> $1 5)
+fn n3(I I)->I:(sdiv_or (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 63)
+fn n5(I I)->B:(== $1 -1)
+fn n6(I I)->B:(| (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(w+ 63 $0)
+fn n8(I I)->I:(if (@n6 $0 $1) $1 (@n7 $0 $1))
+fn n9(I I)->B:(< (@n3 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(>>> $0 $1)
+fn n11(I I)->I:(bor $0 (@n10 $0 $1))
+fn n12(I I)->I:(bor -8 (@n11 $0 $1))
+fn f(I I)->R<S,I>:(if (@n9 $0 $1) (ok (@n12 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> -1))) (assert (== (@f 0 0) (ok R<S,I> -8))) (assert (== (@f 1 1) (ok R<S,I> -7))))

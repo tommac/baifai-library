@@ -1,0 +1,9 @@
+!bf2 synth_pair_006535
+; Compute (tup b (clamp (smod_or 7 (band b 31) (ssub 3 a)) -8 3)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 31)
+fn n1(I I)->I:(ssub 3 $0)
+fn n2(I I)->I:(smod_or 7 (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(clamp (@n2 $0 $1) -8 3)
+fn f(I I)->(* I I):(tup $1 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 3))) (assert (== (@f -3 5) (tup 5 2))) (assert (== (@f 0 0) (tup 0 3))) (assert (== (@f 1 1) (tup 1 0))))

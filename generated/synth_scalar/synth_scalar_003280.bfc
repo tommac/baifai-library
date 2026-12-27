@@ -1,0 +1,12 @@
+!bf2 synth_scalar_003280
+; Compute (>>> (sel (<= a b) (bor a b) (>> 31 b)) (smul 255 (bor a 255))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(<= $0 $1)
+fn n1(I I)->I:(bor $0 $1)
+fn n2(I I)->I:(>> 31 $1)
+fn n3(I I)->I:(sel (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(bor $0 255)
+fn n5(I I)->I:(smul 255 (@n4 $0 $1))
+fn n6(I I)->I:(>>> (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 9223372036854775807)) (assert (== (@f -3 5) 9223372036854775806)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

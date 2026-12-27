@@ -1,0 +1,16 @@
+!bf2 synth_scalar_008720
+; Compute (smul (if (| (== a -1) (== a 16)) (band b a) 5) (sel (== a 63) (b2i (== b 1)) (sadd 31 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -1)
+fn n1(I I)->B:(== $0 16)
+fn n2(I I)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(band $1 $0)
+fn n4(I I)->I:(if (@n2 $0 $1) (@n3 $0 $1) 5)
+fn n5(I I)->B:(== $0 63)
+fn n6(I I)->B:(== $1 1)
+fn n7(I I)->I:(b2i (@n6 $0 $1))
+fn n8(I I)->I:(sadd 31 $0)
+fn n9(I I)->I:(sel (@n5 $0 $1) (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(smul (@n4 $0 $1) (@n9 $0 $1))
+fn f(I I)->I:(@n10 $0 $1)
+test check:(do (assert (== (@f -9 -2) 110)) (assert (== (@f -3 5) 140)) (assert (== (@f 0 0) 155)) (assert (== (@f 1 1) 160)))

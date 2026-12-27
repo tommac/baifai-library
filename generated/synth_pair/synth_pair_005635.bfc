@@ -1,0 +1,10 @@
+!bf2 synth_pair_005635
+; Compute (tup a (smod_or (bxor a (>> -3 a)) -8 (>> (bxor b 255) a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> -3 $0)
+fn n1(I I)->I:(bxor $0 (@n0 $0 $1))
+fn n2(I I)->I:(bxor $1 255)
+fn n3(I I)->I:(>> (@n2 $0 $1) $0)
+fn n4(I I)->I:(smod_or (@n1 $0 $1) -8 (@n3 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 0))) (assert (== (@f -3 5) (tup -3 2))) (assert (== (@f 0 0) (tup 0 -3))) (assert (== (@f 1 1) (tup 1 -1))))

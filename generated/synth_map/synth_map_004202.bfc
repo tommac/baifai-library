@@ -1,0 +1,9 @@
+!bf2 synth_map_004202
+; Replace each element of a list by (smul (smod_or element (sel (== scale 11) 2 16) scale) 2), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 11)
+fn n1(I I)->I:(sel (@n0 $0 $1) 2 16)
+fn n2(I I)->I:(smod_or $0 (@n1 $0 $1) $1)
+fn n3(I I)->I:(smul (@n2 $0 $1) 2)
+fn f([I] I)->[I]:(map $0 @n3 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 2))) (assert (== (@f (list I 1 2 3) 3) (list I 2 4 6))) (assert (== (@f (list I -3 0 7) 2) (list I -6 0 14))))

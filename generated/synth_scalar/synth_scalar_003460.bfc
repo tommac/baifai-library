@@ -1,0 +1,12 @@
+!bf2 synth_scalar_003460
+; Compute (sadd (bor (sel (== a 5) a b) (sadd 11 a)) (smul (>> a b) 5)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 5)
+fn n1(I I)->I:(sel (@n0 $0 $1) $0 $1)
+fn n2(I I)->I:(sadd 11 $0)
+fn n3(I I)->I:(bor (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(>> $0 $1)
+fn n5(I I)->I:(smul (@n4 $0 $1) 5)
+fn n6(I I)->I:(sadd (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) -7)) (assert (== (@f -3 5) 8)) (assert (== (@f 0 0) 11)) (assert (== (@f 1 1) 13)))

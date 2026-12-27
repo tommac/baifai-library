@@ -1,0 +1,8 @@
+!bf2 synth_fold_006181
+; Fold a list from the start value scale, where each element turns accumulator into (band (if (== scale 16) accumulator element) 63).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->B:(== $2 16)
+fn n1(I I I)->I:(if (@n0 $0 $1 $2) $0 $1)
+fn n2(I I I)->I:(band (@n1 $0 $1 $2) 63)
+fn f([I] I)->I:(fold $0 $1 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) 1)) (assert (== (@f (list I 1 2 3) 3) 3)) (assert (== (@f (list I -3 0 7) 2) 7)))

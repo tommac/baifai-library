@@ -1,0 +1,10 @@
+!bf2 synth_text_005018
+; Compute (str_concat (i64_to_str (str_len right)) (if (!= left right) "a" (i64_to_str (str_len left)))) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->S:(i64_to_str (str_len $1))
+fn n1(S S)->B:(!= $0 $1)
+fn n2(S S)->S:(i64_to_str (str_len $0))
+fn n3(S S)->S:(if (@n1 $0 $1) "a" (@n2 $0 $1))
+fn n4(S S)->S:(str_concat (@n0 $0 $1) (@n3 $0 $1))
+fn f(S S)->S:(@n4 $0 $1)
+test check:(do (assert (== (@f "" "") "00")) (assert (== (@f "a" "b") "1a")) (assert (== (@f "baifai" "é") "2a")) (assert (== (@f "0" "a") "1a")))

@@ -1,0 +1,17 @@
+!bf2 synth_option_002896
+; Compute (if (!= (bxor a b) (clamp (sel (== b 3) 11 a) -8 16)) (some (bxor (sel (<= b a) a (smul a 16)) (ssub 7 (if (== b -1) b a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $0 $1)
+fn n1(I I)->B:(== $1 3)
+fn n2(I I)->I:(sel (@n1 $0 $1) 11 $0)
+fn n3(I I)->I:(clamp (@n2 $0 $1) -8 16)
+fn n4(I I)->B:(!= (@n0 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(<= $1 $0)
+fn n6(I I)->I:(smul $0 16)
+fn n7(I I)->I:(sel (@n5 $0 $1) $0 (@n6 $0 $1))
+fn n8(I I)->B:(== $1 -1)
+fn n9(I I)->I:(if (@n8 $0 $1) $1 $0)
+fn n10(I I)->I:(ssub 7 (@n9 $0 $1))
+fn n11(I I)->I:(bxor (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -160))) (assert (== (@f -3 5) (some O<I> -38))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 7))))

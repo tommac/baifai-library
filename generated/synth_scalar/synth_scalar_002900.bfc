@@ -1,0 +1,12 @@
+!bf2 synth_scalar_002900
+; Compute (w+ (b2i (== b 255)) (if (<= b 5) (if (== b 2) b a) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 255)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(<= $1 5)
+fn n3(I I)->B:(== $1 2)
+fn n4(I I)->I:(if (@n3 $0 $1) $1 $0)
+fn n5(I I)->I:(if (@n2 $0 $1) (@n4 $0 $1) $1)
+fn n6(I I)->I:(w+ (@n1 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) -9)) (assert (== (@f -3 5) -3)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

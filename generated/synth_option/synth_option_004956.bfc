@@ -1,0 +1,13 @@
+!bf2 synth_option_004956
+; Compute (if (== a 0) (some (sadd (smod_or (b2i (== a 7)) (smod_or a b a) (smod_or 255 a b)) (sadd 63 b))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 0)
+fn n1(I I)->B:(== $0 7)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(smod_or $0 $1 $0)
+fn n4(I I)->I:(smod_or 255 $0 $1)
+fn n5(I I)->I:(smod_or (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(sadd 63 $1)
+fn n7(I I)->I:(sadd (@n5 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n0 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 63))) (assert (== (@f 1 1) (none O<I>))))

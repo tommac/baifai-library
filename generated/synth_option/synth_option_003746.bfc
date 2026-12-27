@@ -1,0 +1,9 @@
+!bf2 synth_option_003746
+; Compute (some (ssub a (>> (smod_or a b b) (bor a 31)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 $1 $1)
+fn n1(I I)->I:(bor $0 31)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(ssub $0 (@n2 $0 $1))
+fn f(I I)->O<I>:(some (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -8))) (assert (== (@f -3 5) (some O<I> -2))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

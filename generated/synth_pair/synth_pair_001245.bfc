@@ -1,0 +1,9 @@
+!bf2 synth_pair_001245
+; Compute (tup 31 (if (== a 7) (>>> (>>> b a) 5) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 7)
+fn n1(I I)->I:(>>> $1 $0)
+fn n2(I I)->I:(>>> (@n1 $0 $1) 5)
+fn n3(I I)->I:(if (@n0 $0 $1) (@n2 $0 $1) $1)
+fn f(I I)->(* I I):(tup 31 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 31 -2))) (assert (== (@f -3 5) (tup 31 5))) (assert (== (@f 0 0) (tup 31 0))) (assert (== (@f 1 1) (tup 31 1))))

@@ -1,0 +1,15 @@
+!bf2 synth_fold_005181
+; Fold a list from the start value scale, where each element turns accumulator into (sdiv_or (smul (ssub element 11) (b2i (== accumulator 2))) (bxor 7 (>> accumulator -8)) (bxor (>>> 255 scale) (clamp scale 3 31))).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(ssub $1 11)
+fn n1(I I I)->B:(== $0 2)
+fn n2(I I I)->I:(b2i (@n1 $0 $1 $2))
+fn n3(I I I)->I:(smul (@n0 $0 $1 $2) (@n2 $0 $1 $2))
+fn n4(I I I)->I:(>> $0 -8)
+fn n5(I I I)->I:(bxor 7 (@n4 $0 $1 $2))
+fn n6(I I I)->I:(>>> 255 $2)
+fn n7(I I I)->I:(clamp $2 3 31)
+fn n8(I I I)->I:(bxor (@n6 $0 $1 $2) (@n7 $0 $1 $2))
+fn n9(I I I)->I:(sdiv_or (@n3 $0 $1 $2) (@n5 $0 $1 $2) (@n8 $0 $1 $2))
+fn f([I] I)->I:(fold $0 $1 @n9 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) -1)) (assert (== (@f (list I 1 2 3) 3) 0)) (assert (== (@f (list I -3 0 7) 2) 0)))

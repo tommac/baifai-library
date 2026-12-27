@@ -1,0 +1,9 @@
+!bf2 synth_result_005667
+; Compute (if (>= (>> b (w* a a)) 0) (ok (w+ 16 b)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $0 $0)
+fn n1(I I)->I:(>> $1 (@n0 $0 $1))
+fn n2(I I)->B:(>= (@n1 $0 $1) 0)
+fn n3(I I)->I:(w+ 16 $1)
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n3 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (ok R<S,I> 21))) (assert (== (@f 0 0) (ok R<S,I> 16))) (assert (== (@f 1 1) (ok R<S,I> 17))))

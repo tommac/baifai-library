@@ -1,0 +1,17 @@
+!bf2 synth_pair_005725
+; Compute (tup (sdiv_or 0 a (band (w+ b a) (w- b 11))) (sel (! (== 16 a)) (w- -3 a) (bxor (b2i (== b 1)) (clamp b 2 5)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $0)
+fn n1(I I)->I:(w- $1 11)
+fn n2(I I)->I:(band (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sdiv_or 0 $0 (@n2 $0 $1))
+fn n4(I I)->B:(== 16 $0)
+fn n5(I I)->B:(! (@n4 $0 $1))
+fn n6(I I)->I:(w- -3 $0)
+fn n7(I I)->B:(== $1 1)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(clamp $1 2 5)
+fn n10(I I)->I:(bxor (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(sel (@n5 $0 $1) (@n6 $0 $1) (@n10 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n11 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 6))) (assert (== (@f -3 5) (tup 0 0))) (assert (== (@f 0 0) (tup 0 -3))) (assert (== (@f 1 1) (tup 0 -4))))

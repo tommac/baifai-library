@@ -1,0 +1,11 @@
+!bf2 synth_scalar_007330
+; Compute (ssub (>>> 255 (smul -3 b)) (sdiv_or a (b2i (== a -8)) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul -3 $1)
+fn n1(I I)->I:(>>> 255 (@n0 $0 $1))
+fn n2(I I)->B:(== $0 -8)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->I:(sdiv_or $0 (@n3 $0 $1) $1)
+fn n5(I I)->I:(ssub (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) 5)) (assert (== (@f -3 5) -5)) (assert (== (@f 0 0) 255)) (assert (== (@f 1 1) -1)))

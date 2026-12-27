@@ -1,0 +1,15 @@
+!bf2 synth_option_001256
+; Compute (if (<= b (clamp (b2i (== a 1)) 0 31)) (some (sadd (clamp b -8 0) (sel (> -3 b) (w- a b) (band b a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 1)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(clamp (@n1 $0 $1) 0 31)
+fn n3(I I)->B:(<= $1 (@n2 $0 $1))
+fn n4(I I)->I:(clamp $1 -8 0)
+fn n5(I I)->B:(> -3 $1)
+fn n6(I I)->I:(w- $0 $1)
+fn n7(I I)->I:(band $1 $0)
+fn n8(I I)->I:(sel (@n5 $0 $1) (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(sadd (@n4 $0 $1) (@n8 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n9 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -12))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

@@ -1,0 +1,20 @@
+!bf2 synth_option_008806
+; Compute (if (< (bxor (sadd b a) (w- a b)) (if (== a -1) (sdiv_or 3 b a) (w+ 63 b))) (some (sel (! (!= b a)) (band (band b a) (if (== a 5) a b)) 1)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 $0)
+fn n1(I I)->I:(w- $0 $1)
+fn n2(I I)->I:(bxor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 -1)
+fn n4(I I)->I:(sdiv_or 3 $1 $0)
+fn n5(I I)->I:(w+ 63 $1)
+fn n6(I I)->I:(if (@n3 $0 $1) (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(< (@n2 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(!= $1 $0)
+fn n9(I I)->B:(! (@n8 $0 $1))
+fn n10(I I)->I:(band $1 $0)
+fn n11(I I)->B:(== $0 5)
+fn n12(I I)->I:(if (@n11 $0 $1) $0 $1)
+fn n13(I I)->I:(band (@n10 $0 $1) (@n12 $0 $1))
+fn n14(I I)->I:(sel (@n9 $0 $1) (@n13 $0 $1) 1)
+fn f(I I)->O<I>:(if (@n7 $0 $1) (some (@n14 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 1))) (assert (== (@f -3 5) (some O<I> 1))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

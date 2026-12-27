@@ -1,0 +1,20 @@
+!bf2 synth_pair_001415
+; Compute (tup (smod_or (w* (w+ a 5) (clamp b -8 11)) (bxor (smod_or a b b) (clamp a 3 5)) (smod_or b (bxor a b) 16)) (smul (smod_or a (w- -8 a) (ssub 0 a)) (smul (>> b b) 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 5)
+fn n1(I I)->I:(clamp $1 -8 11)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(smod_or $0 $1 $1)
+fn n4(I I)->I:(clamp $0 3 5)
+fn n5(I I)->I:(bxor (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(bxor $0 $1)
+fn n7(I I)->I:(smod_or $1 (@n6 $0 $1) 16)
+fn n8(I I)->I:(smod_or (@n2 $0 $1) (@n5 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(w- -8 $0)
+fn n10(I I)->I:(ssub 0 $0)
+fn n11(I I)->I:(smod_or $0 (@n9 $0 $1) (@n10 $0 $1))
+fn n12(I I)->I:(>> $1 $1)
+fn n13(I I)->I:(smul (@n12 $0 $1) 11)
+fn n14(I I)->I:(smul (@n11 $0 $1) (@n13 $0 $1))
+fn f(I I)->(* I I):(tup (@n8 $0 $1) (@n14 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 0))) (assert (== (@f -3 5) (tup 0 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 0))))

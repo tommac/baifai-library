@@ -1,0 +1,12 @@
+!bf2 synth_result_006587
+; Compute (if (> (b2i (== 2 b)) b) (ok (smul (sel (== b a) (sadd 7 a) b) 63)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== 2 $1)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(> (@n1 $0 $1) $1)
+fn n3(I I)->B:(== $1 $0)
+fn n4(I I)->I:(sadd 7 $0)
+fn n5(I I)->I:(sel (@n3 $0 $1) (@n4 $0 $1) $1)
+fn n6(I I)->I:(smul (@n5 $0 $1) 63)
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -126))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

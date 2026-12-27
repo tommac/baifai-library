@@ -1,0 +1,7 @@
+!bf2 synth_result_000507
+; Compute (if (! (< -1 a)) (ok b) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(< -1 $0)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn f(I I)->R<S,I>:(if (@n1 $0 $1) (ok $1) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -2))) (assert (== (@f -3 5) (ok R<S,I> 5))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

@@ -1,0 +1,9 @@
+!bf2 synth_scalar_000136
+; Compute (if (<= (band b a) -48) (w- b a) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 $0)
+fn n1(I I)->B:(<= (@n0 $0 $1) -48)
+fn n2(I I)->I:(w- $1 $0)
+fn n3(I I)->I:(if (@n1 $0 $1) (@n2 $0 $1) $0)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -9)) (assert (== (@f -3 5) -3)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

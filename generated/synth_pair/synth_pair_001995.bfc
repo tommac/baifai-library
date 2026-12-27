@@ -1,0 +1,19 @@
+!bf2 synth_pair_001995
+; Compute (tup (w- (>> (if (== a 2) b a) b) (bor (w- 16 a) b)) (ssub (w* (if (== b 0) 16 a) (b2i (== b 63))) (w+ b (bxor 31 a)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 2)
+fn n1(I I)->I:(if (@n0 $0 $1) $1 $0)
+fn n2(I I)->I:(>> (@n1 $0 $1) $1)
+fn n3(I I)->I:(w- 16 $0)
+fn n4(I I)->I:(bor (@n3 $0 $1) $1)
+fn n5(I I)->I:(w- (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(== $1 0)
+fn n7(I I)->I:(if (@n6 $0 $1) 16 $0)
+fn n8(I I)->B:(== $1 63)
+fn n9(I I)->I:(b2i (@n8 $0 $1))
+fn n10(I I)->I:(w* (@n7 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(bxor 31 $0)
+fn n12(I I)->I:(w+ $1 (@n11 $0 $1))
+fn n13(I I)->I:(ssub (@n10 $0 $1) (@n12 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) (@n13 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 26))) (assert (== (@f -3 5) (tup -24 25))) (assert (== (@f 0 0) (tup -16 -31))) (assert (== (@f 1 1) (tup -15 -31))))

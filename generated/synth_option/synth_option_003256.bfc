@@ -1,0 +1,17 @@
+!bf2 synth_option_003256
+; Compute (if (!= (bor (>>> b b) (sdiv_or b 11 b)) (band (ssub 2 b) (band a b))) (some (smod_or b (smod_or 0 b 13) (sadd (>>> b 63) (sadd 16 b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $1 $1)
+fn n1(I I)->I:(sdiv_or $1 11 $1)
+fn n2(I I)->I:(bor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(ssub 2 $1)
+fn n4(I I)->I:(band $0 $1)
+fn n5(I I)->I:(band (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(!= (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(smod_or 0 $1 13)
+fn n8(I I)->I:(>>> $1 63)
+fn n9(I I)->I:(sadd 16 $1)
+fn n10(I I)->I:(sadd (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(smod_or $1 (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 15))) (assert (== (@f -3 5) (some O<I> 21))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> 17))))

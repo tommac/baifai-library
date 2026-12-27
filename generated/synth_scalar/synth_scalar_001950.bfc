@@ -1,0 +1,12 @@
+!bf2 synth_scalar_001950
+; Compute (sadd (sdiv_or (sel (== a 3) b -3) (b2i (== a 1)) (w+ b a)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 3)
+fn n1(I I)->I:(sel (@n0 $0 $1) $1 -3)
+fn n2(I I)->B:(== $0 1)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->I:(w+ $1 $0)
+fn n5(I I)->I:(sdiv_or (@n1 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(sadd (@n5 $0 $1) $0)
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) -20)) (assert (== (@f -3 5) -1)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) -2)))

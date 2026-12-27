@@ -1,0 +1,7 @@
+!bf2 synth_map_000342
+; Replace each element of a list by (sadd 5 (bor element scale)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $0 $1)
+fn n1(I I)->I:(sadd 5 (@n0 $0 $1))
+fn f([I] I)->[I]:(map $0 @n1 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 8))) (assert (== (@f (list I 1 2 3) 3) (list I 8 8 8))) (assert (== (@f (list I -3 0 7) 2) (list I 4 7 12))))

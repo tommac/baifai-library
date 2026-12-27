@@ -1,0 +1,13 @@
+!bf2 synth_option_001396
+; Compute (if (< (if (== a -3) (w- b 31) (w* b b)) (w- (b2i (== b -8)) b)) (some b) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -3)
+fn n1(I I)->I:(w- $1 31)
+fn n2(I I)->I:(w* $1 $1)
+fn n3(I I)->I:(if (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 -8)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(w- (@n5 $0 $1) $1)
+fn n7(I I)->B:(< (@n3 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n7 $0 $1) (some $1) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 5))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

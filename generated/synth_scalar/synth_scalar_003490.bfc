@@ -1,0 +1,10 @@
+!bf2 synth_scalar_003490
+; Compute (>>> (sel (> a 7) (clamp b -1 0) (w* b b)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(> $0 7)
+fn n1(I I)->I:(clamp $1 -1 0)
+fn n2(I I)->I:(w* $1 $1)
+fn n3(I I)->I:(sel (@n0 $0 $1) (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(>>> (@n3 $0 $1) $0)
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 0)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

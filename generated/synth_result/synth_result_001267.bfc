@@ -1,0 +1,12 @@
+!bf2 synth_result_001267
+; Compute (if (> (w- 0 (ssub a b)) (sadd (w- 16 b) (clamp b 16 31))) (ok (smul a -1)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(w- 0 (@n0 $0 $1))
+fn n2(I I)->I:(w- 16 $1)
+fn n3(I I)->I:(clamp $1 16 31)
+fn n4(I I)->I:(sadd (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(> (@n1 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(smul $0 -1)
+fn f(I I)->R<S,I>:(if (@n5 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

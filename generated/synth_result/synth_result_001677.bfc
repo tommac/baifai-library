@@ -1,0 +1,9 @@
+!bf2 synth_result_001677
+; Compute (ok (sadd a (band (smod_or b a b) (w- b a)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 $0 $1)
+fn n1(I I)->I:(w- $1 $0)
+fn n2(I I)->I:(band (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sadd $0 (@n2 $0 $1))
+fn f(I I)->R<S,I>:(ok (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -3))) (assert (== (@f -3 5) (ok R<S,I> -3))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 1))))

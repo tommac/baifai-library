@@ -1,0 +1,12 @@
+!bf2 synth_result_002387
+; Compute (if (!= a (ssub (>> 11 b) a)) (ok (bor (>> -3 b) (sel (== b 5) b 0))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> 11 $1)
+fn n1(I I)->I:(ssub (@n0 $0 $1) $0)
+fn n2(I I)->B:(!= $0 (@n1 $0 $1))
+fn n3(I I)->I:(>> -3 $1)
+fn n4(I I)->B:(== $1 5)
+fn n5(I I)->I:(sel (@n4 $0 $1) $1 0)
+fn n6(I I)->I:(bor (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> -1))) (assert (== (@f 0 0) (ok R<S,I> -3))) (assert (== (@f 1 1) (ok R<S,I> -2))))

@@ -1,0 +1,8 @@
+!bf2 synth_option_006966
+; Compute (some (ssub (clamp (clamp a -1 11) 0 1) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 -1 11)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 0 1)
+fn n2(I I)->I:(ssub (@n1 $0 $1) $0)
+fn f(I I)->O<I>:(some (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> 9))) (assert (== (@f -3 5) (some O<I> 3))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

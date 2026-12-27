@@ -1,0 +1,19 @@
+!bf2 synth_pair_005625
+; Compute (tup (sadd (if (! (== b 7)) 0 (clamp a 0 31)) (band 16 a)) (sdiv_or (bxor (w- a 5) (clamp a 0 16)) (bor 255 (smod_or a a a)) (w- b (>> 2 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 7)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(clamp $0 0 31)
+fn n3(I I)->I:(if (@n1 $0 $1) 0 (@n2 $0 $1))
+fn n4(I I)->I:(band 16 $0)
+fn n5(I I)->I:(sadd (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(w- $0 5)
+fn n7(I I)->I:(clamp $0 0 16)
+fn n8(I I)->I:(bxor (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(smod_or $0 $0 $0)
+fn n10(I I)->I:(bor 255 (@n9 $0 $1))
+fn n11(I I)->I:(>> 2 $1)
+fn n12(I I)->I:(w- $1 (@n11 $0 $1))
+fn n13(I I)->I:(sdiv_or (@n8 $0 $1) (@n10 $0 $1) (@n12 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) (@n13 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 16 0))) (assert (== (@f -3 5) (tup 16 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 0))))

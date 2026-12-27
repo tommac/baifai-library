@@ -1,0 +1,10 @@
+!bf2 synth_option_004796
+; Compute (some (w* (ssub (>>> b b) a) (clamp (>>> b 255) 1 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $1 $1)
+fn n1(I I)->I:(ssub (@n0 $0 $1) $0)
+fn n2(I I)->I:(>>> $1 255)
+fn n3(I I)->I:(clamp (@n2 $0 $1) 1 11)
+fn n4(I I)->I:(w* (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->O<I>:(some (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> 12))) (assert (== (@f -3 5) (some O<I> 3))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> -1))))

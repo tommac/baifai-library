@@ -1,0 +1,7 @@
+!bf2 synth_option_005226
+; Compute (if (!= (smul b a) 0) (some -3) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $1 $0)
+fn n1(I I)->B:(!= (@n0 $0 $1) 0)
+fn f(I I)->O<I>:(if (@n1 $0 $1) (some -3) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -3))) (assert (== (@f -3 5) (some O<I> -3))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (some O<I> -3))))

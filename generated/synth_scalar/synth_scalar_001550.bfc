@@ -1,0 +1,10 @@
+!bf2 synth_scalar_001550
+; Compute (smod_or a b (smod_or (w+ b b) (b2i (== a -1)) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $1)
+fn n1(I I)->B:(== $0 -1)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(smod_or (@n0 $0 $1) (@n2 $0 $1) $0)
+fn n4(I I)->I:(smod_or $0 $1 (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -1)) (assert (== (@f -3 5) -3)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

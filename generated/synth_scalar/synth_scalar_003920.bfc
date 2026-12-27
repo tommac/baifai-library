@@ -1,0 +1,10 @@
+!bf2 synth_scalar_003920
+; Compute (w- (sadd a b) (smod_or 255 b (if (== a -3) a -1))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $1)
+fn n1(I I)->B:(== $0 -3)
+fn n2(I I)->I:(if (@n1 $0 $1) $0 -1)
+fn n3(I I)->I:(smod_or 255 $1 (@n2 $0 $1))
+fn n4(I I)->I:(w- (@n0 $0 $1) (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -12)) (assert (== (@f -3 5) 2)) (assert (== (@f 0 0) 1)) (assert (== (@f 1 1) 2)))

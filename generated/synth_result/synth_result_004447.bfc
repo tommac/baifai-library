@@ -1,0 +1,11 @@
+!bf2 synth_result_004447
+; Compute (ok (w+ (bxor (sadd b b) a) (sel (> b -8) (sadd a a) a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 $1)
+fn n1(I I)->I:(bxor (@n0 $0 $1) $0)
+fn n2(I I)->B:(> $1 -8)
+fn n3(I I)->I:(sadd $0 $0)
+fn n4(I I)->I:(sel (@n2 $0 $1) (@n3 $0 $1) $0)
+fn n5(I I)->I:(w+ (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->R<S,I>:(ok (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -7))) (assert (== (@f -3 5) (ok R<S,I> -15))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 5))))

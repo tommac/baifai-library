@@ -1,0 +1,11 @@
+!bf2 synth_map_005162
+; Replace each element of a list by (w+ (bxor scale (sadd scale 5)) (sadd (if (== element 1) element scale) scale)), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 5)
+fn n1(I I)->I:(bxor $1 (@n0 $0 $1))
+fn n2(I I)->B:(== $0 1)
+fn n3(I I)->I:(if (@n2 $0 $1) $0 $1)
+fn n4(I I)->I:(sadd (@n3 $0 $1) $1)
+fn n5(I I)->I:(w+ (@n1 $0 $1) (@n4 $0 $1))
+fn f([I] I)->[I]:(map $0 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 8))) (assert (== (@f (list I 1 2 3) 3) (list I 15 17 17))) (assert (== (@f (list I -3 0 7) 2) (list I 9 9 9))))

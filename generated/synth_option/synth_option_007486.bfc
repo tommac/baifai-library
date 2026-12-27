@@ -1,0 +1,22 @@
+!bf2 synth_option_007486
+; Compute (if (| (& (== a 5) (& (== b 255) (== a 255))) (! (& (== a -1) (== b 1)))) (some (ssub (sel (<= 11 a) b -1) (w* (sel (== b 7) 5 1) (smul a b)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 5)
+fn n1(I I)->B:(== $1 255)
+fn n2(I I)->B:(== $0 255)
+fn n3(I I)->B:(& (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(& (@n0 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $0 -1)
+fn n6(I I)->B:(== $1 1)
+fn n7(I I)->B:(& (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(! (@n7 $0 $1))
+fn n9(I I)->B:(| (@n4 $0 $1) (@n8 $0 $1))
+fn n10(I I)->B:(<= 11 $0)
+fn n11(I I)->I:(sel (@n10 $0 $1) $1 -1)
+fn n12(I I)->B:(== $1 7)
+fn n13(I I)->I:(sel (@n12 $0 $1) 5 1)
+fn n14(I I)->I:(smul $0 $1)
+fn n15(I I)->I:(w* (@n13 $0 $1) (@n14 $0 $1))
+fn n16(I I)->I:(ssub (@n11 $0 $1) (@n15 $0 $1))
+fn f(I I)->O<I>:(if (@n9 $0 $1) (some (@n16 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -19))) (assert (== (@f -3 5) (some O<I> 14))) (assert (== (@f 0 0) (some O<I> -1))) (assert (== (@f 1 1) (some O<I> -2))))

@@ -1,0 +1,17 @@
+!bf2 synth_result_003717
+; Compute (if (!= (band 31 a) 16) (ok (bor (if (| (== a 255) (== b 63)) (sadd a a) (clamp a -1 1)) (>>> 13 (sel (== a 7) b a)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band 31 $0)
+fn n1(I I)->B:(!= (@n0 $0 $1) 16)
+fn n2(I I)->B:(== $0 255)
+fn n3(I I)->B:(== $1 63)
+fn n4(I I)->B:(| (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(sadd $0 $0)
+fn n6(I I)->I:(clamp $0 -1 1)
+fn n7(I I)->I:(if (@n4 $0 $1) (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(== $0 7)
+fn n9(I I)->I:(sel (@n8 $0 $1) $1 $0)
+fn n10(I I)->I:(>>> 13 (@n9 $0 $1))
+fn n11(I I)->I:(bor (@n7 $0 $1) (@n10 $0 $1))
+fn f(I I)->R<S,I>:(if (@n1 $0 $1) (ok (@n11 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> -1))) (assert (== (@f 0 0) (ok R<S,I> 13))) (assert (== (@f 1 1) (ok R<S,I> 7))))

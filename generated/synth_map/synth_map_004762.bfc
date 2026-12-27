@@ -1,0 +1,13 @@
+!bf2 synth_map_004762
+; Replace each element of a list by (>> (ssub 31 (sel (== scale 11) scale element)) (sdiv_or (smod_or scale scale 0) (bor scale element) (smod_or 2 scale scale))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 11)
+fn n1(I I)->I:(sel (@n0 $0 $1) $1 $0)
+fn n2(I I)->I:(ssub 31 (@n1 $0 $1))
+fn n3(I I)->I:(smod_or $1 $1 0)
+fn n4(I I)->I:(bor $1 $0)
+fn n5(I I)->I:(smod_or 2 $1 $1)
+fn n6(I I)->I:(sdiv_or (@n3 $0 $1) (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(>> (@n2 $0 $1) (@n6 $0 $1))
+fn f([I] I)->[I]:(map $0 @n7 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 30))) (assert (== (@f (list I 1 2 3) 3) (list I 30 29 28))) (assert (== (@f (list I -3 0 7) 2) (list I 34 31 24))))

@@ -1,0 +1,15 @@
+!bf2 synth_result_003787
+; Compute (if (>= (>>> a (clamp a -8 3)) (w- (sel (== b -3) 0 1) (w* b b))) (ok (>>> b (band -8 (w+ b b)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 -8 3)
+fn n1(I I)->I:(>>> $0 (@n0 $0 $1))
+fn n2(I I)->B:(== $1 -3)
+fn n3(I I)->I:(sel (@n2 $0 $1) 0 1)
+fn n4(I I)->I:(w* $1 $1)
+fn n5(I I)->I:(w- (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(>= (@n1 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(w+ $1 $1)
+fn n8(I I)->I:(band -8 (@n7 $0 $1))
+fn n9(I I)->I:(>>> $1 (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n6 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 255))) (assert (== (@f -3 5) (ok R<S,I> 0))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 1))))

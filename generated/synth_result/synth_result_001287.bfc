@@ -1,0 +1,8 @@
+!bf2 synth_result_001287
+; Compute (if (< 1 (band a (sdiv_or a b b))) (ok a) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or $0 $1 $1)
+fn n1(I I)->I:(band $0 (@n0 $0 $1))
+fn n2(I I)->B:(< 1 (@n1 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok $0) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -9))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

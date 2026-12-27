@@ -1,0 +1,16 @@
+!bf2 synth_pair_008505
+; Compute (tup (w+ (b2i (<= a 7)) (clamp (b2i (== a 3)) -8 0)) (sadd (ssub (bxor b a) (smod_or b b 255)) (w* a a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(<= $0 7)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(== $0 3)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->I:(clamp (@n3 $0 $1) -8 0)
+fn n5(I I)->I:(w+ (@n1 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(bxor $1 $0)
+fn n7(I I)->I:(smod_or $1 $1 255)
+fn n8(I I)->I:(ssub (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(w* $0 $0)
+fn n10(I I)->I:(sadd (@n8 $0 $1) (@n9 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 1 90))) (assert (== (@f -3 5) (tup 1 1))) (assert (== (@f 0 0) (tup 1 -255))) (assert (== (@f 1 1) (tup 1 1))))

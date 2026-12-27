@@ -1,0 +1,13 @@
+!bf2 synth_result_000457
+; Compute (if (< (bxor 31 a) (>> b a)) (ok (w* (bor (sel (== a 255) b -1) b) (bxor -1 b))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor 31 $0)
+fn n1(I I)->I:(>> $1 $0)
+fn n2(I I)->B:(< (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 255)
+fn n4(I I)->I:(sel (@n3 $0 $1) $1 -1)
+fn n5(I I)->I:(bor (@n4 $0 $1) $1)
+fn n6(I I)->I:(bxor -1 $1)
+fn n7(I I)->I:(w* (@n5 $0 $1) (@n6 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n7 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> 6))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

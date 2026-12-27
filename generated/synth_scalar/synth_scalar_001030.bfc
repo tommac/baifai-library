@@ -1,0 +1,9 @@
+!bf2 synth_scalar_001030
+; Compute (>> (w+ (smul a b) (smul a a)) 5) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $0 $1)
+fn n1(I I)->I:(smul $0 $0)
+fn n2(I I)->I:(w+ (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(>> (@n2 $0 $1) 5)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 3)) (assert (== (@f -3 5) -1)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

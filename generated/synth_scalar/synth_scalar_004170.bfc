@@ -1,0 +1,10 @@
+!bf2 synth_scalar_004170
+; Compute (bxor (b2i (== a 5)) (ssub -13 (bor a b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 5)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(bor $0 $1)
+fn n3(I I)->I:(ssub -13 (@n2 $0 $1))
+fn n4(I I)->I:(bxor (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -12)) (assert (== (@f -3 5) -10)) (assert (== (@f 0 0) -13)) (assert (== (@f 1 1) -14)))

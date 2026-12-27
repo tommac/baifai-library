@@ -1,0 +1,8 @@
+!bf2 synth_map_006802
+; Replace each element of a list by (smul scale (sadd element (ssub element 11))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 11)
+fn n1(I I)->I:(sadd $0 (@n0 $0 $1))
+fn n2(I I)->I:(smul $1 (@n1 $0 $1))
+fn f([I] I)->[I]:(map $0 @n2 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -18))) (assert (== (@f (list I 1 2 3) 3) (list I -27 -21 -15))) (assert (== (@f (list I -3 0 7) 2) (list I -34 -22 6))))

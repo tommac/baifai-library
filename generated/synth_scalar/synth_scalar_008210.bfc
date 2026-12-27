@@ -1,0 +1,9 @@
+!bf2 synth_scalar_008210
+; Compute (w+ (band (ssub a b) (sadd b a)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(sadd $1 $0)
+fn n2(I I)->I:(band (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(w+ (@n2 $0 $1) $0)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -24)) (assert (== (@f -3 5) -3)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

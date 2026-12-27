@@ -1,0 +1,9 @@
+!bf2 synth_pair_005515
+; Compute (tup b (smod_or 0 b (w- (smod_or b a -3) (sdiv_or b a 63)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 $0 -3)
+fn n1(I I)->I:(sdiv_or $1 $0 63)
+fn n2(I I)->I:(w- (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(smod_or 0 $1 (@n2 $0 $1))
+fn f(I I)->(* I I):(tup $1 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 0))) (assert (== (@f -3 5) (tup 5 0))) (assert (== (@f 0 0) (tup 0 -66))) (assert (== (@f 1 1) (tup 1 0))))

@@ -1,0 +1,12 @@
+!bf2 synth_result_005507
+; Compute (ok (smul (if (& (== a 7) (== a 255)) (band b a) (sadd b b)) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 7)
+fn n1(I I)->B:(== $0 255)
+fn n2(I I)->B:(& (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(band $1 $0)
+fn n4(I I)->I:(sadd $1 $1)
+fn n5(I I)->I:(if (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(smul (@n5 $0 $1) $0)
+fn f(I I)->R<S,I>:(ok (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 36))) (assert (== (@f -3 5) (ok R<S,I> -30))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 2))))

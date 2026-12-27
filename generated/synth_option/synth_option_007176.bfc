@@ -1,0 +1,12 @@
+!bf2 synth_option_007176
+; Compute (if (<= (smod_or (>>> a a) (>> b 63) b) (w+ (w+ b a) b)) (some (w+ 7 a)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 $0)
+fn n1(I I)->I:(>> $1 63)
+fn n2(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) $1)
+fn n3(I I)->I:(w+ $1 $0)
+fn n4(I I)->I:(w+ (@n3 $0 $1) $1)
+fn n5(I I)->B:(<= (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(w+ 7 $0)
+fn f(I I)->O<I>:(if (@n5 $0 $1) (some (@n6 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 4))) (assert (== (@f 0 0) (some O<I> 7))) (assert (== (@f 1 1) (some O<I> 8))))

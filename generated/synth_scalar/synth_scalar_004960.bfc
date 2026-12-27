@@ -1,0 +1,7 @@
+!bf2 synth_scalar_004960
+; Compute (sdiv_or (sadd a a) a a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $0)
+fn n1(I I)->I:(sdiv_or (@n0 $0 $1) $0 $0)
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) 2)) (assert (== (@f -3 5) 2)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 2)))

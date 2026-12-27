@@ -1,0 +1,14 @@
+!bf2 synth_map_000672
+; Replace each element of a list by (bxor (sdiv_or (sel (== element -8) element 7) (>> 3 element) (smul scale scale)) (w- (band element 2) (band element -3))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -8)
+fn n1(I I)->I:(sel (@n0 $0 $1) $0 7)
+fn n2(I I)->I:(>> 3 $0)
+fn n3(I I)->I:(smul $1 $1)
+fn n4(I I)->I:(sdiv_or (@n1 $0 $1) (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(band $0 2)
+fn n6(I I)->I:(band $0 -3)
+fn n7(I I)->I:(w- (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(bxor (@n4 $0 $1) (@n7 $0 $1))
+fn f([I] I)->[I]:(map $0 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -8))) (assert (== (@f (list I 1 2 3) 3) (list I -8 11 8))) (assert (== (@f (list I -3 0 7) 2) (list I 7 2 -7))))

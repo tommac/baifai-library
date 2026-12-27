@@ -1,0 +1,11 @@
+!bf2 synth_pair_007185
+; Compute (tup (w* (bor (if (== a 5) -3 -8) (bor a 16)) (>>> a b)) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 5)
+fn n1(I I)->I:(if (@n0 $0 $1) -3 -8)
+fn n2(I I)->I:(bor $0 16)
+fn n3(I I)->I:(bor (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(>>> $0 $1)
+fn n5(I I)->I:(w* (@n3 $0 $1) (@n4 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) $0)
+test check:(do (assert (== (@f -9 -2) (tup -3 -9))) (assert (== (@f -3 5) (tup -1729382256910270461 -3))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 1))))

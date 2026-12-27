@@ -1,0 +1,14 @@
+!bf2 synth_option_008476
+; Compute (if (== (bor a b) 0) (some (sdiv_or (>> -6 (b2i (== a 2))) 2 (w+ a (b2i (== a 3))))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $0 $1)
+fn n1(I I)->B:(== (@n0 $0 $1) 0)
+fn n2(I I)->B:(== $0 2)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->I:(>> -6 (@n3 $0 $1))
+fn n5(I I)->B:(== $0 3)
+fn n6(I I)->I:(b2i (@n5 $0 $1))
+fn n7(I I)->I:(w+ $0 (@n6 $0 $1))
+fn n8(I I)->I:(sdiv_or (@n4 $0 $1) 2 (@n7 $0 $1))
+fn f(I I)->O<I>:(if (@n1 $0 $1) (some (@n8 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> -3))) (assert (== (@f 1 1) (none O<I>))))

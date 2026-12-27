@@ -1,0 +1,8 @@
+!bf2 synth_result_001057
+; Compute (if (>= 3 (sdiv_or b a (>>> a a))) (ok b) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 $0)
+fn n1(I I)->I:(sdiv_or $1 $0 (@n0 $0 $1))
+fn n2(I I)->B:(>= 3 (@n1 $0 $1))
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok $1) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -2))) (assert (== (@f -3 5) (ok R<S,I> 5))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 1))))

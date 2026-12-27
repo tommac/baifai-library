@@ -1,0 +1,11 @@
+!bf2 synth_scalar_007840
+; Compute (smul (band (clamp b 16 31) (ssub a b)) (sadd (sdiv_or b b b) 5)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $1 16 31)
+fn n1(I I)->I:(ssub $0 $1)
+fn n2(I I)->I:(band (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(sdiv_or $1 $1 $1)
+fn n4(I I)->I:(sadd (@n3 $0 $1) 5)
+fn n5(I I)->I:(smul (@n2 $0 $1) (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) 96)) (assert (== (@f -3 5) 96)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

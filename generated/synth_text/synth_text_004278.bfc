@@ -1,0 +1,8 @@
+!bf2 synth_text_004278
+; Compute (sel (== "é" right) (i64_to_str (str_len left)) "0") for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "é" $1)
+fn n1(S S)->S:(i64_to_str (str_len $0))
+fn n2(S S)->S:(sel (@n0 $0 $1) (@n1 $0 $1) "0")
+fn f(S S)->S:(@n2 $0 $1)
+test check:(do (assert (== (@f "" "") "0")) (assert (== (@f "a" "b") "0")) (assert (== (@f "baifai" "é") "6")) (assert (== (@f "0" "a") "0")))

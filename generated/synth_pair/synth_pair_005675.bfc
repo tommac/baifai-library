@@ -1,0 +1,18 @@
+!bf2 synth_pair_005675
+; Compute (tup (>>> (w- (>> -8 b) (w+ 63 a)) a) (if (<= (sel (== a 11) 1 b) a) (w+ (sel (== a 16) b 1) (smod_or a 16 a)) (>> b a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> -8 $1)
+fn n1(I I)->I:(w+ 63 $0)
+fn n2(I I)->I:(w- (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(>>> (@n2 $0 $1) $0)
+fn n4(I I)->B:(== $0 11)
+fn n5(I I)->I:(sel (@n4 $0 $1) 1 $1)
+fn n6(I I)->B:(<= (@n5 $0 $1) $0)
+fn n7(I I)->B:(== $0 16)
+fn n8(I I)->I:(sel (@n7 $0 $1) $1 1)
+fn n9(I I)->I:(smod_or $0 16 $0)
+fn n10(I I)->I:(w+ (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(>> $1 $0)
+fn n12(I I)->I:(if (@n6 $0 $1) (@n10 $0 $1) (@n11 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n12 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 511 -1))) (assert (== (@f -3 5) (tup 7 0))) (assert (== (@f 0 0) (tup -71 1))) (assert (== (@f 1 1) (tup 9223372036854775774 2))))

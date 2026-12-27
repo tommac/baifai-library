@@ -1,0 +1,9 @@
+!bf2 synth_pair_001125
+; Compute (tup a (clamp (sdiv_or (clamp b 2 7) b (>>> a b)) -8 16)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $1 2 7)
+fn n1(I I)->I:(>>> $0 $1)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $1 (@n1 $0 $1))
+fn n3(I I)->I:(clamp (@n2 $0 $1) -8 16)
+fn f(I I)->(* I I):(tup $0 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 -1))) (assert (== (@f -3 5) (tup -3 1))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 2))))

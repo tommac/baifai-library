@@ -1,0 +1,7 @@
+!bf2 synth_map_003052
+; Replace each element of a list by (sdiv_or (bxor scale 255) scale element), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $1 255)
+fn n1(I I)->I:(sdiv_or (@n0 $0 $1) $1 $0)
+fn f([I] I)->[I]:(map $0 @n1 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 126))) (assert (== (@f (list I 1 2 3) 3) (list I 84 84 84))) (assert (== (@f (list I -3 0 7) 2) (list I 126 126 126))))

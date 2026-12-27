@@ -1,0 +1,21 @@
+!bf2 synth_text_003888
+; Compute (sel (& (| (== "0" left) (== "a" left)) (== "0" right)) (if (& (== "é" right) (== "b" right)) (sel (== "é" right) left right) (sel (== "a" right) "-" left)) (sel (! (== "-" left)) left "1")) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "0" $0)
+fn n1(S S)->B:(== "a" $0)
+fn n2(S S)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(S S)->B:(== "0" $1)
+fn n4(S S)->B:(& (@n2 $0 $1) (@n3 $0 $1))
+fn n5(S S)->B:(== "é" $1)
+fn n6(S S)->B:(== "b" $1)
+fn n7(S S)->B:(& (@n5 $0 $1) (@n6 $0 $1))
+fn n8(S S)->S:(sel (@n5 $0 $1) $0 $1)
+fn n9(S S)->B:(== "a" $1)
+fn n10(S S)->S:(sel (@n9 $0 $1) "-" $0)
+fn n11(S S)->S:(if (@n7 $0 $1) (@n8 $0 $1) (@n10 $0 $1))
+fn n12(S S)->B:(== "-" $0)
+fn n13(S S)->B:(! (@n12 $0 $1))
+fn n14(S S)->S:(sel (@n13 $0 $1) $0 "1")
+fn n15(S S)->S:(sel (@n4 $0 $1) (@n11 $0 $1) (@n14 $0 $1))
+fn f(S S)->S:(@n15 $0 $1)
+test check:(do (assert (== (@f "" "") "")) (assert (== (@f "a" "b") "a")) (assert (== (@f "baifai" "é") "baifai")) (assert (== (@f "0" "a") "0")))

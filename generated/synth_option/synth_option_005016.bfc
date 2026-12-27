@@ -1,0 +1,15 @@
+!bf2 synth_option_005016
+; Compute (if (< b (>>> (smul a b) (b2i (== a 31)))) (some (>>> (bxor (w* 31 a) -19) (smul a (ssub b a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $0 $1)
+fn n1(I I)->B:(== $0 31)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(>>> (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(< $1 (@n3 $0 $1))
+fn n5(I I)->I:(w* 31 $0)
+fn n6(I I)->I:(bxor (@n5 $0 $1) -19)
+fn n7(I I)->I:(ssub $1 $0)
+fn n8(I I)->I:(smul $0 (@n7 $0 $1))
+fn n9(I I)->I:(>>> (@n6 $0 $1) (@n8 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n9 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 130))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

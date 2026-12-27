@@ -1,0 +1,11 @@
+!bf2 synth_pair_004885
+; Compute (tup (w* (bor (clamp a 2 5) 11) (w+ (>>> b a) (bor 3 b))) 0) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 2 5)
+fn n1(I I)->I:(bor (@n0 $0 $1) 11)
+fn n2(I I)->I:(>>> $1 $0)
+fn n3(I I)->I:(bor 3 $1)
+fn n4(I I)->I:(w+ (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(w* (@n1 $0 $1) (@n4 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) 0)
+test check:(do (assert (== (@f -9 -2) (tup 5610 0))) (assert (== (@f -3 5) (tup 77 0))) (assert (== (@f 0 0) (tup 33 0))) (assert (== (@f 1 1) (tup 33 0))))

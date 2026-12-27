@@ -1,0 +1,15 @@
+!bf2 synth_map_006002
+; Replace each element of a list by (if (== element 3) (sel (& (== element -8) (== element 0)) scale (sdiv_or scale -3 31)) (>> (smul scale element) (smul element element))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 3)
+fn n1(I I)->B:(== $0 -8)
+fn n2(I I)->B:(== $0 0)
+fn n3(I I)->B:(& (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(sdiv_or $1 -3 31)
+fn n5(I I)->I:(sel (@n3 $0 $1) $1 (@n4 $0 $1))
+fn n6(I I)->I:(smul $1 $0)
+fn n7(I I)->I:(smul $0 $0)
+fn n8(I I)->I:(>> (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(if (@n0 $0 $1) (@n5 $0 $1) (@n8 $0 $1))
+fn f([I] I)->[I]:(map $0 @n9 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 1))) (assert (== (@f (list I 1 2 3) 3) (list I 1 0 -1))) (assert (== (@f (list I -3 0 7) 2) (list I -1 0 0))))

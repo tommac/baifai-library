@@ -1,0 +1,16 @@
+!bf2 synth_pair_003025
+; Compute (tup (smod_or (>>> (ssub 255 a) 255) a (bxor (sel (== a 16) a b) (sel (== a 16) a 7))) (ssub (b2i (== a -1)) (bxor a 2))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub 255 $0)
+fn n1(I I)->I:(>>> (@n0 $0 $1) 255)
+fn n2(I I)->B:(== $0 16)
+fn n3(I I)->I:(sel (@n2 $0 $1) $0 $1)
+fn n4(I I)->I:(sel (@n2 $0 $1) $0 7)
+fn n5(I I)->I:(bxor (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(smod_or (@n1 $0 $1) $0 (@n5 $0 $1))
+fn n7(I I)->B:(== $0 -1)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(bxor $0 2)
+fn n10(I I)->I:(ssub (@n8 $0 $1) (@n9 $0 $1))
+fn f(I I)->(* I I):(tup (@n6 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 11))) (assert (== (@f -3 5) (tup 0 1))) (assert (== (@f 0 0) (tup 7 -2))) (assert (== (@f 1 1) (tup 0 -3))))

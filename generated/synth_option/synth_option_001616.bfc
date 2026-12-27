@@ -1,0 +1,16 @@
+!bf2 synth_option_001616
+; Compute (if (< (w* (w+ a 11) (band b a)) (ssub (ssub 255 b) (sadd b b))) (some (bor (b2i (== a 16)) (smul b -8))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 11)
+fn n1(I I)->I:(band $1 $0)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(ssub 255 $1)
+fn n4(I I)->I:(sadd $1 $1)
+fn n5(I I)->I:(ssub (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(< (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(== $0 16)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(smul $1 -8)
+fn n10(I I)->I:(bor (@n8 $0 $1) (@n9 $0 $1))
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n10 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 16))) (assert (== (@f -3 5) (some O<I> -40))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> -8))))

@@ -1,0 +1,13 @@
+!bf2 synth_pair_005015
+; Compute (tup 3 (sel (> 11 (sadd b -3)) (smul a (if (== b 255) a b)) (ssub b (>> b 1)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 -3)
+fn n1(I I)->B:(> 11 (@n0 $0 $1))
+fn n2(I I)->B:(== $1 255)
+fn n3(I I)->I:(if (@n2 $0 $1) $0 $1)
+fn n4(I I)->I:(smul $0 (@n3 $0 $1))
+fn n5(I I)->I:(>> $1 1)
+fn n6(I I)->I:(ssub $1 (@n5 $0 $1))
+fn n7(I I)->I:(sel (@n1 $0 $1) (@n4 $0 $1) (@n6 $0 $1))
+fn f(I I)->(* I I):(tup 3 (@n7 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 3 18))) (assert (== (@f -3 5) (tup 3 -15))) (assert (== (@f 0 0) (tup 3 0))) (assert (== (@f 1 1) (tup 3 1))))

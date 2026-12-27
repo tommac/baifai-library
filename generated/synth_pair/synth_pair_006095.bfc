@@ -1,0 +1,12 @@
+!bf2 synth_pair_006095
+; Compute (tup (if (> a (w+ a b)) (ssub 0 (clamp a 2 31)) (sdiv_or (w* a b) 5 0)) 11) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 $1)
+fn n1(I I)->B:(> $0 (@n0 $0 $1))
+fn n2(I I)->I:(clamp $0 2 31)
+fn n3(I I)->I:(ssub 0 (@n2 $0 $1))
+fn n4(I I)->I:(w* $0 $1)
+fn n5(I I)->I:(sdiv_or (@n4 $0 $1) 5 0)
+fn n6(I I)->I:(if (@n1 $0 $1) (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup (@n6 $0 $1) 11)
+test check:(do (assert (== (@f -9 -2) (tup -2 11))) (assert (== (@f -3 5) (tup -3 11))) (assert (== (@f 0 0) (tup 0 11))) (assert (== (@f 1 1) (tup 0 11))))

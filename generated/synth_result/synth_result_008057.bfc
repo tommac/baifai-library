@@ -1,0 +1,16 @@
+!bf2 synth_result_008057
+; Compute (if (< (smul (bxor b a) (b2i (== a 2))) (if (!= 16 a) (>> a b) (sadd a b))) (ok (>> b (sel (== a 2) b a))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor $1 $0)
+fn n1(I I)->B:(== $0 2)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(smul (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(!= 16 $0)
+fn n5(I I)->I:(>> $0 $1)
+fn n6(I I)->I:(sadd $0 $1)
+fn n7(I I)->I:(if (@n4 $0 $1) (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(< (@n3 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(sel (@n1 $0 $1) $1 $0)
+fn n10(I I)->I:(>> $1 (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n8 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

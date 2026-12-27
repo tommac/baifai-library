@@ -1,0 +1,10 @@
+!bf2 synth_scalar_005840
+; Compute (bor (sel (< a b) (>>> a a) a) (bor a 16)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(< $0 $1)
+fn n1(I I)->I:(>>> $0 $0)
+fn n2(I I)->I:(sel (@n0 $0 $1) (@n1 $0 $1) $0)
+fn n3(I I)->I:(bor $0 16)
+fn n4(I I)->I:(bor (@n2 $0 $1) (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -1)) (assert (== (@f -3 5) -1)) (assert (== (@f 0 0) 16)) (assert (== (@f 1 1) 17)))

@@ -1,0 +1,17 @@
+!bf2 synth_result_002617
+; Compute (if (< (>>> (w* b b) (>>> a b)) (sdiv_or a (sel (== a 7) b a) (sadd a -3))) (ok (>>> (>>> a a) (sdiv_or 1 (smul 7 b) 0))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $1)
+fn n1(I I)->I:(>>> $0 $1)
+fn n2(I I)->I:(>>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 7)
+fn n4(I I)->I:(sel (@n3 $0 $1) $1 $0)
+fn n5(I I)->I:(sadd $0 -3)
+fn n6(I I)->I:(sdiv_or $0 (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(< (@n2 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(>>> $0 $0)
+fn n9(I I)->I:(smul 7 $1)
+fn n10(I I)->I:(sdiv_or 1 (@n9 $0 $1) 0)
+fn n11(I I)->I:(>>> (@n8 $0 $1) (@n10 $0 $1))
+fn f(I I)->R<S,I>:(if (@n7 $0 $1) (ok (@n11 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 511))) (assert (== (@f -3 5) (ok R<S,I> 7))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

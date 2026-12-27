@@ -1,0 +1,9 @@
+!bf2 synth_scalar_001920
+; Compute (w+ (bxor -8 a) (w* (sadd b 1) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor -8 $0)
+fn n1(I I)->I:(sadd $1 1)
+fn n2(I I)->I:(w* (@n1 $0 $1) $0)
+fn n3(I I)->I:(w+ (@n0 $0 $1) (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 24)) (assert (== (@f -3 5) -13)) (assert (== (@f 0 0) -8)) (assert (== (@f 1 1) -5)))

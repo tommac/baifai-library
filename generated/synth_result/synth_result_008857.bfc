@@ -1,0 +1,16 @@
+!bf2 synth_result_008857
+; Compute (if (>= (w* (w+ 63 b) (clamp a 0 5)) 0) (ok (smod_or a (w* (b2i (== b 0)) (sdiv_or a 5 b)) (clamp (clamp a -1 2) -8 0))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ 63 $1)
+fn n1(I I)->I:(clamp $0 0 5)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(>= (@n2 $0 $1) 0)
+fn n4(I I)->B:(== $1 0)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(sdiv_or $0 5 $1)
+fn n7(I I)->I:(w* (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(clamp $0 -1 2)
+fn n9(I I)->I:(clamp (@n8 $0 $1) -8 0)
+fn n10(I I)->I:(smod_or $0 (@n7 $0 $1) (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> -1))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (ok R<S,I> 0))))

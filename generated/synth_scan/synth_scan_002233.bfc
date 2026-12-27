@@ -1,0 +1,9 @@
+!bf2 synth_scan_002233
+; List every accumulator of a fold from the start value scale, where each element turns accumulator into (>>> (w* element -263) (band (>> scale accumulator) accumulator)).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(w* $1 -263)
+fn n1(I I I)->I:(>> $2 $0)
+fn n2(I I I)->I:(band (@n1 $0 $1 $2) $0)
+fn n3(I I I)->I:(>>> (@n0 $0 $1 $2) (@n2 $0 $1 $2))
+fn f([I] I)->[I]:(scan $0 $1 @n3 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -263))) (assert (== (@f (list I 1 2 3) 3) (list I -263 -526 -789))) (assert (== (@f (list I -3 0 7) 2) (list I 789 0 -1841))))

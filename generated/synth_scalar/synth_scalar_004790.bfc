@@ -1,0 +1,9 @@
+!bf2 synth_scalar_004790
+; Compute (ssub (sdiv_or (w+ a 63) b (sadd 16 a)) 5) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 63)
+fn n1(I I)->I:(sadd 16 $0)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $1 (@n1 $0 $1))
+fn n3(I I)->I:(ssub (@n2 $0 $1) 5)
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) -32)) (assert (== (@f -3 5) 7)) (assert (== (@f 0 0) 11)) (assert (== (@f 1 1) 59)))

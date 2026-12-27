@@ -1,0 +1,16 @@
+!bf2 synth_option_002696
+; Compute (if (<= (if (! (== a 1)) b 16) (w- 5 (if (== b 5) b 0))) (some (>>> (ssub 11 (bor a b)) (sdiv_or b a 5))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 1)
+fn n1(I I)->B:(! (@n0 $0 $1))
+fn n2(I I)->I:(if (@n1 $0 $1) $1 16)
+fn n3(I I)->B:(== $1 5)
+fn n4(I I)->I:(if (@n3 $0 $1) $1 0)
+fn n5(I I)->I:(w- 5 (@n4 $0 $1))
+fn n6(I I)->B:(<= (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(bor $0 $1)
+fn n8(I I)->I:(ssub 11 (@n7 $0 $1))
+fn n9(I I)->I:(sdiv_or $1 $0 5)
+fn n10(I I)->I:(>>> (@n8 $0 $1) (@n9 $0 $1))
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n10 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 12))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

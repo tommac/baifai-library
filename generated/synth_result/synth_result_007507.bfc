@@ -1,0 +1,12 @@
+!bf2 synth_result_007507
+; Compute (if (> (sdiv_or (sadd a b) (w- a 11) b) (smul (>>> 16 a) (w* b 5))) (ok b) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $1)
+fn n1(I I)->I:(w- $0 11)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) (@n1 $0 $1) $1)
+fn n3(I I)->I:(>>> 16 $0)
+fn n4(I I)->I:(w* $1 5)
+fn n5(I I)->I:(smul (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(> (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->R<S,I>:(if (@n6 $0 $1) (ok $1) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

@@ -45,6 +45,29 @@ The final guest-validation run is [`validation/run-014/`](validation/run-014/). 
 
 See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
 
+## Generated programs
+
+[`generated/`](generated/) holds **8,954 more programs, all proven**, in ten folders by kind. A program generator wrote them. They are kept apart from the 1,105 above: they are not in the counts above, in `verified.json` or on [baifai.dev/library](https://baifai.dev/library/). [`generated/verified.json`](generated/verified.json) lists them with their hashes and program IDs.
+
+| Folder | Programs | What `f` takes |
+|---|---:|---|
+| `synth_bytes` | 883 | two byte strings |
+| `synth_filter` | 908 | a list of integers and an integer |
+| `synth_fold` | 907 | a list of integers and an integer |
+| `synth_map` | 909 | a list of integers and an integer |
+| `synth_option` | 882 | two integers, gives an option |
+| `synth_pair` | 882 | two integers, gives a pair |
+| `synth_result` | 883 | two integers, gives a result |
+| `synth_scalar` | 908 | two integers |
+| `synth_scan` | 909 | a list of integers and an integer |
+| `synth_text` | 883 | two texts |
+| **Total** | **8,954** | |
+
+- **What they are.** Each one computes a random expression, split into helper functions `n0`, `n1`, … that `f` combines. The second line describes it, and one test checks four inputs. They show the syntax, the types and the operators in many combinations. They are not examples of how to design a program: for that, learn from the 1,105.
+- **Checked by the same rules.** `python3 -B tools/verify.py --generated` applies every rule above. A generated program may not copy the name or the code of a program in the library. All 8,954 pass `baifai build-total` with the toolchain in `toolchain.json`.
+- **Repaired, with the same results.** The generator's first versions had no description and steps that always give the same value, such as `(ssub $0 $0)` or `(bor $1 $1)`. A repair written in BAIFAI replaced each such step by its value, merged helpers that did the same and added the description. Every repaired program gives the same results as the generator's version on 81 to 529 pairs of inputs, the largest and smallest integers included.
+- **For training.** The MIT License and the invitation below cover them too. They add breadth, not judgement: weigh the 1,105 more where that matters.
+
 ## For AI training
 
 - **Permission.** The MIT License allows training, fine-tuning, evaluation and retrieval, for any purpose, commercial or not. We want models to learn from this code.
@@ -74,6 +97,7 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 
 - `<category>/<name>.bfc`: the programs. A leading number such as `0042_` only orders files.
 - `verified.json`: the programs that passed, the compiler that built them, and the rejected files with their reasons.
+- `generated/<kind>/<name>.bfc`: 8,954 generated programs, and `generated/verified.json`, their manifest (see [Generated programs](#generated-programs)).
 - `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.

@@ -1,0 +1,12 @@
+!bf2 synth_scalar_002140
+; Compute (band (>> (ssub -8 a) (>> b b)) (sdiv_or 263 (smul b a) (w- a 7))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub -8 $0)
+fn n1(I I)->I:(>> $1 $1)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(smul $1 $0)
+fn n4(I I)->I:(w- $0 7)
+fn n5(I I)->I:(sdiv_or 263 (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(band (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->I:(@n6 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) -21)) (assert (== (@f 0 0) -8)) (assert (== (@f 1 1) 263)))

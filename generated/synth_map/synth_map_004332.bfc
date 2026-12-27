@@ -1,0 +1,10 @@
+!bf2 synth_map_004332
+; Replace each element of a list by (w* (w- (w* scale element) (b2i (== element 2))) 2), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $0)
+fn n1(I I)->B:(== $0 2)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(w- (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(w* (@n3 $0 $1) 2)
+fn f([I] I)->[I]:(map $0 @n4 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 4))) (assert (== (@f (list I 1 2 3) 3) (list I 6 10 18))) (assert (== (@f (list I -3 0 7) 2) (list I -12 0 28))))

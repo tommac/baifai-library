@@ -1,0 +1,14 @@
+!bf2 synth_map_006442
+; Replace each element of a list by (w+ (clamp (b2i (== scale 16)) 16 31) (sel (! (== element 5)) (sadd element scale) (sadd scale 16))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 16)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(clamp (@n1 $0 $1) 16 31)
+fn n3(I I)->B:(== $0 5)
+fn n4(I I)->B:(! (@n3 $0 $1))
+fn n5(I I)->I:(sadd $0 $1)
+fn n6(I I)->I:(sadd $1 16)
+fn n7(I I)->I:(sel (@n4 $0 $1) (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(w+ (@n2 $0 $1) (@n7 $0 $1))
+fn f([I] I)->[I]:(map $0 @n8 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 19))) (assert (== (@f (list I 1 2 3) 3) (list I 20 21 22))) (assert (== (@f (list I -3 0 7) 2) (list I 15 18 25))))

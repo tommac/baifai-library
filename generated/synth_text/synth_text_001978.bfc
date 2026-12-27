@@ -1,0 +1,8 @@
+!bf2 synth_text_001978
+; Compute (if (!= right left) (str_concat right right) "a") for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(!= $1 $0)
+fn n1(S S)->S:(str_concat $1 $1)
+fn n2(S S)->S:(if (@n0 $0 $1) (@n1 $0 $1) "a")
+fn f(S S)->S:(@n2 $0 $1)
+test check:(do (assert (== (@f "" "") "a")) (assert (== (@f "a" "b") "bb")) (assert (== (@f "baifai" "é") "éé")) (assert (== (@f "0" "a") "aa")))

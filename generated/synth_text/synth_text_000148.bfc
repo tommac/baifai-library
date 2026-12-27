@@ -1,0 +1,10 @@
+!bf2 synth_text_000148
+; Compute (if (| (== "" left) (== "a" left)) right (i64_to_str (str_len right))) for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "" $0)
+fn n1(S S)->B:(== "a" $0)
+fn n2(S S)->B:(| (@n0 $0 $1) (@n1 $0 $1))
+fn n3(S S)->S:(i64_to_str (str_len $1))
+fn n4(S S)->S:(if (@n2 $0 $1) $1 (@n3 $0 $1))
+fn f(S S)->S:(@n4 $0 $1)
+test check:(do (assert (== (@f "" "") "")) (assert (== (@f "a" "b") "b")) (assert (== (@f "baifai" "é") "2")) (assert (== (@f "0" "a") "1")))

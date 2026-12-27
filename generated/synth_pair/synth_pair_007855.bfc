@@ -1,0 +1,8 @@
+!bf2 synth_pair_007855
+; Compute (tup a (w* b (clamp (w* a b) 1 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $0 $1)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 1 11)
+fn n2(I I)->I:(w* $1 (@n1 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 -22))) (assert (== (@f -3 5) (tup -3 5))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 1))))

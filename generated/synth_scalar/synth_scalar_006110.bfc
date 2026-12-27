@@ -1,0 +1,14 @@
+!bf2 synth_scalar_006110
+; Compute (sdiv_or (w* (w+ 63 a) a) (smod_or (smod_or 11 a a) (clamp a 2 16) 0) (>> a (b2i (== b 5)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ 63 $0)
+fn n1(I I)->I:(w* (@n0 $0 $1) $0)
+fn n2(I I)->I:(smod_or 11 $0 $0)
+fn n3(I I)->I:(clamp $0 2 16)
+fn n4(I I)->I:(smod_or (@n2 $0 $1) (@n3 $0 $1) 0)
+fn n5(I I)->B:(== $1 5)
+fn n6(I I)->I:(b2i (@n5 $0 $1))
+fn n7(I I)->I:(>> $0 (@n6 $0 $1))
+fn n8(I I)->I:(sdiv_or (@n1 $0 $1) (@n4 $0 $1) (@n7 $0 $1))
+fn f(I I)->I:(@n8 $0 $1)
+test check:(do (assert (== (@f -9 -2) -9)) (assert (== (@f -3 5) -2)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

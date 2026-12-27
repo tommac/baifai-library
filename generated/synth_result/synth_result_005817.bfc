@@ -1,0 +1,15 @@
+!bf2 synth_result_005817
+; Compute (if (>= (if (> a b) (ssub a b) -189) b) (ok (bor (w+ (>>> b -1) (sadd a 16)) (sdiv_or a a (w* b 2)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(> $0 $1)
+fn n1(I I)->I:(ssub $0 $1)
+fn n2(I I)->I:(if (@n0 $0 $1) (@n1 $0 $1) -189)
+fn n3(I I)->B:(>= (@n2 $0 $1) $1)
+fn n4(I I)->I:(>>> $1 -1)
+fn n5(I I)->I:(sadd $0 16)
+fn n6(I I)->I:(w+ (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(w* $1 2)
+fn n8(I I)->I:(sdiv_or $0 $0 (@n7 $0 $1))
+fn n9(I I)->I:(bor (@n6 $0 $1) (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

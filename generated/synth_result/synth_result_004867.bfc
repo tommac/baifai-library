@@ -1,0 +1,16 @@
+!bf2 synth_result_004867
+; Compute (if (< (smul a (sadd -3 a)) (>>> (smod_or a 31 a) b)) (ok (bor (b2i (== 5 b)) (sel (!= b 2) (ssub b 5) b))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd -3 $0)
+fn n1(I I)->I:(smul $0 (@n0 $0 $1))
+fn n2(I I)->I:(smod_or $0 31 $0)
+fn n3(I I)->I:(>>> (@n2 $0 $1) $1)
+fn n4(I I)->B:(< (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== 5 $1)
+fn n6(I I)->I:(b2i (@n5 $0 $1))
+fn n7(I I)->B:(!= $1 2)
+fn n8(I I)->I:(ssub $1 5)
+fn n9(I I)->I:(sel (@n7 $0 $1) (@n8 $0 $1) $1)
+fn n10(I I)->I:(bor (@n6 $0 $1) (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (ok R<S,I> 1))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> -4))))

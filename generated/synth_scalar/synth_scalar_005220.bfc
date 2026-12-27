@@ -1,0 +1,16 @@
+!bf2 synth_scalar_005220
+; Compute (sdiv_or (>> (w* b a) (ssub -8 b)) (>> b (if (== b 3) a b)) (sadd (b2i (== a -8)) (w* 2 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $0)
+fn n1(I I)->I:(ssub -8 $1)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $1 3)
+fn n4(I I)->I:(if (@n3 $0 $1) $0 $1)
+fn n5(I I)->I:(>> $1 (@n4 $0 $1))
+fn n6(I I)->B:(== $0 -8)
+fn n7(I I)->I:(b2i (@n6 $0 $1))
+fn n8(I I)->I:(w* 2 $0)
+fn n9(I I)->I:(sadd (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(sdiv_or (@n2 $0 $1) (@n5 $0 $1) (@n9 $0 $1))
+fn f(I I)->I:(@n10 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) -6)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 2)))

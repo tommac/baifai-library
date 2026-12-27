@@ -1,0 +1,10 @@
+!bf2 synth_text_000938
+; Compute (if (& (== "é" right) (! (== "b" left))) "7" "é") for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->B:(== "é" $1)
+fn n1(S S)->B:(== "b" $0)
+fn n2(S S)->B:(! (@n1 $0 $1))
+fn n3(S S)->B:(& (@n0 $0 $1) (@n2 $0 $1))
+fn n4(S S)->S:(if (@n3 $0 $1) "7" "é")
+fn f(S S)->S:(@n4 $0 $1)
+test check:(do (assert (== (@f "" "") "é")) (assert (== (@f "a" "b") "é")) (assert (== (@f "baifai" "é") "7")) (assert (== (@f "0" "a") "é")))

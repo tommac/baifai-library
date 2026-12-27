@@ -1,0 +1,12 @@
+!bf2 synth_pair_002235
+; Compute (tup a (sadd (if (!= a 1) a (>> a a)) (bor a (b2i (== b 63))))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(!= $0 1)
+fn n1(I I)->I:(>> $0 $0)
+fn n2(I I)->I:(if (@n0 $0 $1) $0 (@n1 $0 $1))
+fn n3(I I)->B:(== $1 63)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(bor $0 (@n4 $0 $1))
+fn n6(I I)->I:(sadd (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 -18))) (assert (== (@f -3 5) (tup -3 -6))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 1))))

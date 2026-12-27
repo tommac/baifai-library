@@ -1,0 +1,15 @@
+!bf2 synth_scalar_003020
+; Compute (sdiv_or (sdiv_or (sadd a a) -1 (band b a)) (w- (bor a b) (smod_or b a a)) (smul (ssub 1 a) (ssub a 7))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $0)
+fn n1(I I)->I:(band $1 $0)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) -1 (@n1 $0 $1))
+fn n3(I I)->I:(bor $0 $1)
+fn n4(I I)->I:(smod_or $1 $0 $0)
+fn n5(I I)->I:(w- (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(ssub 1 $0)
+fn n7(I I)->I:(ssub $0 7)
+fn n8(I I)->I:(smul (@n6 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(sdiv_or (@n2 $0 $1) (@n5 $0 $1) (@n8 $0 $1))
+fn f(I I)->I:(@n9 $0 $1)
+test check:(do (assert (== (@f -9 -2) 18)) (assert (== (@f -3 5) -1)) (assert (== (@f 0 0) -7)) (assert (== (@f 1 1) -2)))

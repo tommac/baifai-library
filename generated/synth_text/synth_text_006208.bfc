@@ -1,0 +1,5 @@
+!bf2 synth_text_006208
+; Compute "-" for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn f(S S)->S:"-"
+test check:(do (assert (== (@f "" "") "-")) (assert (== (@f "a" "b") "-")) (assert (== (@f "baifai" "é") "-")) (assert (== (@f "0" "a") "-")))

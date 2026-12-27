@@ -1,0 +1,7 @@
+!bf2 synth_option_002716
+; Compute (if (>= a (ssub 11 a)) (some -1) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub 11 $0)
+fn n1(I I)->B:(>= $0 (@n0 $0 $1))
+fn f(I I)->O<I>:(if (@n1 $0 $1) (some -1) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

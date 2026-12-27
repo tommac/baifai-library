@@ -1,0 +1,11 @@
+!bf2 synth_scan_005663
+; List every accumulator of a fold from the start value scale, where each element turns accumulator into (band (sdiv_or 11 element 31) (sadd (w- element 11) (sel (== element -1) element accumulator))).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(sdiv_or 11 $1 31)
+fn n1(I I I)->I:(w- $1 11)
+fn n2(I I I)->B:(== $1 -1)
+fn n3(I I I)->I:(sel (@n2 $0 $1 $2) $1 $0)
+fn n4(I I I)->I:(sadd (@n1 $0 $1 $2) (@n3 $0 $1 $2))
+fn n5(I I I)->I:(band (@n0 $0 $1 $2) (@n4 $0 $1 $2))
+fn f([I] I)->[I]:(scan $0 $1 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 8))) (assert (== (@f (list I 1 2 3) 3) (list I 9 0 0))) (assert (== (@f (list I -3 0 7) 2) (list I -12 9 1))))

@@ -1,0 +1,10 @@
+!bf2 synth_pair_004605
+; Compute (tup (w+ (smul (sadd a b) b) (>>> (smul b a) 10)) 2) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 $1)
+fn n1(I I)->I:(smul (@n0 $0 $1) $1)
+fn n2(I I)->I:(smul $1 $0)
+fn n3(I I)->I:(>>> (@n2 $0 $1) 10)
+fn n4(I I)->I:(w+ (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->(* I I):(tup (@n4 $0 $1) 2)
+test check:(do (assert (== (@f -9 -2) (tup 22 2))) (assert (== (@f -3 5) (tup 18014398509481993 2))) (assert (== (@f 0 0) (tup 0 2))) (assert (== (@f 1 1) (tup 2 2))))

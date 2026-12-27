@@ -1,0 +1,13 @@
+!bf2 synth_option_000826
+; Compute (if (== b -1) (some (bor (ssub (w* -1 b) (sadd 1 a)) (clamp (sel (== b 11) 63 a) 5 31))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 -1)
+fn n1(I I)->I:(w* -1 $1)
+fn n2(I I)->I:(sadd 1 $0)
+fn n3(I I)->I:(ssub (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 11)
+fn n5(I I)->I:(sel (@n4 $0 $1) 63 $0)
+fn n6(I I)->I:(clamp (@n5 $0 $1) 5 31)
+fn n7(I I)->I:(bor (@n3 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n0 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

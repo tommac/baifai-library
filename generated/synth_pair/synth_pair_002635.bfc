@@ -1,0 +1,16 @@
+!bf2 synth_pair_002635
+; Compute (tup (bxor a (sdiv_or (clamp a 0 3) 16 (w+ 16 a))) (sadd (bor (smod_or -8 b b) (w* b a)) (clamp (b2i (== a 31)) 1 16))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $0 0 3)
+fn n1(I I)->I:(w+ 16 $0)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) 16 (@n1 $0 $1))
+fn n3(I I)->I:(bxor $0 (@n2 $0 $1))
+fn n4(I I)->I:(smod_or -8 $1 $1)
+fn n5(I I)->I:(w* $1 $0)
+fn n6(I I)->I:(bor (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(== $0 31)
+fn n8(I I)->I:(b2i (@n7 $0 $1))
+fn n9(I I)->I:(clamp (@n8 $0 $1) 1 16)
+fn n10(I I)->I:(sadd (@n6 $0 $1) (@n9 $0 $1))
+fn f(I I)->(* I I):(tup (@n3 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 19))) (assert (== (@f -3 5) (tup -3 -2))) (assert (== (@f 0 0) (tup 0 1))) (assert (== (@f 1 1) (tup 1 2))))

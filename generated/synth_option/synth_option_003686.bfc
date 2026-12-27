@@ -1,0 +1,8 @@
+!bf2 synth_option_003686
+; Compute (some (band (>> (>> b 7) 3) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $1 7)
+fn n1(I I)->I:(>> (@n0 $0 $1) 3)
+fn n2(I I)->I:(band (@n1 $0 $1) $0)
+fn f(I I)->O<I>:(some (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -9))) (assert (== (@f -3 5) (some O<I> 0))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

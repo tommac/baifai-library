@@ -1,0 +1,6 @@
+!bf2 synth_pair_001325
+; Compute (tup (ssub b a) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 $0)
+fn f(I I)->(* I I):(tup (@n0 $0 $1) $0)
+test check:(do (assert (== (@f -9 -2) (tup 7 -9))) (assert (== (@f -3 5) (tup 8 -3))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 1))))

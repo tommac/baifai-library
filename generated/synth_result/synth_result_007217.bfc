@@ -1,0 +1,10 @@
+!bf2 synth_result_007217
+; Compute (if (== a 1) (ok (sdiv_or (smul a 11) a (>>> 2805 (band 31 b)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 1)
+fn n1(I I)->I:(smul $0 11)
+fn n2(I I)->I:(band 31 $1)
+fn n3(I I)->I:(>>> 2805 (@n2 $0 $1))
+fn n4(I I)->I:(sdiv_or (@n1 $0 $1) $0 (@n3 $0 $1))
+fn f(I I)->R<S,I>:(if (@n0 $0 $1) (ok (@n4 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 11))))

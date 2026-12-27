@@ -1,0 +1,9 @@
+!bf2 synth_fold_003391
+; Fold a list from the start value scale, where each element turns accumulator into (sdiv_or (sdiv_or (ssub element accumulator) (>> -3 element) 3) scale scale).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(ssub $1 $0)
+fn n1(I I I)->I:(>> -3 $1)
+fn n2(I I I)->I:(sdiv_or (@n0 $0 $1 $2) (@n1 $0 $1 $2) 3)
+fn n3(I I I)->I:(sdiv_or (@n2 $0 $1 $2) $2 $2)
+fn f([I] I)->I:(fold $0 $1 @n3 $1)
+test check:(do (assert (== (@f (list_new I) 0) 0)) (assert (== (@f (list I 1) 2) 0)) (assert (== (@f (list I 1 2 3) 3) -1)) (assert (== (@f (list I -3 0 7) 2) -3)))

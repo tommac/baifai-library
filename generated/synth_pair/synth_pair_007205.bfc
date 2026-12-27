@@ -1,0 +1,14 @@
+!bf2 synth_pair_007205
+; Compute (tup (w- (w* (ssub a b) (clamp b 7 16)) (sadd (smod_or 31 b b) -8)) (w+ b (bor (>>> a b) -8))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(clamp $1 7 16)
+fn n2(I I)->I:(w* (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(smod_or 31 $1 $1)
+fn n4(I I)->I:(sadd (@n3 $0 $1) -8)
+fn n5(I I)->I:(w- (@n2 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(>>> $0 $1)
+fn n7(I I)->I:(bor (@n6 $0 $1) -8)
+fn n8(I I)->I:(w+ $1 (@n7 $0 $1))
+fn f(I I)->(* I I):(tup (@n5 $0 $1) (@n8 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -42 -7))) (assert (== (@f -3 5) (tup -49 4))) (assert (== (@f 0 0) (tup 8 -8))) (assert (== (@f 1 1) (tup 8 -7))))

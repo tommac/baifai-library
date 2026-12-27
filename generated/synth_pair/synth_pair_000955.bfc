@@ -1,0 +1,12 @@
+!bf2 synth_pair_000955
+; Compute (tup b (w* (smul (>> b b) (>> b a)) (if (> a b) 9 (bor 2 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $1 $1)
+fn n1(I I)->I:(>> $1 $0)
+fn n2(I I)->I:(smul (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(> $0 $1)
+fn n4(I I)->I:(bor 2 $1)
+fn n5(I I)->I:(if (@n3 $0 $1) 9 (@n4 $0 $1))
+fn n6(I I)->I:(w* (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup $1 (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 -2))) (assert (== (@f -3 5) (tup 5 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 0))))

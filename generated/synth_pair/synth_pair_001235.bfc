@@ -1,0 +1,9 @@
+!bf2 synth_pair_001235
+; Compute (tup -256 (w* a (bxor (bxor 63 b) (ssub a b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bxor 63 $1)
+fn n1(I I)->I:(ssub $0 $1)
+fn n2(I I)->I:(bxor (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(w* $0 (@n2 $0 $1))
+fn f(I I)->(* I I):(tup -256 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -256 -504))) (assert (== (@f -3 5) (tup -256 186))) (assert (== (@f 0 0) (tup -256 0))) (assert (== (@f 1 1) (tup -256 62))))

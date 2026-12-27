@@ -1,0 +1,19 @@
+!bf2 synth_pair_000535
+; Compute (tup (sdiv_or 7 (sadd (w- b a) (ssub 3 a)) (if (== b 2) (b2i (== b 1)) (smul a b))) (w+ (w- 0 a) (w+ (b2i (== b -3)) 31))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $1 $0)
+fn n1(I I)->I:(ssub 3 $0)
+fn n2(I I)->I:(sadd (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $1 2)
+fn n4(I I)->B:(== $1 1)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(smul $0 $1)
+fn n7(I I)->I:(if (@n3 $0 $1) (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(sdiv_or 7 (@n2 $0 $1) (@n7 $0 $1))
+fn n9(I I)->I:(w- 0 $0)
+fn n10(I I)->B:(== $1 -3)
+fn n11(I I)->I:(b2i (@n10 $0 $1))
+fn n12(I I)->I:(w+ (@n11 $0 $1) 31)
+fn n13(I I)->I:(w+ (@n9 $0 $1) (@n12 $0 $1))
+fn f(I I)->(* I I):(tup (@n8 $0 $1) (@n13 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 40))) (assert (== (@f -3 5) (tup 0 34))) (assert (== (@f 0 0) (tup 2 31))) (assert (== (@f 1 1) (tup 3 30))))

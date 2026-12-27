@@ -1,0 +1,14 @@
+!bf2 synth_result_005347
+; Compute (if (!= 0 (band (smod_or b 63 5) (sdiv_or a b a))) (ok (band (smul (smod_or a -8 255) b) (b2i (!= 255 a)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $1 63 5)
+fn n1(I I)->I:(sdiv_or $0 $1 $0)
+fn n2(I I)->I:(band (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(!= 0 (@n2 $0 $1))
+fn n4(I I)->I:(smod_or $0 -8 255)
+fn n5(I I)->I:(smul (@n4 $0 $1) $1)
+fn n6(I I)->B:(!= 255 $0)
+fn n7(I I)->I:(b2i (@n6 $0 $1))
+fn n8(I I)->I:(band (@n5 $0 $1) (@n7 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n8 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> 0))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (ok R<S,I> 1))))

@@ -1,0 +1,12 @@
+!bf2 synth_pair_005155
+; Compute (tup (band -8 (bxor b (>>> b a))) (sadd (smul b b) (ssub (smul b a) a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $1 $0)
+fn n1(I I)->I:(bxor $1 (@n0 $0 $1))
+fn n2(I I)->I:(band -8 (@n1 $0 $1))
+fn n3(I I)->I:(smul $1 $1)
+fn n4(I I)->I:(smul $1 $0)
+fn n5(I I)->I:(ssub (@n4 $0 $1) $0)
+fn n6(I I)->I:(sadd (@n3 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup (@n2 $0 $1) (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -512 31))) (assert (== (@f -3 5) (tup 0 13))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 1))))

@@ -1,0 +1,6 @@
+!bf2 synth_scalar_005800
+; Compute (smod_or 7 a a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or 7 $0 $0)
+fn f(I I)->I:(@n0 $0 $1)
+test check:(do (assert (== (@f -9 -2) 7)) (assert (== (@f -3 5) 1)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 0)))

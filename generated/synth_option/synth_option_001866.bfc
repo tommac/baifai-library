@@ -1,0 +1,12 @@
+!bf2 synth_option_001866
+; Compute (if (<= b (w+ (>>> a 7) (smul 3 b))) (some (smul a (w* 31 (>> a 31)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $0 7)
+fn n1(I I)->I:(smul 3 $1)
+fn n2(I I)->I:(w+ (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(<= $1 (@n2 $0 $1))
+fn n4(I I)->I:(>> $0 31)
+fn n5(I I)->I:(w* 31 (@n4 $0 $1))
+fn n6(I I)->I:(smul $0 (@n5 $0 $1))
+fn f(I I)->O<I>:(if (@n3 $0 $1) (some (@n6 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 279))) (assert (== (@f -3 5) (some O<I> 93))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

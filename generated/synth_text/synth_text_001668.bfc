@@ -1,0 +1,7 @@
+!bf2 synth_text_001668
+; Compute (str_concat (str_concat "-" right) "0") for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn n0(S S)->S:(str_concat "-" $1)
+fn n1(S S)->S:(str_concat (@n0 $0 $1) "0")
+fn f(S S)->S:(@n1 $0 $1)
+test check:(do (assert (== (@f "" "") "-0")) (assert (== (@f "a" "b") "-b0")) (assert (== (@f "baifai" "é") "-é0")) (assert (== (@f "0" "a") "-a0")))

@@ -1,0 +1,10 @@
+!bf2 synth_pair_008795
+; Compute (tup (clamp (smod_or a (>> a 11) b) -8 11) (sadd (sdiv_or b a 16) 7)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 11)
+fn n1(I I)->I:(smod_or $0 (@n0 $0 $1) $1)
+fn n2(I I)->I:(clamp (@n1 $0 $1) -8 11)
+fn n3(I I)->I:(sdiv_or $1 $0 16)
+fn n4(I I)->I:(sadd (@n3 $0 $1) 7)
+fn f(I I)->(* I I):(tup (@n2 $0 $1) (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 0 7))) (assert (== (@f -3 5) (tup 0 6))) (assert (== (@f 0 0) (tup 0 23))) (assert (== (@f 1 1) (tup 1 8))))

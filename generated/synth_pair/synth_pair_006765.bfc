@@ -1,0 +1,12 @@
+!bf2 synth_pair_006765
+; Compute (tup (sadd -265 (sadd b 16)) (w* (band (sel (== a 5) 31 63) b) (clamp b 0 31))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $1 16)
+fn n1(I I)->I:(sadd -265 (@n0 $0 $1))
+fn n2(I I)->B:(== $0 5)
+fn n3(I I)->I:(sel (@n2 $0 $1) 31 63)
+fn n4(I I)->I:(band (@n3 $0 $1) $1)
+fn n5(I I)->I:(clamp $1 0 31)
+fn n6(I I)->I:(w* (@n4 $0 $1) (@n5 $0 $1))
+fn f(I I)->(* I I):(tup (@n1 $0 $1) (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -251 0))) (assert (== (@f -3 5) (tup -244 25))) (assert (== (@f 0 0) (tup -249 0))) (assert (== (@f 1 1) (tup -248 1))))

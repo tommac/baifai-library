@@ -1,0 +1,5 @@
+!bf2 synth_scalar_002590
+; Compute 5 for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn f(I I)->I:5
+test check:(do (assert (== (@f -9 -2) 5)) (assert (== (@f -3 5) 5)) (assert (== (@f 0 0) 5)) (assert (== (@f 1 1) 5)))

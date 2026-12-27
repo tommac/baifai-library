@@ -1,0 +1,7 @@
+!bf2 synth_option_003056
+; Compute (if (!= (ssub a 3) a) (some 63) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 3)
+fn n1(I I)->B:(!= (@n0 $0 $1) $0)
+fn f(I I)->O<I>:(if (@n1 $0 $1) (some 63) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 63))) (assert (== (@f -3 5) (some O<I> 63))) (assert (== (@f 0 0) (some O<I> 63))) (assert (== (@f 1 1) (some O<I> 63))))

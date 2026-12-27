@@ -1,0 +1,7 @@
+!bf2 synth_scalar_001540
+; Compute (smul 31 (bor b a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $1 $0)
+fn n1(I I)->I:(smul 31 (@n0 $0 $1))
+fn f(I I)->I:(@n1 $0 $1)
+test check:(do (assert (== (@f -9 -2) -31)) (assert (== (@f -3 5) -93)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 31)))

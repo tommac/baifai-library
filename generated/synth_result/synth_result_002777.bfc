@@ -1,0 +1,14 @@
+!bf2 synth_result_002777
+; Compute (if (< (clamp (bor a 7) -3 1) (sel (== b 5) a (smul b a))) (ok (sadd (clamp (smod_or b a 7) 2 16) a)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(bor $0 7)
+fn n1(I I)->I:(clamp (@n0 $0 $1) -3 1)
+fn n2(I I)->B:(== $1 5)
+fn n3(I I)->I:(smul $1 $0)
+fn n4(I I)->I:(sel (@n2 $0 $1) $0 (@n3 $0 $1))
+fn n5(I I)->B:(< (@n1 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(smod_or $1 $0 7)
+fn n7(I I)->I:(clamp (@n6 $0 $1) 2 16)
+fn n8(I I)->I:(sadd (@n7 $0 $1) $0)
+fn f(I I)->R<S,I>:(if (@n5 $0 $1) (ok (@n8 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -7))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

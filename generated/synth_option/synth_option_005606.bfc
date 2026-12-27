@@ -1,0 +1,13 @@
+!bf2 synth_option_005606
+; Compute (if (>= (bxor (smod_or a b b) a) (>>> (w* b b) a)) (some (sadd -3 (ssub a (w* b a)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 $1 $1)
+fn n1(I I)->I:(bxor (@n0 $0 $1) $0)
+fn n2(I I)->I:(w* $1 $1)
+fn n3(I I)->I:(>>> (@n2 $0 $1) $0)
+fn n4(I I)->B:(>= (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(w* $1 $0)
+fn n6(I I)->I:(ssub $0 (@n5 $0 $1))
+fn n7(I I)->I:(sadd -3 (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n4 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -30))) (assert (== (@f -3 5) (some O<I> 9))) (assert (== (@f 0 0) (some O<I> -3))) (assert (== (@f 1 1) (some O<I> -3))))

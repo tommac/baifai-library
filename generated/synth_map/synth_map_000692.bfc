@@ -1,0 +1,12 @@
+!bf2 synth_map_000692
+; Replace each element of a list by (w- (sadd 7 (>> element scale)) (sel (!= 255 element) (sadd element scale) (smul scale element))), where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> $0 $1)
+fn n1(I I)->I:(sadd 7 (@n0 $0 $1))
+fn n2(I I)->B:(!= 255 $0)
+fn n3(I I)->I:(sadd $0 $1)
+fn n4(I I)->I:(smul $1 $0)
+fn n5(I I)->I:(sel (@n2 $0 $1) (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(w- (@n1 $0 $1) (@n5 $0 $1))
+fn f([I] I)->[I]:(map $0 @n6 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 4))) (assert (== (@f (list I 1 2 3) 3) (list I 3 2 1))) (assert (== (@f (list I -3 0 7) 2) (list I 7 5 -1))))

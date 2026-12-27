@@ -1,0 +1,13 @@
+!bf2 synth_scalar_004000
+; Compute (sdiv_or 11 (smul (ssub a b) (sadd a b)) (ssub (if (== a -1) a 1) (>>> 11 a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(sadd $0 $1)
+fn n2(I I)->I:(smul (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 -1)
+fn n4(I I)->I:(if (@n3 $0 $1) $0 1)
+fn n5(I I)->I:(>>> 11 $0)
+fn n6(I I)->I:(ssub (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(sdiv_or 11 (@n2 $0 $1) (@n6 $0 $1))
+fn f(I I)->I:(@n7 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 0)) (assert (== (@f 0 0) -10)) (assert (== (@f 1 1) -4)))

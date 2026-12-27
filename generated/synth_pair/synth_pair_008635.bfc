@@ -1,0 +1,7 @@
+!bf2 synth_pair_008635
+; Compute (tup a (w+ b (>>> b -8))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $1 -8)
+fn n1(I I)->I:(w+ $1 (@n0 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n1 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 253))) (assert (== (@f -3 5) (tup -3 5))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 1))))

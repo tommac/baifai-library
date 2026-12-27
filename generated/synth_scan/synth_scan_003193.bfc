@@ -1,0 +1,11 @@
+!bf2 synth_scan_003193
+; List every accumulator of a fold from the start value scale, where each element turns accumulator into (smod_or (w- (w* 63 scale) (smul element accumulator)) accumulator (>>> (sdiv_or element accumulator accumulator) element)).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->I:(w* 63 $2)
+fn n1(I I I)->I:(smul $1 $0)
+fn n2(I I I)->I:(w- (@n0 $0 $1 $2) (@n1 $0 $1 $2))
+fn n3(I I I)->I:(sdiv_or $1 $0 $0)
+fn n4(I I I)->I:(>>> (@n3 $0 $1 $2) $1)
+fn n5(I I I)->I:(smod_or (@n2 $0 $1 $2) $0 (@n4 $0 $1 $2))
+fn f([I] I)->[I]:(scan $0 $1 @n5 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I 0))) (assert (== (@f (list I 1 2 3) 3) (list I 0 0 0))) (assert (== (@f (list I -3 0 7) 2) (list I 0 0 0))))

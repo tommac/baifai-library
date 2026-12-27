@@ -1,0 +1,11 @@
+!bf2 synth_result_002837
+; Compute (if (> 7 (>>> (w- 255 b) -1)) (ok (w+ (bor (bxor 3 a) a) a)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- 255 $1)
+fn n1(I I)->I:(>>> (@n0 $0 $1) -1)
+fn n2(I I)->B:(> 7 (@n1 $0 $1))
+fn n3(I I)->I:(bxor 3 $0)
+fn n4(I I)->I:(bor (@n3 $0 $1) $0)
+fn n5(I I)->I:(w+ (@n4 $0 $1) $0)
+fn f(I I)->R<S,I>:(if (@n2 $0 $1) (ok (@n5 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -18))) (assert (== (@f -3 5) (ok R<S,I> -4))) (assert (== (@f 0 0) (ok R<S,I> 3))) (assert (== (@f 1 1) (ok R<S,I> 4))))

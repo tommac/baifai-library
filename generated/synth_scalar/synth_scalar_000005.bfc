@@ -1,0 +1,10 @@
+!bf2 synth_scalar_000005
+; Compute (w* (bor (>>> b 5) 255) (sdiv_or (band a 63) a 0)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>>> $1 5)
+fn n1(I I)->I:(bor (@n0 $0 $1) 255)
+fn n2(I I)->I:(band $0 63)
+fn n3(I I)->I:(sdiv_or (@n2 $0 $1) $0 0)
+fn n4(I I)->I:(w* (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -3458764513820540922)) (assert (== (@f -3 5) -5100)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 255)))

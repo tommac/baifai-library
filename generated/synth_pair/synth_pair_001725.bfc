@@ -1,0 +1,16 @@
+!bf2 synth_pair_001725
+; Compute (tup (ssub (b2i (>= b a)) (bor (sel (== b 5) b 0) a)) (band (bor (sel (== b 63) b 11) (smod_or 255 a b)) 7)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(>= $1 $0)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(== $1 5)
+fn n3(I I)->I:(sel (@n2 $0 $1) $1 0)
+fn n4(I I)->I:(bor (@n3 $0 $1) $0)
+fn n5(I I)->I:(ssub (@n1 $0 $1) (@n4 $0 $1))
+fn n6(I I)->B:(== $1 63)
+fn n7(I I)->I:(sel (@n6 $0 $1) $1 11)
+fn n8(I I)->I:(smod_or 255 $0 $1)
+fn n9(I I)->I:(bor (@n7 $0 $1) (@n8 $0 $1))
+fn n10(I I)->I:(band (@n9 $0 $1) 7)
+fn f(I I)->(* I I):(tup (@n5 $0 $1) (@n10 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 10 3))) (assert (== (@f -3 5) (tup 4 3))) (assert (== (@f 0 0) (tup 1 3))) (assert (== (@f 1 1) (tup 0 3))))

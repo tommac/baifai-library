@@ -1,0 +1,9 @@
+!bf2 synth_pair_005735
+; Compute (tup 3 (ssub a (sdiv_or a (if (== b 5) 11 255) 0))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 5)
+fn n1(I I)->I:(if (@n0 $0 $1) 11 255)
+fn n2(I I)->I:(sdiv_or $0 (@n1 $0 $1) 0)
+fn n3(I I)->I:(ssub $0 (@n2 $0 $1))
+fn f(I I)->(* I I):(tup 3 (@n3 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 3 -9))) (assert (== (@f -3 5) (tup 3 -3))) (assert (== (@f 0 0) (tup 3 0))) (assert (== (@f 1 1) (tup 3 1))))

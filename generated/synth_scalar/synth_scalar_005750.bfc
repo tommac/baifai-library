@@ -1,0 +1,14 @@
+!bf2 synth_scalar_005750
+; Compute (sel (< (w- b 63) 1) (smod_or 5 (smul b b) (ssub -8 b)) (sdiv_or a (b2i (== a 31)) b)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $1 63)
+fn n1(I I)->B:(< (@n0 $0 $1) 1)
+fn n2(I I)->I:(smul $1 $1)
+fn n3(I I)->I:(ssub -8 $1)
+fn n4(I I)->I:(smod_or 5 (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $0 31)
+fn n6(I I)->I:(b2i (@n5 $0 $1))
+fn n7(I I)->I:(sdiv_or $0 (@n6 $0 $1) $1)
+fn n8(I I)->I:(sel (@n1 $0 $1) (@n4 $0 $1) (@n7 $0 $1))
+fn f(I I)->I:(@n8 $0 $1)
+test check:(do (assert (== (@f -9 -2) 1)) (assert (== (@f -3 5) 5)) (assert (== (@f 0 0) -8)) (assert (== (@f 1 1) 0)))

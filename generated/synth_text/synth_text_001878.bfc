@@ -1,0 +1,5 @@
+!bf2 synth_text_001878
+; Compute "6" for the texts left and right.
+; SPDX-License-Identifier: MIT
+fn f(S S)->S:"6"
+test check:(do (assert (== (@f "" "") "6")) (assert (== (@f "a" "b") "6")) (assert (== (@f "baifai" "é") "6")) (assert (== (@f "0" "a") "6")))

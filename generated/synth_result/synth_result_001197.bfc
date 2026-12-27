@@ -1,0 +1,12 @@
+!bf2 synth_result_001197
+; Compute (if (>= (clamp (ssub b 1) 1 11) (w+ a b)) (ok (bor (smul a (bxor b 11)) b)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $1 1)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 1 11)
+fn n2(I I)->I:(w+ $0 $1)
+fn n3(I I)->B:(>= (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(bxor $1 11)
+fn n5(I I)->I:(smul $0 (@n4 $0 $1))
+fn n6(I I)->I:(bor (@n5 $0 $1) $1)
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n6 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> -41))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

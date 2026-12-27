@@ -1,0 +1,10 @@
+!bf2 synth_pair_001595
+; Compute (tup a (bor 2 (smod_or (sadd a 63) (if (== b 5) 255 b) a))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sadd $0 63)
+fn n1(I I)->B:(== $1 5)
+fn n2(I I)->I:(if (@n1 $0 $1) 255 $1)
+fn n3(I I)->I:(smod_or (@n0 $0 $1) (@n2 $0 $1) $0)
+fn n4(I I)->I:(bor 2 (@n3 $0 $1))
+fn f(I I)->(* I I):(tup $0 (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 2))) (assert (== (@f -3 5) (tup -3 62))) (assert (== (@f 0 0) (tup 0 2))) (assert (== (@f 1 1) (tup 1 2))))

@@ -1,0 +1,16 @@
+!bf2 synth_result_001447
+; Compute (if (& (== (smod_or a -8 a) (sdiv_or -8 a a)) (| (< a 1) (| (== b 0) (== b 31)))) (ok (b2i (== b 63))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 -8 $0)
+fn n1(I I)->I:(sdiv_or -8 $0 $0)
+fn n2(I I)->B:(== (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(< $0 1)
+fn n4(I I)->B:(== $1 0)
+fn n5(I I)->B:(== $1 31)
+fn n6(I I)->B:(| (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(| (@n3 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(& (@n2 $0 $1) (@n7 $0 $1))
+fn n9(I I)->B:(== $1 63)
+fn n10(I I)->I:(b2i (@n9 $0 $1))
+fn f(I I)->R<S,I>:(if (@n8 $0 $1) (ok (@n10 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

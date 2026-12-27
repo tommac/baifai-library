@@ -1,0 +1,10 @@
+!bf2 synth_pair_007265
+; Compute (tup a (>> (w+ (b2i (== b 2)) (sdiv_or a b a)) a)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 2)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(sdiv_or $0 $1 $0)
+fn n3(I I)->I:(w+ (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->I:(>> (@n3 $0 $1) $0)
+fn f(I I)->(* I I):(tup $0 (@n4 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -9 0))) (assert (== (@f -3 5) (tup -3 0))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 0))))

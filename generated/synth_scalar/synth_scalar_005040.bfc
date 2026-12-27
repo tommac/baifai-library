@@ -1,0 +1,10 @@
+!bf2 synth_scalar_005040
+; Compute (bxor (smul (smul a 16) a) (sadd b (smul b 11))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smul $0 16)
+fn n1(I I)->I:(smul (@n0 $0 $1) $0)
+fn n2(I I)->I:(smul $1 11)
+fn n3(I I)->I:(sadd $1 (@n2 $0 $1))
+fn n4(I I)->I:(bxor (@n1 $0 $1) (@n3 $0 $1))
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -1288)) (assert (== (@f -3 5) 172)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 28)))

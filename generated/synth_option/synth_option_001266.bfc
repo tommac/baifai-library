@@ -1,0 +1,13 @@
+!bf2 synth_option_001266
+; Compute (if (<= (sadd a (sdiv_or a -8 a)) 5) (some (w- (>>> 63 (w+ b b)) (bxor 7 (smul a 63)))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or $0 -8 $0)
+fn n1(I I)->I:(sadd $0 (@n0 $0 $1))
+fn n2(I I)->B:(<= (@n1 $0 $1) 5)
+fn n3(I I)->I:(w+ $1 $1)
+fn n4(I I)->I:(>>> 63 (@n3 $0 $1))
+fn n5(I I)->I:(smul $0 63)
+fn n6(I I)->I:(bxor 7 (@n5 $0 $1))
+fn n7(I I)->I:(w- (@n4 $0 $1) (@n6 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n7 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 562))) (assert (== (@f -3 5) (some O<I> 188))) (assert (== (@f 0 0) (some O<I> 56))) (assert (== (@f 1 1) (some O<I> -41))))

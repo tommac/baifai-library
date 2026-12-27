@@ -1,0 +1,22 @@
+!bf2 synth_pair_002715
+; Compute (tup (band (smod_or a (smul a a) (b2i (== a 7))) (bor (w* b a) 9)) (if (! (== b 31)) (sel (& (== b 31) (== a 63)) (smul a a) (smul 2 a)) (ssub (>> a -3) (sadd -1 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $1 31)
+fn n1(I I)->I:(smul $0 $0)
+fn n2(I I)->B:(== $0 7)
+fn n3(I I)->I:(b2i (@n2 $0 $1))
+fn n4(I I)->I:(smod_or $0 (@n1 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(w* $1 $0)
+fn n6(I I)->I:(bor (@n5 $0 $1) 9)
+fn n7(I I)->I:(band (@n4 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(! (@n0 $0 $1))
+fn n9(I I)->B:(== $0 63)
+fn n10(I I)->B:(& (@n0 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(smul 2 $0)
+fn n12(I I)->I:(sel (@n10 $0 $1) (@n1 $0 $1) (@n11 $0 $1))
+fn n13(I I)->I:(>> $0 -3)
+fn n14(I I)->I:(sadd -1 $1)
+fn n15(I I)->I:(ssub (@n13 $0 $1) (@n14 $0 $1))
+fn n16(I I)->I:(if (@n8 $0 $1) (@n12 $0 $1) (@n15 $0 $1))
+fn f(I I)->(* I I):(tup (@n7 $0 $1) (@n16 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup 19 -18))) (assert (== (@f -3 5) (tup -7 -6))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 0 2))))

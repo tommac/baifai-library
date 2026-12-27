@@ -1,0 +1,10 @@
+!bf2 synth_result_004067
+; Compute (if (| (== a 5) (>= (smul b -8) (clamp b -1 2))) (ok a) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 5)
+fn n1(I I)->I:(smul $1 -8)
+fn n2(I I)->I:(clamp $1 -1 2)
+fn n3(I I)->B:(>= (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(| (@n0 $0 $1) (@n3 $0 $1))
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok $0) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -9))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

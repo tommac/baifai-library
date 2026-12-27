@@ -1,0 +1,15 @@
+!bf2 synth_option_004986
+; Compute (if (>= (bor (b2i (== a -8)) (bor b 2)) (w+ (b2i (== b 255)) 7)) (some (b2i (== b 5))) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 -8)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->I:(bor $1 2)
+fn n3(I I)->I:(bor (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== $1 255)
+fn n5(I I)->I:(b2i (@n4 $0 $1))
+fn n6(I I)->I:(w+ (@n5 $0 $1) 7)
+fn n7(I I)->B:(>= (@n3 $0 $1) (@n6 $0 $1))
+fn n8(I I)->B:(== $1 5)
+fn n9(I I)->I:(b2i (@n8 $0 $1))
+fn f(I I)->O<I>:(if (@n7 $0 $1) (some (@n9 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (some O<I> 1))) (assert (== (@f 0 0) (none O<I>))) (assert (== (@f 1 1) (none O<I>))))

@@ -1,0 +1,19 @@
+!bf2 synth_scan_000038
+; List every accumulator of a fold from the start value scale, where each element turns accumulator into (if (| (& (== scale 0) (== element 31)) (! (== accumulator 31))) (smod_or (bor -3 accumulator) (if (== element -8) scale 2) scale) (ssub (w- element accumulator) (clamp accumulator -1 7))).
+; SPDX-License-Identifier: MIT
+fn n0(I I I)->B:(== $2 0)
+fn n1(I I I)->B:(== $1 31)
+fn n2(I I I)->B:(& (@n0 $0 $1 $2) (@n1 $0 $1 $2))
+fn n3(I I I)->B:(== $0 31)
+fn n4(I I I)->B:(! (@n3 $0 $1 $2))
+fn n5(I I I)->B:(| (@n2 $0 $1 $2) (@n4 $0 $1 $2))
+fn n6(I I I)->I:(bor -3 $0)
+fn n7(I I I)->B:(== $1 -8)
+fn n8(I I I)->I:(if (@n7 $0 $1 $2) $2 2)
+fn n9(I I I)->I:(smod_or (@n6 $0 $1 $2) (@n8 $0 $1 $2) $2)
+fn n10(I I I)->I:(w- $1 $0)
+fn n11(I I I)->I:(clamp $0 -1 7)
+fn n12(I I I)->I:(ssub (@n10 $0 $1 $2) (@n11 $0 $1 $2))
+fn n13(I I I)->I:(if (@n5 $0 $1 $2) (@n9 $0 $1 $2) (@n12 $0 $1 $2))
+fn f([I] I)->[I]:(scan $0 $1 @n13 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list I -1))) (assert (== (@f (list I 1 2 3) 3) (list I -1 -1 -1))) (assert (== (@f (list I -3 0 7) 2) (list I -1 -1 -1))))

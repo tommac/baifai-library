@@ -1,0 +1,11 @@
+!bf2 synth_result_006307
+; Compute (if (< a 0) (ok (>> (bxor (b2i (== b -1)) (clamp b -8 7)) a)) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(< $0 0)
+fn n1(I I)->B:(== $1 -1)
+fn n2(I I)->I:(b2i (@n1 $0 $1))
+fn n3(I I)->I:(clamp $1 -8 7)
+fn n4(I I)->I:(bxor (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(>> (@n4 $0 $1) $0)
+fn f(I I)->R<S,I>:(if (@n0 $0 $1) (ok (@n5 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -1))) (assert (== (@f -3 5) (ok R<S,I> 0))) (assert (== (@f 0 0) (err R<S,I> "invalid"))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

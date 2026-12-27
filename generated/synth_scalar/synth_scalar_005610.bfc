@@ -1,0 +1,8 @@
+!bf2 synth_scalar_005610
+; Compute (bxor (w+ (clamp b 7 11) 16) a) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $1 7 11)
+fn n1(I I)->I:(w+ (@n0 $0 $1) 16)
+fn n2(I I)->I:(bxor (@n1 $0 $1) $0)
+fn f(I I)->I:(@n2 $0 $1)
+test check:(do (assert (== (@f -9 -2) -32)) (assert (== (@f -3 5) -22)) (assert (== (@f 0 0) 23)) (assert (== (@f 1 1) 22)))

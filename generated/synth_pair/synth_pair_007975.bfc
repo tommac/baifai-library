@@ -1,0 +1,20 @@
+!bf2 synth_pair_007975
+; Compute (tup (if (& (== a 31) (| (== a -8) (== a -1))) (sel (| (== a 7) (== a 11)) (w+ b a) (bor b a)) (if (<= a -1) 0 (bor b 1))) 2) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 31)
+fn n1(I I)->B:(== $0 -8)
+fn n2(I I)->B:(== $0 -1)
+fn n3(I I)->B:(| (@n1 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(& (@n0 $0 $1) (@n3 $0 $1))
+fn n5(I I)->B:(== $0 7)
+fn n6(I I)->B:(== $0 11)
+fn n7(I I)->B:(| (@n5 $0 $1) (@n6 $0 $1))
+fn n8(I I)->I:(w+ $1 $0)
+fn n9(I I)->I:(bor $1 $0)
+fn n10(I I)->I:(sel (@n7 $0 $1) (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->B:(<= $0 -1)
+fn n12(I I)->I:(bor $1 1)
+fn n13(I I)->I:(if (@n11 $0 $1) 0 (@n12 $0 $1))
+fn n14(I I)->I:(if (@n4 $0 $1) (@n10 $0 $1) (@n13 $0 $1))
+fn f(I I)->(* I I):(tup (@n14 $0 $1) 2)
+test check:(do (assert (== (@f -9 -2) (tup 0 2))) (assert (== (@f -3 5) (tup 0 2))) (assert (== (@f 0 0) (tup 1 2))) (assert (== (@f 1 1) (tup 1 2))))

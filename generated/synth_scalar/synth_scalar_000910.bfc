@@ -1,0 +1,9 @@
+!bf2 synth_scalar_000910
+; Compute (>> 3 (w+ b (sel (== a 16) 2 b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(== $0 16)
+fn n1(I I)->I:(sel (@n0 $0 $1) 2 $1)
+fn n2(I I)->I:(w+ $1 (@n1 $0 $1))
+fn n3(I I)->I:(>> 3 (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 0)) (assert (== (@f 0 0) 3)) (assert (== (@f 1 1) 0)))

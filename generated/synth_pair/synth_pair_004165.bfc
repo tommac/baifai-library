@@ -1,0 +1,7 @@
+!bf2 synth_pair_004165
+; Compute (tup (bxor (w* b a) b) 2) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* $1 $0)
+fn n1(I I)->I:(bxor (@n0 $0 $1) $1)
+fn f(I I)->(* I I):(tup (@n1 $0 $1) 2)
+test check:(do (assert (== (@f -9 -2) (tup -20 2))) (assert (== (@f -3 5) (tup -12 2))) (assert (== (@f 0 0) (tup 0 2))) (assert (== (@f 1 1) (tup 0 2))))

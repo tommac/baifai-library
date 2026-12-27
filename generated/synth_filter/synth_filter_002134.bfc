@@ -1,0 +1,12 @@
+!bf2 synth_filter_002134
+; Keep the elements of a list for which (<= (>> (w+ scale 63) (sadd scale scale)) (>>> (b2i (== element 11)) 31)) holds, where scale is the second argument.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 63)
+fn n1(I I)->I:(sadd $1 $1)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $0 11)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(>>> (@n4 $0 $1) 31)
+fn n6(I I)->B:(<= (@n2 $0 $1) (@n5 $0 $1))
+fn f([I] I)->[I]:(filter $0 @n6 $1)
+test check:(do (assert (== (@f (list_new I) 0) (list_new I))) (assert (== (@f (list I 1) 2) (list_new I))) (assert (== (@f (list I 1 2 3) 3) (list_new I))) (assert (== (@f (list I -3 0 7) 2) (list_new I))))

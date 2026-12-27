@@ -1,0 +1,8 @@
+!bf2 synth_option_003466
+; Compute (if (<= (clamp b -8 31) (smul -3 a)) (some b) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(clamp $1 -8 31)
+fn n1(I I)->I:(smul -3 $0)
+fn n2(I I)->B:(<= (@n0 $0 $1) (@n1 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some $1) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -2))) (assert (== (@f -3 5) (some O<I> 5))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

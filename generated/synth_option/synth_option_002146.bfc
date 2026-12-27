@@ -1,0 +1,8 @@
+!bf2 synth_option_002146
+; Compute (some (bor b (>>> 5 (>> 11 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(>> 11 $1)
+fn n1(I I)->I:(>>> 5 (@n0 $0 $1))
+fn n2(I I)->I:(bor $1 (@n1 $0 $1))
+fn f(I I)->O<I>:(some (@n2 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> 5))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 1))))

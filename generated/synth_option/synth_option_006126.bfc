@@ -1,0 +1,10 @@
+!bf2 synth_option_006126
+; Compute (if (<= b (b2i (>= a 7))) (some (clamp (bor 3 a) -8 0)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->B:(>= $0 7)
+fn n1(I I)->I:(b2i (@n0 $0 $1))
+fn n2(I I)->B:(<= $1 (@n1 $0 $1))
+fn n3(I I)->I:(bor 3 $0)
+fn n4(I I)->I:(clamp (@n3 $0 $1) -8 0)
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n4 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -8))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

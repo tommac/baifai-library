@@ -1,0 +1,11 @@
+!bf2 synth_scalar_000660
+; Compute (ssub (smod_or (sdiv_or a 2 -3) (smul b b) a) (sadd -4 (w+ b b))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(sdiv_or $0 2 -3)
+fn n1(I I)->I:(smul $1 $1)
+fn n2(I I)->I:(smod_or (@n0 $0 $1) (@n1 $0 $1) $0)
+fn n3(I I)->I:(w+ $1 $1)
+fn n4(I I)->I:(sadd -4 (@n3 $0 $1))
+fn n5(I I)->I:(ssub (@n2 $0 $1) (@n4 $0 $1))
+fn f(I I)->I:(@n5 $0 $1)
+test check:(do (assert (== (@f -9 -2) 8)) (assert (== (@f -3 5) -7)) (assert (== (@f 0 0) 4)) (assert (== (@f 1 1) 2)))

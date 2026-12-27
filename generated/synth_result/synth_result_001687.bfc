@@ -1,0 +1,15 @@
+!bf2 synth_result_001687
+; Compute (if (== (>>> (w+ a a) (sel (== a 1) 5 b)) a) (ok (w* (band b (>>> 2 a)) (bxor (bor a b) b))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 $0)
+fn n1(I I)->B:(== $0 1)
+fn n2(I I)->I:(sel (@n1 $0 $1) 5 $1)
+fn n3(I I)->I:(>>> (@n0 $0 $1) (@n2 $0 $1))
+fn n4(I I)->B:(== (@n3 $0 $1) $0)
+fn n5(I I)->I:(>>> 2 $0)
+fn n6(I I)->I:(band $1 (@n5 $0 $1))
+fn n7(I I)->I:(bor $0 $1)
+fn n8(I I)->I:(bxor (@n7 $0 $1) $1)
+fn n9(I I)->I:(w* (@n6 $0 $1) (@n8 $0 $1))
+fn f(I I)->R<S,I>:(if (@n4 $0 $1) (ok (@n9 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (err R<S,I> "invalid"))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> 0))) (assert (== (@f 1 1) (err R<S,I> "invalid"))))

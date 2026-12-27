@@ -1,0 +1,11 @@
+!bf2 synth_pair_002225
+; Compute (tup b (sadd (w- (smod_or a a a) (smul a b)) (b2i (<= 3 a)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(smod_or $0 $0 $0)
+fn n1(I I)->I:(smul $0 $1)
+fn n2(I I)->I:(w- (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(<= 3 $0)
+fn n4(I I)->I:(b2i (@n3 $0 $1))
+fn n5(I I)->I:(sadd (@n2 $0 $1) (@n4 $0 $1))
+fn f(I I)->(* I I):(tup $1 (@n5 $0 $1))
+test check:(do (assert (== (@f -9 -2) (tup -2 -18))) (assert (== (@f -3 5) (tup 5 15))) (assert (== (@f 0 0) (tup 0 0))) (assert (== (@f 1 1) (tup 1 -1))))

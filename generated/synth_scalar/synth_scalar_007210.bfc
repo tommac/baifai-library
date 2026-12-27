@@ -1,0 +1,13 @@
+!bf2 synth_scalar_007210
+; Compute (sdiv_or (bor (band a 1) 16) (band (bxor b a) (smod_or b b b)) (>>> 3 (>>> a 7))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $0 1)
+fn n1(I I)->I:(bor (@n0 $0 $1) 16)
+fn n2(I I)->I:(bxor $1 $0)
+fn n3(I I)->I:(smod_or $1 $1 $1)
+fn n4(I I)->I:(band (@n2 $0 $1) (@n3 $0 $1))
+fn n5(I I)->I:(>>> $0 7)
+fn n6(I I)->I:(>>> 3 (@n5 $0 $1))
+fn n7(I I)->I:(sdiv_or (@n1 $0 $1) (@n4 $0 $1) (@n6 $0 $1))
+fn f(I I)->I:(@n7 $0 $1)
+test check:(do (assert (== (@f -9 -2) 0)) (assert (== (@f -3 5) 0)) (assert (== (@f 0 0) 3)) (assert (== (@f 1 1) 3)))

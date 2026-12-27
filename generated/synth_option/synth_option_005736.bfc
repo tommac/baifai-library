@@ -1,0 +1,17 @@
+!bf2 synth_option_005736
+; Compute (if (< (>> (w+ b a) (bxor 7 b)) (w- (sel (== b -1) b 255) a)) (some (w- (if (== 0 a) (smod_or a b 0) (w* b b)) 16)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $1 $0)
+fn n1(I I)->I:(bxor 7 $1)
+fn n2(I I)->I:(>> (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->B:(== $1 -1)
+fn n4(I I)->I:(sel (@n3 $0 $1) $1 255)
+fn n5(I I)->I:(w- (@n4 $0 $1) $0)
+fn n6(I I)->B:(< (@n2 $0 $1) (@n5 $0 $1))
+fn n7(I I)->B:(== 0 $0)
+fn n8(I I)->I:(smod_or $0 $1 0)
+fn n9(I I)->I:(w* $1 $1)
+fn n10(I I)->I:(if (@n7 $0 $1) (@n8 $0 $1) (@n9 $0 $1))
+fn n11(I I)->I:(w- (@n10 $0 $1) 16)
+fn f(I I)->O<I>:(if (@n6 $0 $1) (some (@n11 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> -12))) (assert (== (@f -3 5) (some O<I> 9))) (assert (== (@f 0 0) (some O<I> -16))) (assert (== (@f 1 1) (some O<I> -15))))

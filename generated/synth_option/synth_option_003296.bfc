@@ -1,0 +1,11 @@
+!bf2 synth_option_003296
+; Compute (if (> (clamp (w- a 3) 2 7) a) (some (>> (>>> a (>>> a b)) b)) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $0 3)
+fn n1(I I)->I:(clamp (@n0 $0 $1) 2 7)
+fn n2(I I)->B:(> (@n1 $0 $1) $0)
+fn n3(I I)->I:(>>> $0 $1)
+fn n4(I I)->I:(>>> $0 (@n3 $0 $1))
+fn n5(I I)->I:(>> (@n4 $0 $1) $1)
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some (@n5 $0 $1)) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (some O<I> 0))) (assert (== (@f -3 5) (some O<I> 0))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (some O<I> 0))))

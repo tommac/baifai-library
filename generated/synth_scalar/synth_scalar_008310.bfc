@@ -1,0 +1,9 @@
+!bf2 synth_scalar_008310
+; Compute (smul b (smod_or a (ssub a b) (clamp b 1 2))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(ssub $0 $1)
+fn n1(I I)->I:(clamp $1 1 2)
+fn n2(I I)->I:(smod_or $0 (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(smul $1 (@n2 $0 $1))
+fn f(I I)->I:(@n3 $0 $1)
+test check:(do (assert (== (@f -9 -2) 4)) (assert (== (@f -3 5) -15)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 1)))

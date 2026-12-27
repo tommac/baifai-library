@@ -1,0 +1,8 @@
+!bf2 synth_option_003676
+; Compute (if (! (> (w* 2 b) a)) (some a) (none O<I>)) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w* 2 $1)
+fn n1(I I)->B:(> (@n0 $0 $1) $0)
+fn n2(I I)->B:(! (@n1 $0 $1))
+fn f(I I)->O<I>:(if (@n2 $0 $1) (some $0) (none O<I>))
+test check:(do (assert (== (@f -9 -2) (none O<I>))) (assert (== (@f -3 5) (none O<I>))) (assert (== (@f 0 0) (some O<I> 0))) (assert (== (@f 1 1) (none O<I>))))

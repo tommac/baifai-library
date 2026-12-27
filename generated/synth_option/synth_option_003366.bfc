@@ -1,0 +1,12 @@
+!bf2 synth_option_003366
+; Compute (some (>> (ssub (w+ a b) (w- 2 a)) (w- (w- a 7) (bor -3 b)))) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w+ $0 $1)
+fn n1(I I)->I:(w- 2 $0)
+fn n2(I I)->I:(ssub (@n0 $0 $1) (@n1 $0 $1))
+fn n3(I I)->I:(w- $0 7)
+fn n4(I I)->I:(bor -3 $1)
+fn n5(I I)->I:(w- (@n3 $0 $1) (@n4 $0 $1))
+fn n6(I I)->I:(>> (@n2 $0 $1) (@n5 $0 $1))
+fn f(I I)->O<I>:(some (@n6 $0 $1))
+test check:(do (assert (== (@f -9 -2) (some O<I> -1))) (assert (== (@f -3 5) (some O<I> -1))) (assert (== (@f 0 0) (some O<I> -1))) (assert (== (@f 1 1) (some O<I> 0))))

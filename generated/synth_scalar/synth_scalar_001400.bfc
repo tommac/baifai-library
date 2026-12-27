@@ -1,0 +1,10 @@
+!bf2 synth_scalar_001400
+; Compute (sel (>= (band b 5) a) (sadd (w* b 11) a) -1) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(band $1 5)
+fn n1(I I)->B:(>= (@n0 $0 $1) $0)
+fn n2(I I)->I:(w* $1 11)
+fn n3(I I)->I:(sadd (@n2 $0 $1) $0)
+fn n4(I I)->I:(sel (@n1 $0 $1) (@n3 $0 $1) -1)
+fn f(I I)->I:(@n4 $0 $1)
+test check:(do (assert (== (@f -9 -2) -31)) (assert (== (@f -3 5) 52)) (assert (== (@f 0 0) 0)) (assert (== (@f 1 1) 12)))

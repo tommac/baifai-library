@@ -1,0 +1,13 @@
+!bf2 synth_result_008657
+; Compute (if (>= 7 (sdiv_or (w- b 63) a (sadd b a))) (ok (w- 0 (w- (sdiv_or a b 5) (w+ 1 b)))) (err "invalid")) for the integers a and b.
+; SPDX-License-Identifier: MIT
+fn n0(I I)->I:(w- $1 63)
+fn n1(I I)->I:(sadd $1 $0)
+fn n2(I I)->I:(sdiv_or (@n0 $0 $1) $0 (@n1 $0 $1))
+fn n3(I I)->B:(>= 7 (@n2 $0 $1))
+fn n4(I I)->I:(sdiv_or $0 $1 5)
+fn n5(I I)->I:(w+ 1 $1)
+fn n6(I I)->I:(w- (@n4 $0 $1) (@n5 $0 $1))
+fn n7(I I)->I:(w- 0 (@n6 $0 $1))
+fn f(I I)->R<S,I>:(if (@n3 $0 $1) (ok (@n7 $0 $1)) (err "invalid"))
+test check:(do (assert (== (@f -9 -2) (ok R<S,I> -5))) (assert (== (@f -3 5) (err R<S,I> "invalid"))) (assert (== (@f 0 0) (ok R<S,I> -4))) (assert (== (@f 1 1) (ok R<S,I> 1))))

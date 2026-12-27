@@ -142,13 +142,13 @@ Normal generation validation also runs `validation/prevention-guards/`: five unc
 
 ## 11. Treat proof and testing as different evidence
 
-The final collection has three total-gate outcomes:
+With BAIFAI 2.2.0, the toolchain in `toolchain.json`, the collection has three total-gate outcomes (`verified.json`):
 
 | Outcome | Meaning | Count |
 |---|---|---:|
-| `passed` | Strict total gate proves the module | 989 |
-| `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 93 |
-| `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 23 |
+| `passed` | Strict total gate proves the module | 1,000 |
+| `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 85 |
+| `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 20 |
 
 Aim for `proven`, but never relabel a tested-only program as total. Conversely, a proof of absence of traps is not a proof that the function computes its intended mathematical result; keep semantic tests either way.
 

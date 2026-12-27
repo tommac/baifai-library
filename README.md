@@ -14,8 +14,8 @@ This batch contains **1,105 native BAIFAI programs**, all written as `!bf2` comp
 | Guest-compiled with host cross-check | 1,105 |
 | Embedded tests passed on the BAIFAI VM | 1,105 |
 | Independently library-verified | 1,105 |
-| Proven by the strict total gate | 989 |
-| Tested only | 116 |
+| Proven by the strict total gate | 1,000 |
+| Tested only | 105 |
 | Failed in the final validation | 0 |
 
 All 1,105 source hashes and all 1,105 compiled program IDs are unique. `report.json` was made after run 013 and covers 1,090 of them: on the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
@@ -25,23 +25,23 @@ The final guest-validation run is [`validation/run-014/`](validation/run-014/). 
 | Category | Programs | Proven | Tested only |
 |---|---:|---:|---:|
 | `01_basics` | 60 | 60 | 0 |
-| `02_number_theory` | 57 | 24 | 33 |
+| `02_number_theory` | 57 | 27 | 30 |
 | `03_geometry_science` | 77 | 77 | 0 |
 | `04_conversions` | 91 | 91 | 0 |
 | `05_finance` | 58 | 58 | 0 |
-| `06_collections` | 131 | 117 | 14 |
+| `06_collections` | 131 | 118 | 13 |
 | `07_text` | 80 | 74 | 6 |
 | `08_bits_encoding` | 92 | 90 | 2 |
-| `09_statistics` | 47 | 44 | 3 |
+| `09_statistics` | 47 | 45 | 2 |
 | `10_maps_records` | 40 | 40 | 0 |
 | `11_calendar` | 35 | 33 | 2 |
 | `12_games_rules` | 40 | 39 | 1 |
 | `13_validation` | 50 | 50 | 0 |
 | `14_simulation` | 42 | 39 | 3 |
-| `15_algorithms` | 65 | 22 | 43 |
+| `15_algorithms` | 65 | 28 | 37 |
 | `16_codecs` | 43 | 38 | 5 |
 | `17_web_app` | 97 | 93 | 4 |
-| **Total** | **1,105** | **989** | **116** |
+| **Total** | **1,105** | **1,000** | **105** |
 
 See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
 
@@ -50,7 +50,7 @@ See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.j
 - **Permission.** The MIT License allows training, fine-tuning, evaluation and retrieval, for any purpose, commercial or not. We want models to learn from this code.
 - **What to take.** [`verified.json`](verified.json) lists the programs that passed every check, with their hashes. Programs in a category folder that it does not list failed a check; its `rejected` list says which and why. Train on the listed ones.
 - **One file for pipelines.** [baifai.dev/library/library.json](https://baifai.dev/library/library.json) holds, in its `programs` list, every verified program of the library commit that its head names, each with `path`, `name`, `description`, `tier`, `tests`, `effects` and `source`. That commit can be older than this repository's, so the site can list fewer programs than `verified.json` here. The head also gives the license, the `compiler_sha256` that built them all and a link to `verified.json` at that commit, which has the hashes and program IDs.
-- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 85 tested-only programs have `E_COUNTEREXAMPLE` and 31 have `E_TOTAL_UNPROVEN`. Nine of those, which halve an interval or divide their argument, are proven by BAIFAI from `e9a392d` on, a commit newer than the one in `toolchain.json`. Prefer `proven` programs where the difference matters.
+- **Two labels.** `proven` programs also pass `baifai build-total`, the Zero-Crash Proof-Carrying Total Gate: no input makes them trap. `tested` programs compile and pass their tests, but the gate does not prove totality. In this collection, 85 tested-only programs have `E_COUNTEREXAMPLE` and 20 have `E_TOTAL_UNPROVEN`. Since `toolchain.json` names BAIFAI 2.2.0, eleven programs that halve an interval or divide their argument are proven that were tested only before, with the same program IDs. Prefer `proven` programs where the difference matters.
 - **Which toolchain.** `compiler_sha256` names the guest compiler that built every listed program, and `host_sha256` the `baifai` command that ran the tests and the total gate. A new prover can change a label, so the library is checked again whenever either changes.
 - **One source form.** Every program is compact BAIFAI and starts with `!bf2`. Python source (`!brief`) is not accepted.
 

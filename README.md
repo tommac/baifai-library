@@ -98,6 +98,7 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 - `<category>/<name>.bfc`: the programs. A leading number such as `0042_` only orders files.
 - `verified.json`: the programs that passed, the compiler that built them, and the rejected files with their reasons.
 - `generated/<kind>/<name>.bfc`: 8,954 generated programs, and `generated/verified.json`, their manifest (see [Generated programs](#generated-programs)).
+- `rosetta-code/`: the text of BAIFAI's pages on [Rosetta Code](https://rosettacode.org/), not part of the checked collection.
 - `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.

@@ -1,0 +1,12 @@
+=={{header|BAIFAI}}==
+<syntaxhighlight lang="baifai">module hello
+
+fn greet (str) -> str =
+  (str_concat "Hello " $0)
+
+test run eff (io.out) =
+  (emit (@greet "world!"))</syntaxhighlight>
+{{out}}
+<pre>
+Hello world!
+</pre>

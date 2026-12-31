@@ -1,0 +1,21 @@
+=={{header|BAIFAI}}==
+<syntaxhighlight lang="baifai">module leap
+
+fn leap (i) -> bool =
+  (| (== (% $0 400) 0)
+     (& (== (% $0 4) 0) (!= (% $0 100) 0)))
+
+fn line (str i) -> str =
+  (str_concat $0 (str_concat (i64_to_str $1)
+    (if (@leap $1) " is a leap year\n" " is not a leap year\n")))
+
+test run eff (io.out) =
+  (emit (fold (list i 1900 1994 1996 1997 2000) "" @line))</syntaxhighlight>
+{{out}}
+<pre>
+1900 is not a leap year
+1994 is not a leap year
+1996 is a leap year
+1997 is not a leap year
+2000 is a leap year
+</pre>

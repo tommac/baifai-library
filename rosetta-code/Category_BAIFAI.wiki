@@ -1,0 +1,31 @@
+{{language|BAIFAI
+|exec=bytecode
+|site=https://baifai.dev/
+|safety=safe
+|strength=strong
+|compat=structural
+|express=explicit
+|checking=static
+|hopl=no
+|tags=baifai
+}}{{language programming paradigm|Functional}}
+
+'''BAIFAI''' ("By AI, For AI") is a statically typed, purely functional language designed for AI agents to write. It first appeared in 2026 and is experimental.
+
+* Values are immutable. There are no loops or assignments: repetition is a fold, a map or a recursive function.
+* The effects of a function, such as output, are part of its type.
+* A function can carry preconditions (<code>?</code>), postconditions (<code>!</code>) and a termination measure (<code>~</code>). The strict build, <code>baifai build-total</code>, refuses a module when it cannot prove that its functions terminate, cannot trap and keep their contracts.
+* Source files are compact text (<code>.bfc</code>, <code>.bfp</code>). They compile to a content-addressed binary module (<code>.bf</code>), which runs on a virtual machine or is translated to native code for AArch64 and x86-64.
+* The compiler is written in BAIFAI.
+
+To run an example from this site, save it as <code>example.bfc</code>, then:
+
+<pre>
+baifai build-total example.bfc example.bf
+baifai run example.bf --allow-io
+</pre>
+
+==See also==
+* [https://baifai.dev/docs/guide/ Language guide]
+* [https://github.com/tommac/baifai Source code and downloads] (MIT license)
+* [https://github.com/tommac/baifai-library Library of example programs]

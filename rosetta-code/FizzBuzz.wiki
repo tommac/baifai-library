@@ -1,0 +1,37 @@
+=={{header|BAIFAI}}==
+<syntaxhighlight lang="baifai">module fizzbuzz
+
+fn word (i) -> str =
+  (if (== (% $0 15) 0) "FizzBuzz"
+    (if (== (% $0 3) 0) "Fizz"
+      (if (== (% $0 5) 0) "Buzz"
+        (i64_to_str $0))))
+
+fn line (str i) -> str =
+  (str_concat $0 (str_concat (@word $1) "\n"))
+
+test run eff (io.out) =
+  (emit (fold (range 1 100) "" @line))</syntaxhighlight>
+{{out}}
+<pre>
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+16
+...
+98
+Fizz
+Buzz
+</pre>

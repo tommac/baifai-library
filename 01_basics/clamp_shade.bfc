@@ -1,0 +1,6 @@
+!bf2 clamp_shade
+; Limit a shade of grey to the range 0 to 255.
+; SPDX-License-Identifier: MIT
+fn clamp_shade(I)->I:(clamp $0 0 255)
+test inside:(assert (== (@clamp_shade 42) 42))
+test above:(assert (== (@clamp_shade 900) 255))

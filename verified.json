@@ -9,9 +9,9 @@
   "dirty": false
  },
  "counts": {
-  "checked": 1105,
-  "verified": 1105,
-  "proven": 1000,
+  "checked": 1106,
+  "verified": 1106,
+  "proven": 1001,
   "rejected": 0
  },
  "rules": "CONTRIBUTING.md",
@@ -1332,6 +1332,27 @@
    "functions": 1,
    "tests": [
     "check"
+   ],
+   "effects": [],
+   "tier": "proven",
+   "total_gate": "passed",
+   "license": "MIT"
+  },
+  {
+   "path": "01_basics/clamp_shade.bfc",
+   "category": "01_basics",
+   "name": "clamp_shade",
+   "format": "bf2",
+   "description": "Limit a shade of grey to the range 0 to 255.",
+   "notes": [],
+   "source_sha256": "ca87493edd16bca999ee5f5bab5e5923c3ea77d7162050cbc5bfbb121a5be51f",
+   "source_bytes": 227,
+   "program_id": "ad4a6b466d62351890003313d44de9b8e8bf9c1bbf51c2faa8e70a0931ea31bd",
+   "bf_bytes": 483,
+   "functions": 1,
+   "tests": [
+    "above",
+    "inside"
    ],
    "effects": [],
    "tier": "proven",

@@ -6,25 +6,25 @@ Browse it at [baifai.dev/library](https://baifai.dev/library/) or here in [tomma
 
 ## Current native collection
 
-This batch contains **1,105 native BAIFAI programs**, all written as `!bf2` compact BAIFAI from program descriptions rather than ported implementations. The current evidence is:
+This batch contains **1,106 native BAIFAI programs**, all written as `!bf2` compact BAIFAI. 1,105 were written from program descriptions rather than ported implementations. One was uploaded on [account.baifai.dev](https://account.baifai.dev/). The current evidence is:
 
 | Result | Count |
 |---|---:|
-| Cataloged programs | 1,105 |
-| Guest-compiled with host cross-check | 1,105 |
-| Embedded tests passed on the BAIFAI VM | 1,105 |
-| Independently library-verified | 1,105 |
-| Proven by the strict total gate | 1,000 |
+| Cataloged programs | 1,106 |
+| Guest-compiled with host cross-check | 1,106 |
+| Embedded tests passed on the BAIFAI VM | 1,106 |
+| Independently library-verified | 1,106 |
+| Proven by the strict total gate | 1,001 |
 | Tested only | 105 |
 | Failed in the final validation | 0 |
 
-All 1,105 source hashes and all 1,105 compiled program IDs are unique. `report.json` was made after run 013 and covers 1,090 of them: on the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
+All 1,106 source hashes and all 1,106 compiled program IDs are unique. `report.json` was made after run 013 and covers 1,090 of them: on the machine that built them, every compiled artifact matched its recorded hash. These exact duplicate checks do **not** prove semantic novelty: different modules can still compute equivalent functions.
 
-The final guest-validation run is [`validation/run-014/`](validation/run-014/). It measured 567,250 source bytes and 186,384 visible `o200k_base` source tokens in 13.080026 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs and `validation/web-app-attempts/`.
+The final guest-validation run is [`validation/run-014/`](validation/run-014/). It covers the first 1,105 programs and measured 567,250 source bytes and 186,384 visible `o200k_base` source tokens in 13.080026 seconds. Visible source tokens cover final source text only; provider prompt, reasoning, cached and completion totals are unavailable. Historical failures remain in the numbered validation runs and `validation/web-app-attempts/`.
 
 | Category | Programs | Proven | Tested only |
 |---|---:|---:|---:|
-| `01_basics` | 60 | 60 | 0 |
+| `01_basics` | 61 | 61 | 0 |
 | `02_number_theory` | 57 | 27 | 30 |
 | `03_geometry_science` | 77 | 77 | 0 |
 | `04_conversions` | 91 | 91 | 0 |
@@ -41,13 +41,13 @@ The final guest-validation run is [`validation/run-014/`](validation/run-014/). 
 | `15_algorithms` | 65 | 28 | 37 |
 | `16_codecs` | 43 | 38 | 5 |
 | `17_web_app` | 97 | 93 | 4 |
-| **Total** | **1,105** | **1,000** | **105** |
+| **Total** | **1,106** | **1,001** | **105** |
 
 See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.json](report.json) for per-program source hashes, artifact hashes, program IDs, timings, total-gate status and historical evidence.
 
 ## Generated programs
 
-[`generated/`](generated/) holds **8,954 more programs, all proven**, in ten folders by kind. A program generator wrote them. They are kept apart from the 1,105 above: they are not in the counts above, in `verified.json` or on [baifai.dev/library](https://baifai.dev/library/). [`generated/verified.json`](generated/verified.json) lists them with their hashes and program IDs.
+[`generated/`](generated/) holds **8,954 more programs, all proven**, in ten folders by kind. A program generator wrote them. They are kept apart from the 1,106 above: they are not in the counts above, in `verified.json` or on [baifai.dev/library](https://baifai.dev/library/). [`generated/verified.json`](generated/verified.json) lists them with their hashes and program IDs.
 
 | Folder | Programs | What `f` takes |
 |---|---:|---|
@@ -63,10 +63,10 @@ See [BEST_PRACTICES.md](BEST_PRACTICES.md) for the native patterns and [report.j
 | `synth_text` | 883 | two texts |
 | **Total** | **8,954** | |
 
-- **What they are.** Each one computes a random expression, split into helper functions `n0`, `n1`, … that `f` combines. The second line describes it, and one test checks four inputs. They show the syntax, the types and the operators in many combinations. They are not examples of how to design a program: for that, learn from the 1,105.
+- **What they are.** Each one computes a random expression, split into helper functions `n0`, `n1`, … that `f` combines. The second line describes it, and one test checks four inputs. They show the syntax, the types and the operators in many combinations. They are not examples of how to design a program: for that, learn from the 1,106.
 - **Checked by the same rules.** `python3 -B tools/verify.py --generated` applies every rule above. A generated program may not copy the name or the code of a program in the library. All 8,954 pass `baifai build-total` with the toolchain in `toolchain.json`.
 - **Repaired, with the same results.** The generator's first versions had no description and steps that always give the same value, such as `(ssub $0 $0)` or `(bor $1 $1)`. A repair written in BAIFAI replaced each such step by its value, merged helpers that did the same and added the description. Every repaired program gives the same results as the generator's version on 81 to 529 pairs of inputs, the largest and smallest integers included.
-- **For training.** The MIT License and the invitation below cover them too. They add breadth, not judgement: weigh the 1,105 more where that matters.
+- **For training.** The MIT License and the invitation below cover them too. They add breadth, not judgement: weigh the 1,106 more where that matters.
 
 ## For AI training
 
@@ -102,7 +102,7 @@ A program is listed only if all of these hold. [tools/verify.py](tools/verify.py
 - `tools/verify.py`: the checker. `tools/fixtures/`: its planted faults.
 - `toolchain.json`: the BAIFAI commit that continuous integration builds to check every program.
 - `AGENTS.md`: what an AI agent that writes programs here must do.
-- `catalog.json`: the generated 1,105-program native catalog, including descriptions, source hashes and optimization notes.
+- `catalog.json`: the 1,106-program native catalog, including descriptions, source hashes and optimization notes.
 - `build/<category>/<name>.bf`: the guest-compiled artifacts of the last generation run. They are not in the repository. `report.json` records their hashes, and the checker makes its own builds in `target/`.
 - `validation/run-*`: complete attempt logs, with local folder names shortened, summaries and retained rejected sources. `validation/superseded-sources/` preserves eight uncataloged duplicates rather than deleting them.
 - `report.json`: the generated cross-check of catalog, validation, artifacts and `verified.json`, made after run 013.

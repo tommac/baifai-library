@@ -1,7 +1,7 @@
 {
   "language": "BAIFAI",
   "source_format": "!bf2 compact",
-  "program_count": 1105,
+  "program_count": 1106,
   "programs": [
     {
       "id": 1,
@@ -11052,6 +11052,16 @@
       "optimization": "Keep the implementation pure, total, and explicit about boundary behavior.",
       "source_sha256": "20db9892d28c0d0a937e6e9f4c8e526da5450b7348870d2e423b39624079b381",
       "source_bytes": 1342
+    },
+    {
+      "id": 1106,
+      "name": "clamp_shade",
+      "description": "Limit a shade of grey to the range 0 to 255.",
+      "category": "01_basics",
+      "path": "01_basics/clamp_shade.bfc",
+      "optimization": "One built-in operator, total for every input.",
+      "source_sha256": "ca87493edd16bca999ee5f5bab5e5923c3ea77d7162050cbc5bfbb121a5be51f",
+      "source_bytes": 227
     }
   ]
 }

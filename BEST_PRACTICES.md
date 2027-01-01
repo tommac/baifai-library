@@ -146,7 +146,7 @@ With BAIFAI 2.2.0, the toolchain in `toolchain.json`, the collection has three t
 
 | Outcome | Meaning | Count |
 |---|---|---:|
-| `passed` | Strict total gate proves the module | 1,000 |
+| `passed` | Strict total gate proves the module | 1,001 |
 | `E_COUNTEREXAMPLE` | Tests pass, but the gate found a total-gate counterexample | 85 |
 | `E_TOTAL_UNPROVEN` | Tests pass, but totality remains unproven | 20 |
 
@@ -199,7 +199,7 @@ The checked-decimal, byte-flat-map, compact-record, first-match-search, nonnegat
 
 ## Evidence
 
-- `catalog.json`: all 1,105 descriptions, paths, source hashes and optimization notes.
+- `catalog.json`: all 1,106 descriptions, paths, source hashes and optimization notes.
 - `verified.json`: independent library-checker results and total-gate labels.
 - `validation/run-014/`: final guest compilation and VM test attempts, with the prevention gate recorded in its summary.
 - `validation/run-001/` through `run-013/`: retained historical attempts and rejected-source evidence.
